@@ -1,0 +1,102 @@
+import { useRef, useState, type CSSProperties } from 'react'
+import { ArrowRight, ArrowUpRight, X } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { m } from 'framer-motion'
+import { type ImageAsset, type Project, publishedProjects } from '../data/projects'
+
+const assetUrl = (path: string) => /^(https?:)?\/\//.test(path) ? path : import.meta.env.BASE_URL + path.replace(/^\//, '')
+
+function Image({ asset, eager = false }: { asset: ImageAsset; eager?: boolean }) {
+  return <img src={assetUrl(asset.src)} alt={asset.alt} width={asset.width} height={asset.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+}
+
+const projectColors = (project: Project) => ({ '--project-accent': project.accent, '--project-ink': project.ink ?? '#22251f' }) as CSSProperties
+
+function ProjectArt({ project, eager }: { project: Project; eager?: boolean }) {
+  if (project.cover) return <div className="project-art image-art"><Image asset={project.cover} eager={eager} /></div>
+  return <div className="project-art type-art" aria-hidden="true">
+    <div className="project-graphic"><span>{'{ '}</span><span className="project-spark">✳</span><span>{' }'}</span></div>
+    <span className="art-name">{project.title}</span>
+  </div>
+}
+
+export function ProjectCard({ project }: { project: Project }) {
+  return <article className="project-card" style={projectColors(project)}>
+    <Link className="project-visual-link" to={`/work/${project.slug}`} aria-label={`View ${project.title} case study`}><ProjectArt project={project} /><span className="project-arrow"><ArrowUpRight aria-hidden /></span></Link>
+    <div className="project-card-copy">
+      <div><p className="eyebrow">{project.categories.join(' / ')}</p><h3>{project.title}</h3></div>
+      <div><p>{project.description}</p><Link className="text-link" to={`/work/${project.slug}`}>View Case Study <ArrowUpRight size={17} aria-hidden /></Link></div>
+    </div>
+  </article>
+}
+
+export function ProjectMetadata({ metadata }: { metadata: Record<string, string> }) {
+  return <dl className="project-meta">{Object.entries(metadata).map(([term, value]) => <div key={term}><dt className="eyebrow">{term}</dt><dd>{value}</dd></div>)}</dl>
+}
+
+export function ProjectHero({ project }: { project: Project }) {
+  return <section className="shell case-hero" style={projectColors(project)}>
+    <Link to="/work" className="text-link back-link">← All work</Link>
+    <p className="eyebrow">{project.categories.join(' / ')}</p>
+    <h1>{project.title}</h1>
+    <p className="case-subtitle">{project.subtitle ?? project.description}</p>
+    <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
+      {project.heroImages?.length ? <div className="case-hero-images"><ImageGallery images={project.heroImages} eager /></div> : <ProjectArt project={project} eager />}
+    </m.div>
+    {project.metadata && <ProjectMetadata metadata={project.metadata} />}
+  </section>
+}
+
+export function ImageGallery({ images, layout = 'showcase', eager = false }: { images: ImageAsset[]; layout?: string; eager?: boolean }) {
+  const [active, setActive] = useState(0)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const trigger = useRef<HTMLButtonElement>(null)
+  if (!images.length) return null
+  return <>
+    <div className={`image-gallery gallery-${layout}`}>
+      {images.map((asset, index) => <m.figure key={asset.src}
+        initial={eager ? false : { y: 8 }}
+        whileInView={{ y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.35 }}
+      ><button type="button" aria-label={`Enlarge ${asset.alt}`} onClick={event => {
+        trigger.current = event.currentTarget
+        setActive(index)
+        dialog.current?.showModal()
+      }}><Image asset={asset} eager={eager} /></button>{asset.caption && <figcaption>{asset.caption}</figcaption>}</m.figure>)}
+    </div>
+    <dialog ref={dialog} className="lightbox" aria-label="Project image viewer" onClose={() => trigger.current?.focus()} onClick={event => {
+      if (event.target === event.currentTarget) event.currentTarget.close()
+    }} onKeyDown={event => {
+      if (event.key === 'ArrowLeft') setActive(index => (index + images.length - 1) % images.length)
+      if (event.key === 'ArrowRight') setActive(index => (index + 1) % images.length)
+    }}>
+      <div className="lightbox-inner">
+        <button className="lightbox-close" type="button" aria-label="Close image viewer" onClick={() => dialog.current?.close()}><X aria-hidden /></button>
+        <Image asset={images[active]} eager />
+        {images.length > 1 && <div className="lightbox-controls">
+          <button type="button" onClick={() => setActive((active + images.length - 1) % images.length)}>Previous</button>
+          <span aria-live="polite">{active + 1} / {images.length}</span>
+          <button type="button" onClick={() => setActive((active + 1) % images.length)}>Next</button>
+        </div>}
+      </div>
+    </dialog>
+  </>
+}
+
+export const ScreenshotShowcase = ({ images }: { images: ImageAsset[] }) => <ImageGallery images={images} layout="showcase" />
+export const DesignComparison = ({ images }: { images: ImageAsset[] }) => <ImageGallery images={images} layout="comparison" />
+export const AnimationSequence = ({ images }: { images: ImageAsset[] }) => <ImageGallery images={images} layout="sequence" />
+
+export function ColorPalette({ colors }: { colors: string[] }) {
+  return <ul className="palette" aria-label="MindPlay Code color palette">{colors.map(color => <li key={color}><span aria-hidden style={{ backgroundColor: color }} /><code>{color}</code></li>)}</ul>
+}
+
+export function UserFlow({ steps }: { steps: string[] }) {
+  return <ol className="user-flow">{steps.map((step, i) => <li key={step}><span>{step}</span>{i < steps.length - 1 && <ArrowRight size={17} aria-hidden />}</li>)}</ol>
+}
+
+export function NextProject({ current }: { current: Project }) {
+  const next = publishedProjects[(publishedProjects.indexOf(current) + 1) % publishedProjects.length]
+  return <Link className="next-project text-link" to={next && next !== current ? `/work/${next.slug}` : '/work'}>{next && next !== current ? `Next project · ${next.title}` : 'Back to all work'} <ArrowUpRight size={19} aria-hidden /></Link>
+}

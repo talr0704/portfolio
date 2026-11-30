@@ -1,0 +1,15 @@
+:root {
+  color-scheme: light;
+  --paper: #f8f7f2;
+  --ink: #22251f;
+  --muted: #60655b;
+  --sage: #dde5d5;
+  --green: #526444;
+  --white: #fff;
+  --rule: #d5d8cd;
+  --heading: "Manrope Variable", sans-serif;
+  --body: "Inter Variable", sans-serif;
+  --shell: 1280px;
+  --gutter: clamp(20px, 5.6vw, 80px);
+  --section: clamp(64px, 8vw, 116px);
+}
