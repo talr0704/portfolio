@@ -45,7 +45,7 @@ The build emits route-specific HTML documents with page titles, descriptions and
 
 ### GitHub Pages
 
-In the repository’s **Settings → Pages**, choose **GitHub Actions** as the source. Run **Deploy portfolio to GitHub Pages** from the **Actions** tab. The included workflow reads the site URL and base path from Pages and deploys `dist/`.
+In the repository’s **Settings → Pages**, choose **GitHub Actions** as the source. After changing the source, run **Deploy portfolio to GitHub Pages** once from the **Actions** tab. Subsequent pushes to `main` deploy automatically. The workflow reads the site URL and base path from Pages and deploys `dist/`.
 
 To reproduce a project-site build locally:
 
