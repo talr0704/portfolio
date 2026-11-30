@@ -28,6 +28,7 @@ function CaseStudySection({ section }: { section: CaseSection }) {
     <div className="case-section-copy">
       {section.quote && <p className="case-statement">{section.quote}</p>}
       <p>{section.text}</p>
+      {section.link && <div className="case-live"><LiveProjectLink url={section.link.url} label={section.link.label} /></div>}
       {section.items && <ul className="tag-list">{section.items.map(item => <li key={item}>{item}</li>)}</ul>}
     </div>
     {section.flow && <UserFlow steps={section.flow} />}

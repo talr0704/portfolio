@@ -7,6 +7,7 @@ export type CaseSection = {
   title: string
   text: string
   quote?: string
+  link?: { url: string; label: string }
   items?: string[]
   flow?: string[]
   colors?: string[]
@@ -83,6 +84,8 @@ export const projects: Project[] = [
     ink: '#293121',
     categories: ['Product Design', 'EdTech', 'Creative Development'],
     status: 'published',
+    liveUrl: 'https://mindplay-programming.github.io/mindplay_code/dashboard.html',
+    liveNote: 'Signing in may be required to access the dashboard.',
     cover: dashboard,
     heroImages: [dashboard, workspace, signIn],
     metadata: {
@@ -102,6 +105,7 @@ export const projects: Project[] = [
       { title: 'Character Design', layout: 'character', text: 'The robot gives the product a recurring character. Facial expressions, poses and a superhero cape carry its personality across brand variations. Contextual scenes, including its coding desk, place the character in the same creative activity as the learner.', images: [robotWave, robotStep], imageLayout: 'showcase' },
       { title: 'Motion Design', layout: 'motion', text: 'Animation preparation separated the head, body, arms, hands, cape and shoes so they could move independently. The desk, chair and laptop were prepared as separate elements for the coding scene.', images: [robotParts, robotFrames], imageLayout: 'showcase' },
       { title: 'From Design to Development', text: 'The design pairs project navigation with a browser workspace. The editor shows Python files, a Run action and a separate output panel. Save, publish and share controls sit above the workspace so they stay accessible during editing.', layout: 'technical' },
+      { title: 'Related learning resource', text: 'MindPlay also offers Python practice exercises for learners.', link: { url: 'https://www.mindplay.co.il/programming-python/practiceinpython', label: 'Explore Python Practice' } },
       { title: 'Final Outcome', quote: 'Design meets technology.', text: 'MindPlay Code brings visual storytelling, interface design, learning experience design and software development together in one educational product.' },
     ],
   },
@@ -146,8 +150,8 @@ export const projects: Project[] = [
     disciplines: ['Product & UX/UI', 'Creative Development', 'Visual & Motion Design'],
     technologies: ['React', 'TypeScript', 'Vite', 'IndexedDB', 'Cloudflare Workers'],
     status: 'published',
-    liveUrl: 'https://talr0704.github.io/dream_job/',
-    liveNote: 'The browser workspace is public. AI features require authorized access.',
+    liveUrl: 'https://dream-job-api.tal070498.workers.dev/',
+    liveNote: 'Some features may require authorized access.',
     cover: projectImages.dream_job[0],
     sections: [
       { title: 'One profile, multiple applications', layout: 'feature', text: 'The workflow starts with an approved professional profile. A job description then provides context for tailoring, and a comparison screen lets the applicant review changes before exporting.', flow: ['Approve profile', 'Add job description', 'Generate a draft', 'Review changes', 'Export to PDF'], images: [projectImages.dream_job[1], projectImages.dream_job[4], projectImages.dream_job[5]], imageLayout: 'comparison' },

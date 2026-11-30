@@ -219,3 +219,5 @@ main:focus { outline: none; }
 .case-live-note { color: var(--muted); margin-top: 8px; font-size: .88rem; }
 .case-extra-gallery { padding-top: 32px; }
 .case-extra-gallery h2 { font-size: clamp(1.7rem, 3.15vw, 3rem); letter-spacing: -.06em; margin-bottom: 22px; }
+
+.case-section-copy .case-live { margin: 12px 0 0; }
