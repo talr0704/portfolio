@@ -35,7 +35,7 @@ npm run preview
 
 The uploaded originals live under `images/`. The build stages only images referenced by published projects, sections, or collection items. Five case studies are published and the two MindPlay collections are drafts.
 
-Wedding originals containing event or guest information and Dream Job screenshots with profile or résumé data are excluded from the build. Only add anonymized wedding screenshots or fictional demonstration data. Keep content review notes in the ignored workspace-only `PORTFOLIO_CONTENT_REVIEW.md`.
+Wedding originals that show private event or guest details are excluded from the build. The original Dream Job CV Builder capture is replaced by a capture using fictional data. Only add anonymized wedding screenshots or fictional demonstration data. Keep content review notes in the ignored workspace-only `PORTFOLIO_CONTENT_REVIEW.md`.
 
 ## Deploy
 

@@ -70,7 +70,7 @@ export default function ProjectPage() {
     <div className="shell case-body" style={{ '--project-accent': project.accent } as CSSProperties}>
       {project.overview && <CaseStudySection section={{ title: 'Overview', text: project.overview }} />}
       {project.sections?.map(section => <CaseStudySection key={section.title} section={section} />)}
-      {project.gallery?.length ? <ImageGallery images={project.gallery} layout="comparison" /> : null}
+      {project.gallery?.length ? <section className="case-extra-gallery"><h2>More from the project</h2><ImageGallery images={project.gallery} layout="comparison" /></section> : null}
       {project.collection && <Collection collection={project.collection} />}
       <div className="case-end">
         {project.liveUrl && <LiveProjectLink url={project.liveUrl} prominent />}

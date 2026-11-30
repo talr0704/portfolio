@@ -60,7 +60,7 @@ export function ProjectHero({ project }: { project: Project }) {
     <p className="eyebrow">{project.type}</p>
     <h1>{project.title}</h1>
     <p className="case-subtitle">{project.subtitle ?? project.description}</p>
-    {project.liveUrl && <div className="case-live"><LiveProjectLink url={project.liveUrl} prominent /></div>}
+    {project.liveUrl && <div className="case-live"><LiveProjectLink url={project.liveUrl} prominent />{project.liveNote && <p className="case-live-note">{project.liveNote}</p>}</div>}
     <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
       {project.heroImages?.length ? <div className="case-hero-images"><ImageGallery images={project.heroImages} eager /></div> : <ProjectArt project={project} eager />}
     </m.div>

@@ -49,6 +49,7 @@ export type Project = {
   technologies?: string[]
   gallery?: ImageAsset[]
   liveUrl?: string
+  liveNote?: string
   collection?: ProjectCollection
   slug: string
   title: string
@@ -118,7 +119,9 @@ export const projects: Project[] = [
     categories: ['Game Design', 'Illustration', 'Animation'],
     disciplines: ['Game Design', 'Creative Development', 'Visual & Motion Design'],
     status: 'published',
+    liveUrl: 'https://talr0704.github.io/animation_studio/game.html',
     cover: projectImages.popa[0],
+    gallery: [0, 5, 6, 7, 11, 12, 14, 15, 22].map(index => projectImages.popa[index]),
     heroImages: [projectImages.popa[17]],
     sections: [
       { title: 'Building a place to play', layout: 'split', text: 'A sofa, window and wardrobe make the living room feel lived-in. A separate prop sheet shows the furniture and smaller objects that give each scene its identity.', images: [projectImages.popa[16], projectImages.popa[19]] },
@@ -143,11 +146,13 @@ export const projects: Project[] = [
     disciplines: ['Product & UX/UI', 'Creative Development', 'Visual & Motion Design'],
     technologies: ['React', 'TypeScript', 'Vite', 'IndexedDB', 'Cloudflare Workers'],
     status: 'published',
+    liveUrl: 'https://talr0704.github.io/dream_job/',
+    liveNote: 'The browser workspace is public. AI features require authorized access.',
     cover: projectImages.dream_job[0],
     sections: [
-      { title: 'One profile, multiple applications', layout: 'feature', text: 'The workflow starts with an approved professional profile. A job description then provides context for tailoring, and a comparison screen lets the applicant review changes before exporting.', flow: ['Approve profile', 'Add job description', 'Generate a draft', 'Review changes', 'Export to PDF'], images: [projectImages.dream_job[1]] },
+      { title: 'One profile, multiple applications', layout: 'feature', text: 'The workflow starts with an approved professional profile. A job description then provides context for tailoring, and a comparison screen lets the applicant review changes before exporting.', flow: ['Approve profile', 'Add job description', 'Generate a draft', 'Review changes', 'Export to PDF'], images: [projectImages.dream_job[1], projectImages.dream_job[4], projectImages.dream_job[5]], imageLayout: 'comparison' },
       { title: 'Review is part of writing', layout: 'technical', text: 'The implementation sends generation and refinement requests through an authenticated Cloudflare Worker. The approved profile provides protected facts, and changes need review before export. Profiles and saved copies are stored in the browser using IndexedDB.' },
-      { title: 'Playful workspace, professional output', layout: 'full', text: 'The pastel skyline and pixel lettering belong to the writing workspace. The résumé has a separate, restrained A4 layout. A later revision kept the preview in sync with draft edits and enforced a single page at export, so applicants can see how an edit affects space before sending the document.', images: [projectImages.dream_job[0]] },
+      { title: 'Playful workspace, professional output', layout: 'full', text: 'The pastel skyline and pixel lettering belong to the writing workspace. The résumé has a separate, restrained A4 layout. A later revision kept the preview in sync with draft edits and enforced a single page at export, so applicants can see how an edit affects space before sending the document.', images: [projectImages.dream_job[0], { src: 'images/dream-job-demo/cv-builder.png', alt: 'CV Builder with a tailored draft and live A4 preview using fictional data', width: 1140, height: 1316, caption: 'CV Builder with fictional data.' }, projectImages.dream_job[3]] },
     ],
   },
   {
@@ -191,7 +196,7 @@ export const projects: Project[] = [
     sections: [
       { title: 'Invitation first, logistics in reach', layout: 'feature', text: 'The guest experience brings event information, directions and the RSVP into one mobile-friendly flow. The form supports yes, no and maybe, along with guest counts when the invitation allows them.', flow: ['Open invitation', 'Review details', 'Choose attendance', 'Confirm response'], images: [{ src: 'images/wedding-demo/attendance-form.png', alt: 'Mobile RSVP form with attendance choices, party counts and optional notes', width: 452, height: 605, caption: 'Mobile attendance form from the local demo.' }] },
       { title: 'An illustrated identity', layout: 'full', text: 'The green landscape, painted clouds and small icons tie the invitation design to its digital version. The couple animation went through an expression study with gaze and smile changes. That version was reverted in favor of the original blink, keeping the movement brief on a page where guests need to read details and respond.', images: [projectImages.wedding[4], projectImages.wedding[3], projectImages.wedding[7]], imageLayout: 'comparison' },
-      { title: 'The host’s view', layout: 'technical', text: 'The dashboard separates invitation status from confirmed headcounts, so a tentative reply doesn’t inflate the total. As host tools expanded to include bulk actions, the table was revised so the rows scroll within it. The guest form and host tools use separate access controls.' },
+      { title: 'The host’s view', layout: 'technical', text: 'The dashboard separates invitation status from confirmed headcounts, so a tentative reply doesn’t inflate the total. As host tools expanded to include bulk actions, the table was revised so the rows scroll within it. The guest form and host tools use separate access controls.', images: [projectImages.wedding[8], projectImages.wedding[11]] },
     ],
   },
   {
