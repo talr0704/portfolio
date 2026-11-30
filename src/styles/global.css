@@ -133,7 +133,10 @@ main:focus { outline: none; }
 .image-gallery figcaption { margin-top: 7px; color: var(--muted); font-size: .8rem; }
 .case-hero-images { background: var(--project-accent); padding: clamp(16px, 5vw, 64px); }
 .case-hero-images .image-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
-.case-hero-images figure:first-child { grid-column: 1 / -1; }
+.case-hero-images figure:first-child { grid-column: 1 / -1; width: min(100%, 835px); justify-self: center; }
+.case-hero-images img { border: 1px solid #22251f25; }
+.case-hero-images figcaption { color: var(--project-ink); }
+.gallery-showcase figure { width: min(100%, 1040px); justify-self: center; }
 .lightbox { padding: 0; border: 0; max-width: min(94vw, 1400px); max-height: 94vh; background: var(--paper); }
 .lightbox::backdrop { background: #191d18e8; }
 .lightbox-inner { position: relative; padding: 45px 12px 10px; }
@@ -168,7 +171,7 @@ main:focus { outline: none; }
   .footer-inner > span { order: 3; flex-basis: 100%; }
   .project-meta { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .palette { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .gallery-comparison { grid-template-columns: 1fr; }
+  .gallery-comparison, .case-hero-images .image-gallery { grid-template-columns: 1fr; }
   .gallery-sequence { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 

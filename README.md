@@ -27,9 +27,17 @@ npm run preview
 
 ## Asset inventory
 
-The supplied brief was the only attachment during implementation. It provided written case-study details and the original color values. The repository began empty.
+The uploaded originals live under `images/`. Their filenames, original dimensions and English alt text are mapped in `src/data/projectImages.ts`. The build copies the originals referenced by published projects into `dist/images/`. Draft galleries stay out of the build.
 
-Still needed for MindPlay Code: legacy portfolio and case study HTML, original dashboard and folder screenshots, coding workspace screenshots, sign-in variations, dialogs and cards, logo, original robot drawings and contextual illustrations, motion preparation art, and the four original frames. A Lottie JSON can be integrated if one is supplied. The current project art is a typographic illustration for the portfolio presentation. Email, LinkedIn and a résumé file are also pending.
+| Upload folder | Images | Portfolio status |
+| --- | ---: | --- |
+| `mindplay_code` | 12 | Published in the MindPlay Code case study |
+| `popa` | 23 | Popa’s World draft |
+| `wedding` | 18 | Interactive Wedding Experience draft |
+| `dream_job` | 6 | Dream Job draft |
+| `witch_game` | 9 | The Cookie Atelier draft |
+
+AI Scam Detective still has no assets. The MindPlay Code wordmark is visible in the original sign-in screenshots. The uploaded motion sheet contains the four frames in one file. A standalone logo and Lottie JSON were not supplied. Email, LinkedIn and a résumé file are also pending.
 
 ## Deploy
 

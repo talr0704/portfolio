@@ -1,5 +1,5 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
-import { resolve } from 'node:path'
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { dirname, resolve } from 'node:path'
 import { profile } from '../src/data/profile.ts'
 import { publishedProjects } from '../src/data/projects.ts'
 
@@ -37,6 +37,20 @@ for (const [route, title, description, image] of routes) {
 }
 
 await writeFile(resolve(output, '404.html'), pageMarkup('Page not found — Tal Rozen', 'The requested page could not be found.', '<meta name="robots" content="noindex">'))
+
+// Keep the uploaded originals in place and stage only the images used by published projects.
+const uploadedImages = new Set()
+for (const project of publishedProjects) {
+  const assets = [project.cover, ...project.heroImages ?? [], ...project.sections?.flatMap(section => section.images ?? []) ?? []]
+  for (const asset of assets) {
+    if (asset && /^images\/[^/]+\/[^/]+$/u.test(asset.src)) uploadedImages.add(asset.src)
+  }
+}
+for (const path of uploadedImages) {
+  const destination = resolve(output, path)
+  await mkdir(dirname(destination), { recursive: true })
+  await copyFile(path, destination)
+}
 
 const urls = site ? routes.map(([route]) => `  <url><loc>${escape(`${site}/${route ? route + '/' : ''}`)}</loc></url>`).join('\n') : ''
 await writeFile(resolve(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
