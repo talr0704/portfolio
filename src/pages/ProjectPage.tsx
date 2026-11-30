@@ -1,12 +1,63 @@
+import type { CSSProperties } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ContactBand, Page } from '../components/Layout'
-import { AnimationSequence, ColorPalette, DesignComparison, NextProject, ProjectHero, ScreenshotShowcase, UserFlow } from '../components/Projects'
-import { publishedProjects } from '../data/projects'
+import { ColorPalette, ImageGallery, LiveProjectLink, NextProject, ProjectHero, ProjectMetadata, UserFlow } from '../components/Projects'
+import { type CaseSection, type Project, publishedProjects } from '../data/projects'
 
 export function NotFound() {
   return <Page title="Page not found — Tal Rozen" description="The requested page could not be found.">
     <section className="shell interior-heading"><h1>Page not found.</h1><Link className="button button-dark" to="/work">Explore work</Link></section>
   </Page>
+}
+
+function CaseMedia({ media }: { media: NonNullable<CaseSection['media']> }) {
+  if (media.kind === 'embed') {
+    if (!media.src.startsWith('https://')) return null
+    return <iframe className="case-media" title={media.title} src={media.src} loading="lazy" sandbox="allow-scripts" referrerPolicy="no-referrer" />
+  }
+
+  const base = import.meta.env.BASE_URL
+  return <video className="case-media" controls aria-label={media.title} preload="metadata" src={media.src.startsWith('https://') ? media.src : base + media.src}>
+    {media.captions && <track kind="captions" label="English" srcLang="en" src={base + media.captions} default />}
+  </video>
+}
+
+function CaseStudySection({ section }: { section: CaseSection }) {
+  return <section className={`case-section case-${section.layout ?? 'editorial'}`}>
+    <div className="case-section-heading"><h2>{section.title}</h2></div>
+    <div className="case-section-copy">
+      {section.quote && <p className="case-statement">{section.quote}</p>}
+      <p>{section.text}</p>
+      {section.items && <ul className="tag-list">{section.items.map(item => <li key={item}>{item}</li>)}</ul>}
+    </div>
+    {section.flow && <UserFlow steps={section.flow} />}
+    {section.colors && <ColorPalette colors={section.colors} />}
+    {!!section.images?.length && <ImageGallery images={section.images} layout={section.imageLayout} />}
+    {section.media && <CaseMedia media={section.media} />}
+  </section>
+}
+
+function Collection({ collection }: { collection: NonNullable<Project['collection']> }) {
+  return <div className="collection">
+    {collection.items.map(item => {
+      const gallery = [...(item.cover ? [item.cover] : []), ...(item.images ?? []).filter(image => image.src !== item.cover?.src)]
+      return <article className="collection-item" key={item.id}>
+        {'category' in item && <p className="eyebrow">{item.category}</p>}
+        <h2>{item.title}</h2>
+        <p>{item.description}</p>
+        <ImageGallery images={gallery} layout={gallery.length > 1 ? 'comparison' : 'showcase'} />
+        {'objective' in item && <ProjectMetadata metadata={{
+          'Learning objective': item.objective, Audience: item.audience, Language: item.language,
+          Difficulty: item.difficulty, Concepts: item.concepts.join(' · '),
+          ...(item.technologies?.length ? { Technologies: item.technologies.join(' · ') } : {}),
+        }} />}
+        {'context' in item && <ProjectMetadata metadata={{ Context: item.context, Contribution: item.contribution }} />}
+        {'embed' in item && item.embed && <CaseMedia media={item.embed} />}
+        {item.liveUrl && <LiveProjectLink url={item.liveUrl} label={collection.kind === 'exercises' ? 'Open Interactive Exercise' : 'Explore Live Project'} />}
+        {item.sections?.length ? <details><summary>Read more about {item.title}</summary>{item.sections.map(section => <CaseStudySection key={section.title} section={section} />)}</details> : null}
+      </article>
+    })}
+  </div>
 }
 
 export default function ProjectPage() {
@@ -16,22 +67,15 @@ export default function ProjectPage() {
 
   return <Page title={`${project.title} — Tal Rozen`} description={project.description}>
     <ProjectHero project={project} />
-    <div className="shell case-body">
-      {project.sections?.map((section, index) => {
-        const Gallery = section.imageLayout === 'comparison' ? DesignComparison : section.imageLayout === 'sequence' ? AnimationSequence : ScreenshotShowcase
-        return <section key={section.title} className={`case-section${index === (project.sections?.length ?? 0) - 1 ? ' outcome' : ''}`}>
-          <div className="case-section-heading"><span className="eyebrow">{String(index + 2).padStart(2, '0')}</span><h2>{section.title}</h2></div>
-          <div className="case-section-copy">
-            {section.quote && <p className="case-statement">{section.quote}</p>}
-            <p>{section.text}</p>
-            {section.items && <ul className="tag-list">{section.items.map(item => <li key={item}>{item}</li>)}</ul>}
-          </div>
-          {section.flow && <UserFlow steps={section.flow} />}
-          {section.colors && <ColorPalette colors={section.colors} />}
-          {!!section.images?.length && <Gallery images={section.images} />}
-        </section>
-      })}
-      <NextProject current={project} />
+    <div className="shell case-body" style={{ '--project-accent': project.accent } as CSSProperties}>
+      {project.overview && <CaseStudySection section={{ title: 'Overview', text: project.overview }} />}
+      {project.sections?.map(section => <CaseStudySection key={section.title} section={section} />)}
+      {project.gallery?.length ? <ImageGallery images={project.gallery} layout="comparison" /> : null}
+      {project.collection && <Collection collection={project.collection} />}
+      <div className="case-end">
+        {project.liveUrl && <LiveProjectLink url={project.liveUrl} prominent />}
+        <NextProject current={project} />
+      </div>
     </div>
     <ContactBand />
   </Page>

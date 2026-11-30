@@ -2,9 +2,8 @@ import { ArrowDown, ArrowDownRight, ArrowUpRight, Asterisk, Boxes, Braces, Gradu
 import { m } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ContactBand, Page, SectionHeading } from '../components/Layout'
-import { ProjectCard } from '../components/Projects'
+import { ProjectGallery } from '../components/Projects'
 import { profile, capabilities } from '../data/profile'
-import { publishedProjects } from '../data/projects'
 
 const icons = [PenTool, Braces, GraduationCap, Boxes]
 
@@ -36,7 +35,7 @@ export default function Home() {
     </section>
     <section id="selected-work" className="shell selected-work section-space">
       <div className="heading-row"><SectionHeading label="Portfolio">Selected Work</SectionHeading><Link className="text-link" to="/work">All work <ArrowUpRight size={17} aria-hidden /></Link></div>
-      <div className="project-grid">{publishedProjects.map(project => <ProjectCard key={project.slug} project={project} />)}</div>
+      <ProjectGallery />
     </section>
     <section className="capability-band section-space"><div className="shell capability-grid">
       <SectionHeading label="Capabilities">Where design<br /> meets technology.</SectionHeading>

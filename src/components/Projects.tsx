@@ -2,7 +2,7 @@ import { useRef, useState, type CSSProperties } from 'react'
 import { ArrowRight, ArrowUpRight, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { m } from 'framer-motion'
-import { type ImageAsset, type Project, publishedProjects } from '../data/projects'
+import { type ImageAsset, type Project, projectFilters, publishedProjects } from '../data/projects'
 
 const assetUrl = (path: string) => /^(https?:)?\/\//.test(path) ? path : import.meta.env.BASE_URL + path.replace(/^\//, '')
 
@@ -20,12 +20,32 @@ function ProjectArt({ project, eager }: { project: Project; eager?: boolean }) {
   </div>
 }
 
+export function LiveProjectLink({ url, prominent = false, label = 'Explore Live Project' }: { url: string; prominent?: boolean; label?: string }) {
+  if (!url.startsWith('https://')) return null
+  return <a className={prominent ? 'button button-dark' : 'text-link'} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`}>{label} <ArrowUpRight size={17} aria-hidden /></a>
+}
+
+export function ProjectGallery() {
+  const [filter, setFilter] = useState<(typeof projectFilters)[number] | 'All Projects'>('All Projects')
+  const visible = publishedProjects.filter(project => filter === 'All Projects' || project.disciplines.includes(filter))
+
+  return <>
+    <div className="project-filters" role="group" aria-label="Filter projects">
+      {(['All Projects', ...projectFilters] as const).map(label =>
+        <button key={label} type="button" aria-pressed={filter === label} onClick={() => setFilter(label)}>{label}</button>
+      )}
+    </div>
+    <p className="screen-reader-text" role="status">{visible.length} {visible.length === 1 ? 'project' : 'projects'}</p>
+    <div className="project-grid">{visible.map(project => <ProjectCard key={project.id} project={project} />)}</div>
+  </>
+}
+
 export function ProjectCard({ project }: { project: Project }) {
-  return <article className="project-card" style={projectColors(project)}>
+  return <article className={project.featured ? "project-card project-featured" : "project-card"} style={projectColors(project)}>
     <Link className="project-visual-link" to={`/work/${project.slug}`} aria-label={`View ${project.title} case study`}><ProjectArt project={project} /><span className="project-arrow"><ArrowUpRight aria-hidden /></span></Link>
     <div className="project-card-copy">
-      <div><p className="eyebrow">{project.categories.join(' / ')}</p><h3>{project.title}</h3></div>
-      <div><p>{project.description}</p><Link className="text-link" to={`/work/${project.slug}`}>View Case Study <ArrowUpRight size={17} aria-hidden /></Link></div>
+      <div><p className="eyebrow">{project.type}</p><h3>{project.title}</h3><p className="project-disciplines">{project.categories.join(' · ')}</p></div>
+      <div><p>{project.description}</p><Link className="text-link" to={`/work/${project.slug}`}>View Case Study <ArrowUpRight size={17} aria-hidden /></Link>{project.liveUrl && <LiveProjectLink url={project.liveUrl} label="Live Demo" />}</div>
     </div>
   </article>
 }
@@ -37,13 +57,19 @@ export function ProjectMetadata({ metadata }: { metadata: Record<string, string>
 export function ProjectHero({ project }: { project: Project }) {
   return <section className="shell case-hero" style={projectColors(project)}>
     <Link to="/work" className="text-link back-link">← All work</Link>
-    <p className="eyebrow">{project.categories.join(' / ')}</p>
+    <p className="eyebrow">{project.type}</p>
     <h1>{project.title}</h1>
     <p className="case-subtitle">{project.subtitle ?? project.description}</p>
+    {project.liveUrl && <div className="case-live"><LiveProjectLink url={project.liveUrl} prominent /></div>}
     <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
       {project.heroImages?.length ? <div className="case-hero-images"><ImageGallery images={project.heroImages} eager /></div> : <ProjectArt project={project} eager />}
     </m.div>
-    {project.metadata && <ProjectMetadata metadata={project.metadata} />}
+    <ProjectMetadata metadata={{
+      Disciplines: project.categories.join(' · '),
+      ...project.metadata,
+      ...(project.role ? { Role: project.role } : {}),
+      ...(project.technologies?.length ? { Technologies: project.technologies.join(' · ') } : {}),
+    }} />
   </section>
 }
 
@@ -84,12 +110,8 @@ export function ImageGallery({ images, layout = 'showcase', eager = false }: { i
   </>
 }
 
-export const ScreenshotShowcase = ({ images }: { images: ImageAsset[] }) => <ImageGallery images={images} layout="showcase" />
-export const DesignComparison = ({ images }: { images: ImageAsset[] }) => <ImageGallery images={images} layout="comparison" />
-export const AnimationSequence = ({ images }: { images: ImageAsset[] }) => <ImageGallery images={images} layout="sequence" />
-
 export function ColorPalette({ colors }: { colors: string[] }) {
-  return <ul className="palette" aria-label="MindPlay Code color palette">{colors.map(color => <li key={color}><span aria-hidden style={{ backgroundColor: color }} /><code>{color}</code></li>)}</ul>
+  return <ul className="palette" aria-label="Project color palette">{colors.map(color => <li key={color}><span aria-hidden style={{ backgroundColor: color }} /><code>{color}</code></li>)}</ul>
 }
 
 export function UserFlow({ steps }: { steps: string[] }) {
