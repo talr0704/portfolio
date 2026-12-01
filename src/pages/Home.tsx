@@ -30,7 +30,7 @@ export default function Home() {
     </section>
     <section id="selected-work" className="shell selected-work section-space">
       <div className="heading-row"><SectionHeading label="Portfolio">Selected Work</SectionHeading><Link className="text-link" to="/work">All work <ArrowUpRight size={17} aria-hidden /></Link></div>
-      <ProjectGallery />
+      <ProjectGallery homepage />
     </section>
     <VisualPlaygroundPreview />
     <section className="capability-band section-space"><div className="shell capability-grid">

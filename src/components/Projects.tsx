@@ -12,7 +12,8 @@ function Image({ asset, eager = false }: { asset: ImageAsset; eager?: boolean })
 
 const projectColors = (project: Project) => ({ '--project-accent': project.accent, '--project-ink': project.ink ?? '#22251f' }) as CSSProperties
 
-function ProjectArt({ project, eager }: { project: Project; eager?: boolean }) {
+function ProjectArt({ project, eager, coverOverride }: { project: Project; eager?: boolean; coverOverride?: ImageAsset }) {
+  if (coverOverride) return <div className="project-art image-art"><Image asset={coverOverride} eager={eager} /></div>
   if (project.cover && project.coverLayers?.length) {
     return <div className={`cover-composition cover-${project.slug}`} aria-hidden="true">
       {project.coverLayers.map((asset, index) => <div className={`cover-layer cover-layer-${index + 1}`} key={asset.src}><Image asset={asset} eager={eager} /></div>)}
@@ -30,7 +31,7 @@ export function LiveProjectLink({ url, prominent = false, label = 'Explore Live 
   return <a className={prominent ? 'button button-dark' : 'text-link'} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`}>{label} <ArrowUpRight size={17} aria-hidden /></a>
 }
 
-export function ProjectGallery() {
+export function ProjectGallery({ homepage = false }: { homepage?: boolean }) {
   const [filter, setFilter] = useState<(typeof projectFilters)[number] | 'All Projects'>('All Projects')
   const visible = publishedProjects.filter(project => filter === 'All Projects' || project.disciplines.includes(filter))
 
@@ -41,13 +42,13 @@ export function ProjectGallery() {
       )}
     </div>
     <p className="screen-reader-text" role="status">{visible.length} {visible.length === 1 ? 'project' : 'projects'}</p>
-    <div className="project-grid">{visible.map(project => <ProjectCard key={project.id} project={project} />)}</div>
+    <div className="project-grid">{visible.map(project => <ProjectCard key={project.id} project={project} coverOverride={homepage ? project.homepageCover : undefined} />)}</div>
   </>
 }
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project, coverOverride }: { project: Project; coverOverride?: ImageAsset }) {
   return <article className={project.featured ? "project-card project-featured" : "project-card"} style={projectColors(project)}>
-    <Link className="project-visual-link" to={`/work/${project.slug}`} aria-label={`View ${project.title} case study`}><ProjectArt project={project} /><span className="project-arrow"><ArrowUpRight aria-hidden /></span></Link>
+    <Link className="project-visual-link" to={`/work/${project.slug}`} aria-label={`View ${project.title} case study`}><ProjectArt project={project} coverOverride={coverOverride} /><span className="project-arrow"><ArrowUpRight aria-hidden /></span></Link>
     <div className="project-card-copy">
       <div><p className="eyebrow">{project.type}</p><h3>{project.title}</h3><p className="project-disciplines">{project.categories.join(' · ')}</p></div>
       <div><p>{project.description}</p><Link className="text-link" to={`/work/${project.slug}`}>View Case Study <ArrowUpRight size={17} aria-hidden /></Link>{project.liveUrl && <LiveProjectLink url={project.liveUrl} label="Live Demo" />}</div>

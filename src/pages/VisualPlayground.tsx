@@ -3,11 +3,12 @@ import type { CSSProperties } from 'react'
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Page, SectionHeading } from '../components/Layout'
-import { assetUrl, ImageGallery } from '../components/Projects'
-import { visualCategories, visualCollections, visualHighlights, visualIntroduction } from '../data/visualPlayground'
+import { assetUrl, ImageGallery, LiveProjectLink } from '../components/Projects'
+import { visualCategories, visualCollections, visualHighlights, visualIntroduction, visualProjectTypes } from '../data/visualPlayground'
 
 const allWork = 'All Work'
 const categories = [allWork, ...visualCategories] as const
+const contexts = ['All Project Types', ...visualProjectTypes] as const
 
 export function VisualPlaygroundPreview() {
   return <section className="visual-preview section-space"><div className="shell">
@@ -28,13 +29,19 @@ export function VisualPlaygroundPreview() {
 
 export default function VisualPlayground() {
   const [category, setCategory] = useState<(typeof categories)[number]>(allWork)
-  const collections = visualCollections.map(collection => ({
-    ...collection,
-    series: collection.series.map(series => ({
-      ...series,
-      works: series.works.filter(work => category === allWork || work.categories.includes(category)),
-    })).filter(series => series.works.length > 0),
-  })).filter(collection => collection.series.length > 0)
+  const [context, setContext] = useState<(typeof contexts)[number]>('All Project Types')
+  const collections = visualCollections
+    .filter(collection => context === 'All Project Types' || collection.projectType === context)
+    .map(collection => {
+      const cover = collection.cover && (category === allWork || collection.cover.categories.includes(category)) ? collection.cover : undefined
+      const series = collection.series.map(group => ({
+        ...group,
+        works: group.works.filter(work => category === allWork || work.categories.includes(category)),
+      })).filter(group => group.works.length > 0)
+      return { ...collection, cover, series }
+    })
+    .filter(collection => collection.cover || collection.series.length > 0)
+
 
   return <Page title="Visual Playground — Tal Rozen" description={visualIntroduction}>
     <section className="visual-hero shell">
@@ -50,21 +57,37 @@ export default function VisualPlayground() {
       </figure>
     </section>
     <section className="shell visual-work" id="visual-work" aria-label="Visual work gallery">
-      <div className="project-filters" role="group" aria-label="Filter visual work">
-        {categories.map(label => <button key={label} type="button" aria-pressed={category === label} onClick={() => setCategory(label)}>{label}</button>)}
+      <div className="visual-filter-bar">
+        <div className="project-filters" role="group" aria-label="Filter visual work">
+          {categories.map(label => <button key={label} type="button" aria-pressed={category === label} onClick={() => setCategory(label)}>{label}</button>)}
+        </div>
+        <label className="visual-context-filter">Project context
+          <select value={context} onChange={event => {
+            const selected = contexts.find(item => item === event.target.value)
+            if (selected) setContext(selected)
+          }}>
+            {contexts.map(item => <option key={item}>{item}</option>)}
+          </select>
+        </label>
       </div>
       <p className="screen-reader-text" role="status">{collections.length} {collections.length === 1 ? 'collection' : 'collections'}</p>
-      {collections.map(collection => <article key={collection.id} id={collection.id} className={`visual-collection visual-${collection.id}`} style={{ '--visual-accent': collection.accent } as CSSProperties}>
+      {collections.map(collection => <article key={collection.id} id={collection.id} className={`visual-collection visual-${collection.id} visual-layout-${collection.layout ?? 'editorial'}`} style={{ '--visual-accent': collection.accent } as CSSProperties}>
         <header className="visual-collection-header">
-          <div><p className="eyebrow">Professional · MindPlay</p><h2>{collection.title}</h2></div>
-          <div><p>{collection.description}</p><p className="visual-context">{collection.context}</p></div>
+          <div><p className="eyebrow">{collection.projectType}{collection.client && ` · ${collection.client}`}</p><h2>{collection.title}</h2></div>
+          <div><p>{collection.description}</p><p className="visual-context">{collection.context}</p>
+            <p className="visual-contribution">{collection.contribution}</p>
+            {collection.tools?.length ? <p className="visual-context">{collection.tools.join(' · ')}</p> : null}
+            {collection.liveUrl && <LiveProjectLink url={collection.liveUrl} label="Open project website" />}
+            {collection.relatedProject && <Link className="text-link" to={`/work/${collection.relatedProject}`}>View case study <ArrowUpRight size={15} aria-hidden /></Link>}
+          </div>
         </header>
+        {collection.cover && <ImageGallery key={category} images={[collection.cover]} layout="visual-featured" />}
         {collection.series.map(series => <section className="visual-series" key={series.title ?? collection.id} aria-label={series.title ?? collection.title}>
           {series.title && <h3>{series.title}</h3>}
           <ImageGallery key={category} images={series.works} layout="visual" />
         </section>)}
       </article>)}
-      <p className="visual-credit">Visual work by Tal Rozen for MindPlay, with AI-assisted design and illustration workflows.</p>
+      {collections.length === 0 && <p className="visual-empty">No works match these filters.</p>}
     </section>
   </Page>
 }

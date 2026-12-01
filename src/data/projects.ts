@@ -64,6 +64,7 @@ export type Project = {
   status: 'draft' | 'published'
   cover?: ImageAsset
   coverLayers?: ImageAsset[]
+  homepageCover?: ImageAsset
   state?: string
   heroImages?: ImageAsset[]
   metadata?: Record<string, string>
@@ -171,6 +172,7 @@ export const projects: Project[] = [
     status: 'published',
     liveUrl: 'https://talr0704.github.io/animation_studio/game.html',
     cover: projectImages.popa[9],
+    homepageCover: projectImages.popa[17],
     coverLayers: [projectImages.popa[9], projectImages.popa[13], popaCharacter],
     state: 'Playable browser prototype',
     heroImages: [projectImages.popa[17]],
@@ -225,6 +227,7 @@ export const projects: Project[] = [
     disciplines: ['Game Design', 'Visual & Motion Design'],
     status: 'published',
     cover: projectImages.witch_game[6],
+    homepageCover: projectImages.witch_game[6],
     coverLayers: [projectImages.witch_game[6], projectImages.witch_game[2], projectImages.witch_game[5]],
     state: 'Visual game concept',
     heroImages: [projectImages.witch_game[2]],

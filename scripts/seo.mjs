@@ -41,12 +41,15 @@ for (const [route, title, description, image] of routes) {
 await writeFile(resolve(output, '404.html'), pageMarkup('Page not found — Tal Rozen', 'The requested page could not be found.', '<meta name="robots" content="noindex">'))
 
 // Keep the uploaded originals in place and stage only the images used by published projects.
-const uploadedImages = new Set(visualCollections.flatMap(collection => collection.series.flatMap(series => series.works.map(work => work.src))))
+const uploadedImages = new Set(visualCollections.flatMap(collection => [
+  ...(collection.cover ? [collection.cover.src] : []),
+  ...collection.series.flatMap(series => series.works.map(work => work.src)),
+]))
 const sectionAssets = sections => sections?.flatMap(section => [...(section.images ?? []), section.media?.poster]) ?? []
 for (const project of publishedProjects) {
   const items = project.collection?.items ?? []
   const assets = [
-    project.cover, ...(project.coverLayers ?? []), ...(project.heroImages ?? []), ...(project.gallery ?? []),
+    project.cover, project.homepageCover, ...(project.coverLayers ?? []), ...(project.heroImages ?? []), ...(project.gallery ?? []),
     ...sectionAssets(project.sections),
     ...items.flatMap(item => [item.cover, ...(item.images ?? []), ...sectionAssets(item.sections)]),
   ]
