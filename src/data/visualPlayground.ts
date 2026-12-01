@@ -213,7 +213,7 @@ const collections: VisualCollection[] = [
     description: 'Our team developed a website for AMDA, an organization supporting people affected by dementia and Alzheimer’s disease. The graduation poster presents the caregiver-facing guides, illustrated scenarios and responsive website alongside the visual system.',
     context: 'Collaborative B.A. graduation project · HIT',
     projectType: 'Academic Projects',
-    contribution: 'Collaborative graduation project. The website and presentation materials show the team’s work.',
+    contribution: 'I designed the graduation poster and created its illustrations independently. Our team developed the website.',
     cover: work('amda-graduation-poster', 'HIT graduation poster for AMDA showing illustrated behavior scenarios and three website screens', 4503, 5282, 'Print Design', 'Graphic Design', 'UX/UI Design'),
     accent: '#dcebe5',
     layout: 'poster',
