@@ -395,3 +395,37 @@ video.case-media { aspect-ratio: auto; max-height: 650px; background: #201d18; }
 .project-hero-visual { margin-top: clamp(16px, 3.5vw, 38px); }
 
 .about-tools { margin-top: 12px; }
+
+.collection-previews { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); align-items: start; }
+.collection-preview { min-width: 0; border: 1px solid var(--rule); scroll-margin-top: 14px; }
+.collection-preview.is-open { grid-column: 1 / -1; background: var(--visual-accent); }
+.collection-preview-image { display: grid; place-items: center; aspect-ratio: 1.36; padding: 14px; background: var(--visual-accent); }
+.collection-preview-image img { max-height: 100%; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.collection-preview-copy { padding: 15px 15px 17px; }
+.collection-preview h2 { font-size: clamp(1.35rem, 2.5vw, 2.05rem); letter-spacing: -.055em; margin-block: 6px 11px; }
+.collection-preview .text-link { background: transparent; color: inherit; border: 0; border-bottom: 1px solid currentColor; padding-inline: 0; }
+.collection-preview .text-link[aria-expanded=true] svg { rotate: 180deg; }
+.collection-preview.is-open .collection-preview-copy { padding: clamp(17px, 4vw, 52px); padding-bottom: 0; }
+.collection-preview.is-open h2 { font-size: clamp(2.05rem, 5vw, 4.4rem); }
+.collection-preview .visual-collection { margin: 0; padding-top: 18px; }
+.collection-description { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px 24px; margin-bottom: 22px; }
+.collection-description .visual-context:first-child { margin-top: 0; }
+.collection-description .text-link { margin-top: 9px; }
+.gallery-art-studies { display: grid; grid-template-columns: 1.2fr 1fr 1fr; align-items: start; }
+.gallery-art-studies img { object-fit: contain; }
+.visual-selected-illustrations .gallery-visual { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.visual-selected-illustrations .gallery-visual figure { grid-column: auto; }
+.visual-selected-illustrations .gallery-visual figure:only-of-type { grid-column: 1 / -1; }
+.visual-selected-illustrations .gallery-visual figure:only-of-type img { width: min(100%, 830px); }
+.visual-show-all { margin-top: 22px; background: transparent; border: 1px solid var(--rule); }
+
+@media (max-width: 800px) {
+  .collection-previews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .collection-description, .gallery-art-studies { grid-template-columns: 1fr; }
+  .collection-preview-image { padding: 6px; }
+  .collection-preview-copy { padding: 10px; }
+  .collection-preview h2 { font-size: clamp(1.25rem, 5.15vw, 1.65rem); }
+  .collection-preview .eyebrow { font-size: .59rem; }
+}

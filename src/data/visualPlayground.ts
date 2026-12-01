@@ -9,7 +9,7 @@ export const visualProjectTypes = ['Professional Work', 'Independent Projects', 
 type VisualProjectType = typeof visualProjectTypes[number]
 type VisualCategory = typeof visualCategories[number]
 type VisualWork = ImageAsset & { categories: VisualCategory[] }
-type VisualSeries = { title?: string; works: VisualWork[] }
+type VisualSeries = { title?: string; layout?: 'visual' | 'art-studies'; works: VisualWork[] }
 type VisualCollection = {
   id: string
   title: string
@@ -31,6 +31,12 @@ type VisualCollection = {
 function work(file: string, alt: string, width: number, height: number, ...categories: VisualCategory[]): VisualWork {
   return { src: `images/visual-playground/${file}.png`, alt, width, height, categories }
 }
+
+function study(file: string, alt: string, width: number, height: number, ...categories: VisualCategory[]): VisualWork {
+  return { src: `images/selected-illustrations/${file}.webp`, alt, width, height, categories }
+}
+
+const jellyfish = study('jellyfish', 'Colorful jellyfish against a dark background', 1837, 1905, 'Illustration')
 
 const robotTelephone = work('robot-telephone', 'MindPlay robot holding a yellow telephone handset', 581, 405, 'Character Design', 'Illustration')
 const weeklyLoops = work('weekly-loops', 'Hebrew weekly concept poster explaining Python for and while loops', 491, 604, 'Educational Design', 'Illustration', 'Digital Design')
@@ -236,7 +242,33 @@ const collections: VisualCollection[] = [
     ] }],
   },
 
+  {
+    id: 'selected-illustrations',
+    title: 'Selected Illustrations & Art Studies',
+    description: 'A selection of personal artwork exploring character design, traditional drawing, color, lighting and visual expression. These studies reflect the artistic foundations behind my digital design and interactive work.',
+    context: 'Personal illustration and drawing studies',
+    projectType: 'Personal Projects',
+    contribution: 'Personal artwork by Tal Rozen.',
+    accent: '#eee9e1',
+    series: [
+      { title: 'Color & light', layout: 'art-studies', works: [
+        jellyfish,
+        study('plant-light', 'Potted plant in a beam of warm light casting a long shadow', 1870, 1905, 'Illustration'),
+        study('portrait', 'Grayscale portrait of a woman with dreadlocks', 1608, 1905, 'Illustration'),
+      ] },
+      { title: 'Character sketches', works: [
+        study('male-character', 'Pencil study of a stylized man with angular features', 1231, 1905, 'Character Design', 'Illustration'),
+        study('female-character', 'Pencil study of a stylized woman with swept hair', 1572, 1905, 'Character Design', 'Illustration'),
+      ] },
+      { title: 'Observational drawing', works: [
+        study('frog-study', 'Realistic pencil drawing of a frog viewed from the side', 1905, 1245, 'Illustration'),
+      ] },
+    ],
+  },
+
 ]
+
+export const featuredVisualCollections = ['mascot', 'educational', 'matchia', 'eat-e', 'amda', 'selected-illustrations']
 
 export const visualCollections = collections.filter(collection => collection.status !== 'draft')
 
