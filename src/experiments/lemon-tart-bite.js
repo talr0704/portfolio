@@ -96,9 +96,10 @@ canvas.addEventListener('keydown', event => {
 const resize = () => {
   const {clientWidth: width, clientHeight: height} = stage;
   if (!width || !height) return;
-  camera.aspect = width / height;
-  camera.zoom = Math.min(1, camera.aspect / .99);
-  camera.updateProjectionMatrix();
+  camera.zoom = Math.min(1, width / height / .99);
+  // Raise the model within the canvas so it sits closer to the hint.
+  const verticalOffset = Math.min(28, Math.round(height * .08));
+  camera.setViewOffset(width, height, 0, verticalOffset, width, height);
   renderer.setSize(width, height);
 };
 new ResizeObserver(resize).observe(stage);
