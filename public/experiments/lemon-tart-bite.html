@@ -7,14 +7,24 @@
   <style>
     * { box-sizing: border-box }
     html, body { height: 100%; margin: 0 }
-    body { display: grid; grid-template-rows: minmax(0, 1fr) auto; color: #704f3e; font: 14px/1.4 system-ui, sans-serif }
-    #stage { position: relative; min-width: 0; min-height: 0; overflow: hidden }
+    body { position: relative; color: #704f3e; font: 14px/1.4 system-ui, sans-serif }
+    #stage { position: relative; height: calc(100% - 46px); overflow: hidden }
     canvas { display: block; cursor: grab }
     canvas:active { cursor: grabbing }
     canvas:focus-visible { outline: 2px solid #906b56; outline-offset: -4px }
     #stats { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; margin: 0; padding: 16px }
-    .hint { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; padding: 0 8px 12px; text-align: center }
-    .hint svg { flex: 0 0 51px; color: #906b56 }
+    .hint {
+      position: absolute;
+      top: clamp(12px, 5vw, 24px);
+      right: clamp(12px, 5vw, 28px);
+      display: grid;
+      max-width: calc(100% - 24px);
+      margin: 0;
+      font-size: clamp(17px, 4vw, 20px);
+      text-align: right;
+      pointer-events: none;
+    }
+    .hint svg { justify-self: start; width: clamp(64px, 16vw, 82px); height: auto; color: #906b56 }
     [hidden] { display: none !important }
   </style>
 </head>
@@ -23,10 +33,10 @@
     <p id="stats" role="status">Loading the 3D tart…</p>
   </main>
   <p class="hint" id="hint" hidden>
-    <svg width="51" height="34" viewBox="0 0 51 34" fill="none" aria-hidden="true">
-      <path d="M3 29C17 33 34 29 33 21C32 14 20 14 21 22C22 29 39 26 44 6M36 11L44 6L47 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
     <span>Drag to rotate or tap to take a bite.</span>
+    <svg width="82" height="52" viewBox="0 0 82 52" fill="none" aria-hidden="true">
+      <path d="M77 5C66 16 48 24 36 20C25 16 34 5 42 12C51 21 31 37 7 43M16 31L7 43L22 46" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
   </p>
   <script src="./lemon-tart-bite.js" defer></script>
 </body>
