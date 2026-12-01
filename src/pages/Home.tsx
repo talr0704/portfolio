@@ -1,3 +1,4 @@
+import { VisualPlaygroundPreview } from './VisualPlayground'
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Boxes, Braces, GraduationCap, PenTool } from 'lucide-react'
 import { m } from 'framer-motion'
 import { Link } from 'react-router-dom'
@@ -32,6 +33,7 @@ export default function Home() {
       <div className="heading-row"><SectionHeading label="Portfolio">Selected Work</SectionHeading><Link className="text-link" to="/work">All work <ArrowUpRight size={17} aria-hidden /></Link></div>
       <ProjectGallery />
     </section>
+    <VisualPlaygroundPreview />
     <section className="capability-band section-space"><div className="shell capability-grid">
       <SectionHeading label="Capabilities">Where design<br /> meets technology.</SectionHeading>
       <div className="capability-list">{capabilities.map(({ title, skills }, index) => {

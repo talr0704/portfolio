@@ -10,6 +10,7 @@ import Home from './pages/Home'
 import Work from './pages/Work'
 import About from './pages/About'
 import Contact from './pages/Contact'
+import VisualPlayground from './pages/VisualPlayground'
 import ProjectPage, { NotFound } from './pages/ProjectPage'
 
 function Site() {
@@ -33,6 +34,7 @@ function Site() {
       <Route path="/" element={<Home />} />
       <Route path="/work" element={<Work />} />
       <Route path="/work/:slug" element={<ProjectPage />} />
+      <Route path="/visual-playground" element={<VisualPlayground />} />
       <Route path="/about" element={<About />} />
       <Route path="/contact" element={<Contact />} />
       <Route path="*" element={<NotFound />} />

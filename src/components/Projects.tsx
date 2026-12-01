@@ -86,7 +86,7 @@ export function ImageGallery({ images, layout = 'showcase', eager = false }: { i
   if (!images.length) return null
   return <>
     <div className={`image-gallery gallery-${layout}`}>
-      {images.map((asset, index) => <m.figure key={asset.src}
+      {images.map((asset, index) => <m.figure key={asset.src} data-shape={asset.width / asset.height >= 1.35 ? 'wide' : 'portrait'}
         initial={eager ? false : { y: 8 }}
         whileInView={{ y: 0 }}
         viewport={{ once: true, amount: 0.15 }}

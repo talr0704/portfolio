@@ -4,7 +4,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { m } from 'framer-motion'
 import { profile } from '../data/profile'
 
-const navigation = [{ label: 'Work', to: '/work' }, { label: 'About', to: '/about' }, { label: 'Contact', to: '/contact' }]
+const navigation = [{ label: 'Work', to: '/work' }, { label: 'Visual Playground', to: '/visual-playground' }, { label: 'About', to: '/about' }, { label: 'Contact', to: '/contact' }]
 
 export function Header() {
   const [open, setOpen] = useState(false)
