@@ -172,11 +172,11 @@ export const projects: Project[] = [
     liveUrl: 'https://dream-job-api.tal070498.workers.dev/',
     liveNote: 'Some features may require authorized access.',
     cover: projectImages.dream_job[0],
-    heroImages: [projectImages.dream_job[1]],
+    heroImages: [projectImages.dream_job[0]],
     sections: [
       { title: 'One profile, multiple applications', layout: 'feature', text: 'The workflow starts with an approved professional profile. A job description then provides context for tailoring, and a comparison screen lets the applicant review changes before exporting.', flow: ['Approve profile', 'Add job description', 'Generate a draft', 'Review changes', 'Export to PDF'], images: [projectImages.dream_job[1], projectImages.dream_job[4], projectImages.dream_job[5]], imageLayout: 'comparison' },
       { title: 'Review is part of writing', layout: 'technical', text: 'The implementation sends generation and refinement requests through an authenticated Cloudflare Worker. The approved profile provides protected facts, and changes need review before export. Profiles and saved copies are stored in the browser using IndexedDB.' },
-      { title: 'Playful workspace, professional output', layout: 'full', text: 'The pastel skyline and pixel lettering belong to the writing workspace. The résumé has a separate, restrained A4 layout. A later revision kept the preview in sync with draft edits and enforced a single page at export, so applicants can see how an edit affects space before sending the document.', images: [projectImages.dream_job[0], { src: 'images/dream-job-demo/cv-builder.png', alt: 'CV Builder with a tailored draft and live A4 preview using fictional data', width: 1140, height: 1316, caption: 'CV Builder with fictional data.' }, projectImages.dream_job[3]] },
+      { title: 'Playful workspace, professional output', layout: 'full', text: 'The pastel skyline and pixel lettering belong to the writing workspace. The résumé has a separate, restrained A4 layout. A later revision kept the preview in sync with draft edits and enforced a single page at export, so applicants can see how an edit affects space before sending the document.', images: [{ src: 'images/dream-job-demo/cv-builder.png', alt: 'CV Builder with a tailored draft and live A4 preview using fictional data', width: 1140, height: 1316, caption: 'CV Builder with fictional data.' }, projectImages.dream_job[3]] },
     ],
   },
   {
