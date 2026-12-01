@@ -68,6 +68,25 @@ export type Project = {
 
 const [signIn, dashboard, signInRounded, signInCompact, folders, projectDialogs, folderDialogs, workspace, robotParts, robotFrames, robotWave, robotStep] = projectImages.mindplay_code
 
+const weddingDesktop = {
+  src: 'images/wedding-demo/guest-desktop.png',
+  alt: 'Desktop wedding invitation with an illustrated couple, painted clouds and attendance options',
+  width: 1280, height: 820,
+  caption: 'Desktop invitation, captured with fictional event and guest details.',
+}
+const weddingMobile = {
+  src: 'images/wedding-demo/guest-mobile.png',
+  alt: 'Mobile wedding invitation with the illustrated header and RSVP controls',
+  width: 390, height: 760,
+  caption: 'Mobile invitation, captured with fictional details.',
+}
+const weddingDashboard = {
+  src: 'images/wedding-demo/host-dashboard.png',
+  alt: 'Host dashboard with response totals, filters and fictional guest entries',
+  width: 1280, height: 920,
+  caption: 'Host dashboard with fictional guests and no contact information.',
+}
+
 export const projects: Project[] = [
   {
     id: 'mindplay-code',
@@ -124,15 +143,15 @@ export const projects: Project[] = [
     disciplines: ['Game Design', 'Creative Development', 'Visual & Motion Design'],
     status: 'published',
     liveUrl: 'https://talr0704.github.io/animation_studio/game.html',
-    cover: projectImages.popa[0],
-    gallery: [0, 5, 6, 7, 11, 12, 14, 15, 22].map(index => projectImages.popa[index]),
+    cover: projectImages.popa[9],
     heroImages: [projectImages.popa[17]],
     sections: [
-      { title: 'Building a place to play', layout: 'split', text: 'A sofa, window and wardrobe make the living room feel lived-in. A separate prop sheet shows the furniture and smaller objects that give each scene its identity.', images: [projectImages.popa[16], projectImages.popa[19]] },
+      { title: 'Building a place to play', layout: 'split', text: 'A sofa, window and wardrobe make the living room feel lived-in. A separate prop sheet shows the furniture and smaller objects that give each scene its identity.', images: [projectImages.popa[0], projectImages.popa[16], projectImages.popa[19]] },
       { title: 'One character, many expressions', layout: 'character', text: 'The character sheets show how Popa’s silhouette, proportions and expressions carry across scenes. The browser rig puts separately drawn parts into a shared pose. Animation clips and outfit placement data can be reused across activities.', images: [projectImages.popa[21], projectImages.popa[20]], imageLayout: 'comparison' },
-      { title: 'Dress-up and styling', layout: 'feature', text: 'The closet organizes outfits as sets, with a dedicated view for choosing a look. The salon uses a before-and-after result to show what the player changed.', images: [projectImages.popa[13], projectImages.popa[18], projectImages.popa[1], projectImages.popa[2], projectImages.popa[3]], imageLayout: 'comparison' },
-      { title: 'Small actions, visible changes', layout: 'full', text: 'To make the garden feel like part of the world, the prototype moved watering and harvesting out of menus and into the illustrated scene. The player drags a watering can over the soil and later drags berries into a basket. The garden now has a repeatable harvest practice mode that leaves saved story progress intact.', images: [projectImages.popa[9], projectImages.popa[10], projectImages.popa[4], projectImages.popa[8]], imageLayout: 'comparison' },
-      { title: 'Editing motion inside the game', layout: 'technical', text: 'The animation workflow moved into the game scenes, where the illustrator can check placement against the actual scenery. A shared timeline keeps the authored frame still while it is being edited. One-shot playback then previews the motion in context, and the result can be exported as JSON.' },
+      { title: 'Dress-up and styling', layout: 'feature', text: 'The closet organizes outfits as sets, with a dedicated view for choosing a look. The salon uses a before-and-after result to show what the player changed.', images: [projectImages.popa[13], projectImages.popa[18], projectImages.popa[1], projectImages.popa[2], projectImages.popa[3], projectImages.popa[14], projectImages.popa[15]], imageLayout: 'comparison' },
+      { title: 'Small actions, visible changes', layout: 'full', text: 'To make the garden feel like part of the world, the prototype moved watering and harvesting out of menus and into the illustrated scene. The player drags a watering can over the soil and later drags berries into a basket. The garden now has a repeatable harvest practice mode that leaves saved story progress intact.', images: [projectImages.popa[9], projectImages.popa[10], projectImages.popa[11], projectImages.popa[12]], imageLayout: 'comparison' },
+      { title: 'From decorating to hatching', layout: 'feature', text: 'The egg activity moves from painting a surface to revealing the hatch. The screenshots show the variation in colors and patterns as well as the change in scale between the workspace and its close-up.', images: [projectImages.popa[4], projectImages.popa[8], projectImages.popa[5], projectImages.popa[6], projectImages.popa[7]], imageLayout: 'comparison' },
+      { title: 'Editing motion inside the game', layout: 'technical', text: 'The animation workflow moved into the game scenes, where the illustrator can check placement against the actual scenery. A shared timeline keeps the authored frame still while it is being edited. One-shot playback then previews the motion in context, and the result can be exported as JSON.', images: [projectImages.popa[22]] },
     ],
   },
   {
@@ -153,6 +172,7 @@ export const projects: Project[] = [
     liveUrl: 'https://dream-job-api.tal070498.workers.dev/',
     liveNote: 'Some features may require authorized access.',
     cover: projectImages.dream_job[0],
+    heroImages: [projectImages.dream_job[1]],
     sections: [
       { title: 'One profile, multiple applications', layout: 'feature', text: 'The workflow starts with an approved professional profile. A job description then provides context for tailoring, and a comparison screen lets the applicant review changes before exporting.', flow: ['Approve profile', 'Add job description', 'Generate a draft', 'Review changes', 'Export to PDF'], images: [projectImages.dream_job[1], projectImages.dream_job[4], projectImages.dream_job[5]], imageLayout: 'comparison' },
       { title: 'Review is part of writing', layout: 'technical', text: 'The implementation sends generation and refinement requests through an authenticated Cloudflare Worker. The approved profile provides protected facts, and changes need review before export. Profiles and saved copies are stored in the browser using IndexedDB.' },
@@ -173,8 +193,8 @@ export const projects: Project[] = [
     categories: ['Game Design', 'Art Direction', 'Visual Design'],
     disciplines: ['Game Design', 'Visual & Motion Design'],
     status: 'published',
-    cover: projectImages.witch_game[4],
-    heroImages: [projectImages.witch_game[6]],
+    cover: projectImages.witch_game[6],
+    heroImages: [projectImages.witch_game[2]],
     sections: [
       { title: 'Sketching the workshop', layout: 'character', text: 'Early sketches explore the witch, the interior and the shape of the houses. The silhouette sheet compares rooflines, openings and overall proportions. That exploration carries into the design studio, where the parts are presented as pieces the player can choose and assemble.', images: [projectImages.witch_game[0], projectImages.witch_game[1], projectImages.witch_game[3], projectImages.witch_game[7]], imageLayout: 'comparison' },
       { title: 'From design bench to finished order', layout: 'feature', text: 'The interface concepts give each activity its own screen: select the house in the design studio, build it in the workshop, then see the finished order. The screens document the intended game loop.', flow: ['Design the house', 'Assemble the pieces', 'Reveal the order'], images: [projectImages.witch_game[6], projectImages.witch_game[5], projectImages.witch_game[2]], imageLayout: 'comparison' },
@@ -196,11 +216,12 @@ export const projects: Project[] = [
     disciplines: ['Product & UX/UI', 'Creative Development', 'Visual & Motion Design'],
     technologies: ['React', 'Vite', 'Firebase', 'Cloud Functions'],
     status: 'published',
-    cover: projectImages.wedding[4],
+    cover: weddingDesktop,
+    heroImages: [weddingDesktop],
     sections: [
-      { title: 'Invitation first, logistics in reach', layout: 'feature', text: 'The guest experience brings event information, directions and the RSVP into one mobile-friendly flow. The form supports yes, no and maybe, along with guest counts when the invitation allows them.', flow: ['Open invitation', 'Review details', 'Choose attendance', 'Confirm response'], images: [{ src: 'images/wedding-demo/attendance-form.png', alt: 'Mobile RSVP form with attendance choices, party counts and optional notes', width: 452, height: 605, caption: 'Mobile attendance form from the local demo.' }] },
+      { title: 'Invitation first, logistics in reach', layout: 'feature', text: 'The guest experience brings event information, directions and the RSVP into one mobile-friendly flow. The form supports yes, no and maybe, along with guest counts when the invitation allows them.', flow: ['Open invitation', 'Review details', 'Choose attendance', 'Confirm response'], images: [weddingMobile, { src: 'images/wedding-demo/attendance-form.png', alt: 'Mobile RSVP form with attendance choices, party counts and optional notes', width: 452, height: 605, caption: 'Mobile attendance form from the local demo.' }], imageLayout: 'comparison' },
       { title: 'An illustrated identity', layout: 'full', text: 'The green landscape, painted clouds and small icons tie the invitation design to its digital version. The couple animation went through an expression study with gaze and smile changes. That version was reverted in favor of the original blink, keeping the movement brief on a page where guests need to read details and respond.', images: [projectImages.wedding[4], projectImages.wedding[3], projectImages.wedding[7]], imageLayout: 'comparison' },
-      { title: 'The host’s view', layout: 'technical', text: 'The dashboard separates invitation status from confirmed headcounts, so a tentative reply doesn’t inflate the total. As host tools expanded to include bulk actions, the table was revised so the rows scroll within it. The guest form and host tools use separate access controls.', images: [projectImages.wedding[8], projectImages.wedding[11]] },
+      { title: 'The host’s view', layout: 'technical', text: 'The dashboard separates invitation status from confirmed headcounts, so a tentative reply doesn’t inflate the total. As host tools expanded to include bulk actions, the table was revised so the rows scroll within it. The guest form and host tools use separate access controls.', images: [weddingDashboard, projectImages.wedding[8], projectImages.wedding[11]] },
     ],
   },
   {
