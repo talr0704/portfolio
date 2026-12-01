@@ -98,16 +98,12 @@ const weddingCouple: ImageAsset = {
   src: 'assets/projects/wedding-rsvp/couple.webp', alt: 'The gouache illustration of the couple', width: 900, height: 791,
 }
 const weddingDesktop = {
-  src: 'images/wedding-demo/guest-desktop.png',
-  alt: 'Desktop wedding invitation with an illustrated couple, painted clouds and attendance options',
-  width: 1280, height: 820,
-  caption: 'Desktop invitation, captured with fictional event and guest details.',
+  ...projectImages.wedding[13],
+  caption: 'Original desktop invitation with a sample guest.',
 }
 const weddingMobile = {
-  src: 'images/wedding-demo/guest-mobile.png',
-  alt: 'Mobile wedding invitation with the illustrated header and RSVP controls',
-  width: 390, height: 760,
-  caption: 'Mobile invitation, captured with fictional details.',
+  ...projectImages.wedding[17],
+  caption: 'Original mobile invitation with a sample guest.',
 }
 const weddingDashboard = {
   src: 'images/wedding-demo/host-dashboard.png',
