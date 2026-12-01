@@ -1,18 +1,33 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lemon Tart Bite Lab</title><style>
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{display:grid;grid-template-rows:minmax(0,1fr) auto;background:#fffaf0;color:#49371d;font:14px/1.35 system-ui,sans-serif}
-#stage{position:relative;min-width:0;min-height:0;overflow:hidden}
-canvas{display:block}
-aside{padding:10px 14px;border-top:1px solid #e8dfcb;background:#fffaf0}
-.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;margin-top:6px}
-button{background:white;color:inherit;border:1px solid #dac9a5;border-radius:6px;padding:6px 9px;font:inherit;cursor:pointer}
-button:focus-visible{outline:2px solid #724f24;outline-offset:2px}
-button:disabled{opacity:.45;cursor:default}
-#bite{background:#f9e7a8;border-color:#d0a849;font-weight:650}
-small{display:inline-block;margin-top:5px;color:#664e30}
-#bites{font-size:12px;margin-left:auto;white-space:nowrap}
-#stats{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:16px}
-#stats[hidden]{display:none}
-@media(max-width:380px){aside{padding:8px}button{padding:5px 6px;font-size:12px}.toolbar{gap:4px}}
-</style><main id="stage" aria-label="Interactive lemon tart"><p id="stats" role="status">Loading the 3D tart…</p></main><aside aria-label="Lemon tart controls"><b>Lemon Tart · Bite Lab</b><div class="toolbar"><button id="quality" disabled>Detail: medium</button><button id="reset" disabled>Reset view</button><button id="bite" disabled>Take a bite</button><button id="undo" disabled>Undo</button><button id="fresh" disabled>New tart</button><span id="bites" role="status"></span></div><small>Drag to rotate · tap the tart or use Take a bite</small></aside><script src="./lemon-tart-bite.js" defer></script></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Lemon Tart</title>
+  <style>
+    * { box-sizing: border-box }
+    html, body { height: 100%; margin: 0 }
+    body { display: grid; grid-template-rows: minmax(0, 1fr) auto; color: #704f3e; font: 14px/1.4 system-ui, sans-serif }
+    #stage { position: relative; min-width: 0; min-height: 0; overflow: hidden }
+    canvas { display: block; cursor: grab }
+    canvas:active { cursor: grabbing }
+    canvas:focus-visible { outline: 2px solid #906b56; outline-offset: -4px }
+    #stats { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; margin: 0; padding: 16px }
+    .hint { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; padding: 0 8px 12px; text-align: center }
+    .hint svg { flex: 0 0 51px; color: #906b56 }
+    [hidden] { display: none !important }
+  </style>
+</head>
+<body>
+  <main id="stage" aria-label="Interactive lemon tart">
+    <p id="stats" role="status">Loading the 3D tart…</p>
+  </main>
+  <p class="hint" id="hint" hidden>
+    <svg width="51" height="34" viewBox="0 0 51 34" fill="none" aria-hidden="true">
+      <path d="M3 29C17 33 34 29 33 21C32 14 20 14 21 22C22 29 39 26 44 6M36 11L44 6L47 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>Drag to rotate or tap to take a bite.</span>
+  </p>
+  <script src="./lemon-tart-bite.js" defer></script>
+</body>
+</html>

@@ -3,11 +3,12 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const stage = document.querySelector('#stage');
 const status = document.querySelector('#stats');
+const hint = document.querySelector('#hint');
 try {
-const scene=new T.Scene();scene.background=new T.Color(0xfffaf0);const camera=new T.PerspectiveCamera(32,stage.clientWidth/stage.clientHeight,.1,50);camera.position.set(3.6,4.5,5.6);const renderer=new T.WebGLRenderer({antialias:true});renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;stage.appendChild(renderer.domElement);const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.52,0);controls.enableDamping=true;controls.update();controls.saveState();
+const scene=new T.Scene();const camera=new T.PerspectiveCamera(32,stage.clientWidth/stage.clientHeight,.1,50);camera.position.set(3.6,4.5,5.6);const renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;stage.appendChild(renderer.domElement);const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.52,0);controls.enableDamping=true;controls.update();
 // Procedural photographic softboxes, baked into an environment map.
 const studio=new T.Scene();studio.background=new T.Color(0x77716b);function panel(w,h,x,y,z,power){const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(1,.94,.82).multiplyScalar(power),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);studio.add(m)}panel(4,3,-3,5,3,4);panel(1.2,4,4,3,-2,2);panel(3,1,0,4,-4,2.5);const pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromScene(studio,.035).texture;pm.dispose();scene.environmentIntensity=.8;scene.add(new T.HemisphereLight(0xfff4db,0x8a5a2c,.55));const key=new T.DirectionalLight(0xffedce,1.7);key.position.set(-3,6,4);scene.add(key);
-const root=new T.Group();scene.add(root);const C=x=>new T.Color(x);const tau=Math.PI*2;let high=false;
+const root=new T.Group();scene.add(root);const C=x=>new T.Color(x);const tau=Math.PI*2;const high=false;
 function material(rough,coat=0){return new T.MeshPhysicalMaterial({vertexColors:true,roughness:rough,clearcoat:coat,clearcoatRoughness:.19,side:T.DoubleSide})}
 const crust=material(.39,.15),curd=material(.16,.85),cream=material(.43,.12),leaf=material(.32,.25);
 // Closed rotational profiles, smooth periodic scallops and baked vertex shading.
@@ -28,11 +29,71 @@ for(int i=0;i<12;i++){if(float(i)==own)continue;vec2 d=foodPos.xz-bites[i].xy;fl
 [crust,curd,cream,leaf].forEach(m=>maskMaterial(m));
 // Intersect the existing mesh triangles with a vertical line to find actual interior intervals.
 const ray=new T.Raycaster();function intervals(mesh,x,z){ray.set(new T.Vector3(x,3,z),new T.Vector3(0,-1,0));const hits=ray.intersectObject(mesh,false).map(h=>h.point.y).sort((a,b)=>a-b);const unique=hits.filter((y,i)=>!i||y-hits[i-1]>.0001);const out=[];for(let i=0;i+1<unique.length;i+=2)out.push([unique[i],unique[i+1]]);return out;}
-function refresh(){for(const m of [...walls.children]){m.geometry.dispose();m.material.dispose();walls.remove(m)}masks.forEach((m,i)=>{const b=bites[i];m.set(b?.x||0,b?.z||0,b?.r||0,0)});root.updateMatrixWorld(true);const colors=[0xd49a49,0xffbd17,0xffe7b4,0x71ad23];bites.forEach((b,bi)=>{const N=112;const points=Array.from({length:N+1},(_,i)=>{const a=i/N*tau,r=b.r*(1+.035*Math.cos(a*9)+.018*Math.sin(a*17));return [b.x+r*Math.cos(a),b.z+r*Math.sin(a)]});root.children.forEach((mesh,mi)=>{const samples=points.map(([x,z])=>intervals(mesh,x,z));const p=[],co=[];const col=new T.Color(colors[mi]);function vertex(pt,y,k){p.push(pt[0],y,pt[1]);const f=mi===0?.82+.18*Math.sin(k*12.989+y*91)**2:.91+.09*Math.sin(k*7+y*13)**2;co.push(col.r*f,col.g*f,col.b*f)}for(let i=0;i<N;i++){const A=samples[i],B=samples[i+1];for(let j=0;j<Math.min(A.length,B.length);j++){const a=A[j],c=B[j];vertex(points[i],a[0],i);vertex(points[i+1],c[0],i+1);vertex(points[i],a[1],i);vertex(points[i],a[1],i);vertex(points[i+1],c[0],i+1);vertex(points[i+1],c[1],i+1)}}if(!p.length)return;const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(co,3));g.computeVertexNormals();const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:mi===1?.32:.85,side:T.DoubleSide});maskMaterial(mat,bi);walls.add(new T.Mesh(g,mat));});});document.querySelector('#bites').textContent=`${bites.length}/12 bites`;}
+function refresh(){for(const m of [...walls.children]){m.geometry.dispose();m.material.dispose();walls.remove(m)}masks.forEach((m,i)=>{const b=bites[i];m.set(b?.x||0,b?.z||0,b?.r||0,0)});root.updateMatrixWorld(true);const colors=[0xd49a49,0xffbd17,0xffe7b4,0x71ad23];bites.forEach((b,bi)=>{const N=112;const points=Array.from({length:N+1},(_,i)=>{const a=i/N*tau,r=b.r*(1+.035*Math.cos(a*9)+.018*Math.sin(a*17));return [b.x+r*Math.cos(a),b.z+r*Math.sin(a)]});root.children.forEach((mesh,mi)=>{const samples=points.map(([x,z])=>intervals(mesh,x,z));const p=[],co=[];const col=new T.Color(colors[mi]);function vertex(pt,y,k){p.push(pt[0],y,pt[1]);const f=mi===0?.82+.18*Math.sin(k*12.989+y*91)**2:.91+.09*Math.sin(k*7+y*13)**2;co.push(col.r*f,col.g*f,col.b*f)}for(let i=0;i<N;i++){const A=samples[i],B=samples[i+1];for(let j=0;j<Math.min(A.length,B.length);j++){const a=A[j],c=B[j];vertex(points[i],a[0],i);vertex(points[i+1],c[0],i+1);vertex(points[i],a[1],i);vertex(points[i],a[1],i);vertex(points[i+1],c[0],i+1);vertex(points[i+1],c[1],i+1)}}if(!p.length)return;const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('color',new T.Float32BufferAttribute(co,3));g.computeVertexNormals();const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:mi===1?.32:.85,side:T.DoubleSide});maskMaterial(mat,bi);walls.add(new T.Mesh(g,mat));});});}
 const crumbs=new T.Group();scene.add(crumbs);const cg=new T.IcosahedronGeometry(.045,0),cm=new T.MeshStandardMaterial({color:0xd6a052,roughness:.85});function addBite(x,z){if(bites.length>=12)return;const a=Math.atan2(z,x),r=Math.hypot(x,z);const d=Math.max(.2,Math.min(1.48,r));bites.push({x:Math.cos(a)*d,z:Math.sin(a)*d,r:.57});refresh();for(let i=0;i<12;i++){const m=new T.Mesh(cg,cm);m.position.set(x,.65,z);m.userData={vx:(Math.random()-.5)*1.6,vy:.6+Math.random(),vz:(Math.random()-.5)*1.6,life:1};crumbs.add(m)}}
-let down;renderer.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);renderer.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const rect=renderer.domElement.getBoundingClientRect();const r=new T.Raycaster();r.setFromCamera(new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);const hit=r.intersectObjects(root.children,false).find(h=>!bites.some(b=>Math.hypot(h.point.x-b.x,h.point.z-b.z)<b.r));if(hit)addBite(hit.point.x,hit.point.z)});
-document.querySelector('#bite').onclick=()=>{const a=.8+bites.length*.65;addBite(1.43*Math.cos(a),1.43*Math.sin(a))};document.querySelector('#undo').onclick=()=>{bites.pop();refresh()};document.querySelector('#fresh').onclick=()=>{bites.length=0;refresh();crumbs.clear()};refresh();
-document.querySelector('#quality').onclick=e=>{high=!high;build();refresh();e.target.textContent='Detail: '+(high?'high':'medium')};document.querySelector('#reset').onclick=()=>controls.reset();const resize = () => {
+const canvas = renderer.domElement;
+const hintText = hint.querySelector('span');
+canvas.tabIndex = 0;
+canvas.setAttribute('role', 'button');
+canvas.setAttribute('aria-label', 'Take a bite of the lemon tart');
+canvas.setAttribute('aria-describedby', 'hint');
+canvas.setAttribute('aria-keyshortcuts', 'Enter Space');
+
+function resetTart() {
+  bites.length = 0;
+  refresh();
+  crumbs.clear();
+  hintText.textContent = 'Drag to rotate or tap to take a bite.';
+  canvas.setAttribute('aria-label', 'Take a bite of the lemon tart');
+}
+
+function takeBite(x, z) {
+  addBite(x, z);
+  if (bites.length === masks.length) {
+    hintText.textContent = 'Tap to start with a fresh tart.';
+    canvas.setAttribute('aria-label', 'Start with a fresh lemon tart');
+  }
+}
+
+let down;
+canvas.addEventListener('pointerdown', event => {
+  if (event.isPrimary && event.button === 0) down = [event.clientX, event.clientY];
+});
+canvas.addEventListener('pointercancel', () => { down = undefined; });
+canvas.addEventListener('pointerup', event => {
+  if (!event.isPrimary || event.button !== 0 || !down) return;
+  const moved = Math.hypot(event.clientX - down[0], event.clientY - down[1]);
+  down = undefined;
+  if (moved > 5) return;
+  if (bites.length === masks.length) {
+    resetTart();
+    return;
+  }
+  const rect = canvas.getBoundingClientRect();
+  const pointer = new T.Vector2(
+    (event.clientX - rect.left) / rect.width * 2 - 1,
+    1 - (event.clientY - rect.top) / rect.height * 2,
+  );
+  const pick = new T.Raycaster();
+  pick.setFromCamera(pointer, camera);
+  const hit = pick.intersectObjects(root.children, false).find(({point}) =>
+    !bites.some(bite => Math.hypot(point.x - bite.x, point.z - bite.z) < bite.r),
+  );
+  if (hit) takeBite(hit.point.x, hit.point.z);
+});
+canvas.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  event.preventDefault();
+  if (event.repeat) return;
+  if (bites.length === masks.length) {
+    resetTart();
+    return;
+  }
+  const angle = .8 + bites.length * .65;
+  takeBite(1.43 * Math.cos(angle), 1.43 * Math.sin(angle));
+});
+
+const resize = () => {
   const {clientWidth: width, clientHeight: height} = stage;
   if (!width || !height) return;
   camera.aspect = width / height;
@@ -43,9 +104,9 @@ document.querySelector('#quality').onclick=e=>{high=!high;build();refresh();e.ta
 new ResizeObserver(resize).observe(stage);
 resize();
 status.hidden = true;
-document.querySelectorAll('button').forEach(button => {button.disabled = false});renderer.setAnimationLoop(()=>{controls.update();for(const m of [...crumbs.children]){const d=m.userData;d.life-=.016;d.vy-=.045;m.position.x+=d.vx*.016;m.position.y+=d.vy*.016;m.position.z+=d.vz*.016;if(d.life<=0||m.position.y<.03)crumbs.remove(m)}renderer.render(scene,camera);});
+hint.hidden = false;
+renderer.setAnimationLoop(()=>{controls.update();for(const m of [...crumbs.children]){const d=m.userData;d.life-=.016;d.vy-=.045;m.position.x+=d.vx*.016;m.position.y+=d.vy*.016;m.position.z+=d.vz*.016;if(d.life<=0||m.position.y<.03)crumbs.remove(m)}renderer.render(scene,camera);});
 } catch (error) {
   status.textContent = 'The interactive tart is unavailable on this device.';
-  document.querySelectorAll('button').forEach(button => {button.disabled = true});
   console.error(error);
 }

@@ -39,8 +39,7 @@ main:focus { outline: none; }
 .button-dark { background: var(--ink); color: var(--paper); }
 .button-dark:hover { background: var(--green); transform: translateY(-2px); }
 .hero-art { grid-column: 8 / -1; width: 100%; }
-.hero-tart { display: block; width: 100%; height: clamp(350px, 38vw, 510px); border: 1px solid #e8dfcb; background: #fffaf0; }
-.hero-art figcaption { margin-top: 8px; color: var(--muted); font-size: .8rem; }
+.hero-tart { display: block; width: 100%; height: clamp(310px, 34vw, 450px); border: 0; }
 .hero-intro p + p { margin-top: 9px; }
 .scroll-link { grid-column: 1 / -1; justify-self: start; align-self: end; display: inline-flex; align-items: center; gap: 8px; font-size: .69rem; letter-spacing: .09em; text-transform: uppercase; color: var(--green); font-weight: 670; margin-top: 34px; }
 .selected-work { border-top: 1px solid var(--rule); scroll-margin-top: 15px; }
@@ -272,7 +271,7 @@ video.case-media { aspect-ratio: auto; max-height: 650px; background: #201d18; }
 @keyframes wedding-half { 0%, 48%, 75% { opacity: 0; } 38%, 64% { opacity: 1; } }
 
 @media (max-width: 730px) {
-  .hero-tart { height: clamp(355px, 105vw, 420px); }
+  .hero-tart { height: clamp(295px, 87vw, 365px); }
   .project-featured .cover-composition { aspect-ratio: 1.55; }
   .cover-mindplay-code .cover-layer-1 { width: 76%; left: 5%; top: 13%; }
   .cover-mindplay-code .cover-layer-2 { width: 51%; right: 6%; bottom: 11%; }
