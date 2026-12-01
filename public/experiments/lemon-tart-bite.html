@@ -13,19 +13,19 @@
     }
     * { box-sizing: border-box }
     html, body { height: 100%; margin: 0 }
-    body { position: relative; color: #704f3e; font: 14px/1.4 system-ui, sans-serif }
-    #stage { position: relative; height: calc(100% - 46px); overflow: hidden }
+    body { display: grid; grid-template-rows: auto minmax(0, 1fr); color: #704f3e; font: 14px/1.4 system-ui, sans-serif }
+    #stage { position: relative; grid-row: 2; min-width: 0; overflow: hidden }
     canvas { display: block; cursor: grab }
     canvas:active { cursor: grabbing }
     canvas:focus-visible { outline: 2px solid #906b56; outline-offset: -4px }
     #stats { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; margin: 0; padding: 16px }
     .hint {
-      position: absolute;
-      top: clamp(12px, 5vw, 24px);
-      right: clamp(12px, 5vw, 28px);
+      grid-row: 1;
+      justify-self: end;
       display: grid;
-      max-width: calc(100% - 24px);
-      margin: 0;
+      max-width: calc(100% - 16px);
+      margin: 0 8px 8px 0;
+      padding-top: clamp(8px, 3vh, 18px);
       color: #9a5d0d;
       font: clamp(18px, 4.8vw, 24px)/1.25 Handlee, cursive;
       text-align: right;
@@ -33,8 +33,7 @@
     }
     .hint svg { width: clamp(49px, 12vw, 66px); height: auto; margin-left: 20%; margin-top: 5px }
     @media (min-width: 410px) and (min-height: 340px) {
-      #stage { width: 80% }
-      .hint { top: 14% }
+      #stage { width: 86% }
     }
     [hidden] { display: none !important }
   </style>

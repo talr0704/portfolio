@@ -5,7 +5,7 @@ const stage = document.querySelector('#stage');
 const status = document.querySelector('#stats');
 const hint = document.querySelector('#hint');
 try {
-const scene=new T.Scene();const camera=new T.PerspectiveCamera(32,stage.clientWidth/stage.clientHeight,.1,50);camera.position.set(3.6,4.5,5.6);const renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;stage.appendChild(renderer.domElement);const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.52,0);controls.enableDamping=true;controls.update();
+const scene=new T.Scene();const camera=new T.PerspectiveCamera(32,stage.clientWidth/stage.clientHeight,.1,50);camera.position.set(3.6,4.5,5.6);const renderer=new T.WebGLRenderer({antialias:true,alpha:true});renderer.setSize(stage.clientWidth,stage.clientHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;stage.appendChild(renderer.domElement);const controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.52,0);controls.enableDamping=true;controls.enableZoom=false;controls.enablePan=false;controls.update();
 // Procedural photographic softboxes, baked into an environment map.
 const studio=new T.Scene();studio.background=new T.Color(0x77716b);function panel(w,h,x,y,z,power){const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(1,.94,.82).multiplyScalar(power),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);studio.add(m)}panel(4,3,-3,5,3,4);panel(1.2,4,4,3,-2,2);panel(3,1,0,4,-4,2.5);const pm=new T.PMREMGenerator(renderer);scene.environment=pm.fromScene(studio,.035).texture;pm.dispose();scene.environmentIntensity=.8;scene.add(new T.HemisphereLight(0xfff4db,0x8a5a2c,.55));const key=new T.DirectionalLight(0xffedce,1.7);key.position.set(-3,6,4);scene.add(key);
 const root=new T.Group();scene.add(root);const C=x=>new T.Color(x);const tau=Math.PI*2;const high=false;
@@ -102,9 +102,9 @@ const resize = () => {
   renderer.setSize(width, height);
 };
 new ResizeObserver(resize).observe(stage);
-resize();
 status.hidden = true;
 hint.hidden = false;
+resize();
 renderer.setAnimationLoop(()=>{controls.update();for(const m of [...crumbs.children]){const d=m.userData;d.life-=.016;d.vy-=.045;m.position.x+=d.vx*.016;m.position.y+=d.vy*.016;m.position.z+=d.vz*.016;if(d.life<=0||m.position.y<.03)crumbs.remove(m)}renderer.render(scene,camera);});
 } catch (error) {
   status.textContent = 'The interactive tart is unavailable on this device.';
