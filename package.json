@@ -4,8 +4,11 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "predev": "npm run build:tart",
     "dev": "vite",
+    "prebuild": "npm run build:tart",
     "build": "tsc --noEmit && vite build && node scripts/seo.mjs",
+    "build:tart": "esbuild src/experiments/lemon-tart-bite.js --bundle --minify --legal-comments=inline --format=iife --outfile=public/experiments/lemon-tart-bite.js",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -21,6 +24,8 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "esbuild": "0.28.2",
+    "three": "0.170.0",
     "typescript": "^5.9.0",
     "vite": "^7.2.0"
   }

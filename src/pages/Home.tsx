@@ -4,19 +4,14 @@ import { Link } from 'react-router-dom'
 import { ContactBand, Page, SectionHeading } from '../components/Layout'
 import { assetUrl, ProjectGallery } from '../components/Projects'
 import { profile, capabilities } from '../data/profile'
-import { projectImages } from '../data/projectImages'
-import { popaCharacter } from '../data/projects'
 
 const icons = [PenTool, Braces, GraduationCap, Boxes]
 
 function HeroArtwork() {
-  return <m.div className="hero-art" aria-hidden="true" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: 0.12 }}>
-    <img className="hero-scene" src={assetUrl(projectImages.popa[9].src)} alt="" width={1917} height={922} fetchPriority="high" />
-    <img className="hero-character" src={assetUrl(popaCharacter.src)} alt="" width={popaCharacter.width} height={popaCharacter.height} />
-    <img className="hero-workshop" src={assetUrl(projectImages.mindplay_code[10].src)} alt="" width={1673} height={701} />
-    <img className="hero-interface" src={assetUrl(projectImages.dream_job[0].src)} alt="" width={1090} height={851} />
-
-  </m.div>
+  return <m.figure className="hero-art" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
+    <iframe className="hero-tart" src={assetUrl('experiments/lemon-tart-bite.html')} title="Lemon Tart Bite Lab, an interactive 3D study" sandbox="allow-scripts" referrerPolicy="no-referrer" />
+    <figcaption>An interactive 3D study I created with AI.</figcaption>
+  </m.figure>
 }
 
 export default function Home() {

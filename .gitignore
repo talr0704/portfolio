@@ -3,3 +3,5 @@ dist/
 *.local
 
 /PORTFOLIO_CONTENT_REVIEW.md
+
+/public/experiments/lemon-tart-bite.js
