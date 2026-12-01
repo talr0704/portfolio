@@ -25,13 +25,16 @@
       display: grid;
       max-width: calc(100% - 16px);
       margin: 0 8px 0 0;
-      transform: translateY(clamp(16px, 5vw, 24px));
+      transform: translateY(clamp(26px, 15vw - 16px, 60px));
       color: #9a5d0d;
       font: clamp(18px, 4.8vw, 24px)/1.25 Handlee, cursive;
       text-align: right;
       pointer-events: none;
     }
     .hint svg { width: clamp(49px, 12vw, 66px); height: auto; margin-left: 20%; margin-top: 5px }
+    @media (max-width: 409px) {
+      .hint svg { margin-left: 45% }
+    }
     @media (min-width: 410px) and (min-height: 340px) {
       #stage { width: 86% }
     }
@@ -45,7 +48,7 @@
   <p class="hint" id="hint" hidden>
     <span>drag to rotate or tap to take a bite</span>
     <svg width="66" height="56" viewBox="0 0 66 56" fill="none" aria-hidden="true">
-      <path d="M62 4C49 26 32 41 8 41M18 30C13 34 7 38 4 42C8 47 22 49 32 54" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M62 4C51 27 30 33 18 51M17 35L18 51L34 46" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </p>
   <script src="./lemon-tart-bite.js?v=closer-hint" defer></script>
