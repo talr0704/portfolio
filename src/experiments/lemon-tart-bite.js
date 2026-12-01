@@ -43,7 +43,7 @@ function resetTart() {
   bites.length = 0;
   refresh();
   crumbs.clear();
-  hintText.textContent = 'Drag to rotate or tap to take a bite.';
+  hintText.textContent = 'drag to rotate or tap to take a bite';
   canvas.setAttribute('aria-label', 'Take a bite of the lemon tart');
 }
 
