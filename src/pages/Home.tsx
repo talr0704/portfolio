@@ -11,7 +11,7 @@ const icons = [PenTool, Braces, GraduationCap, Boxes]
 
 function HeroArtwork() {
   return <m.figure className="hero-art" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
-    <iframe className="hero-tart" src={assetUrl('experiments/lemon-tart-bite.html?v=closer-hint')} title="Interactive lemon tart" sandbox="allow-scripts" referrerPolicy="no-referrer" />
+    <iframe className="hero-tart" src={assetUrl('experiments/lemon-tart-bite.html?v=lower-hint')} title="Interactive lemon tart" sandbox="allow-scripts" referrerPolicy="no-referrer" />
   </m.figure>
 }
 
