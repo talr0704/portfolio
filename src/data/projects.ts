@@ -68,6 +68,25 @@ export type Project = {
 
 const [signIn, dashboard, signInRounded, signInCompact, folders, projectDialogs, folderDialogs, workspace, robotParts, robotFrames, robotWave, robotStep] = projectImages.mindplay_code
 
+const mindplayRunning: ImageAsset = {
+  src: 'images/mindplay-code-showcase/running-project.png',
+  alt: 'Python editor beside the running maze game and its score',
+  width: 1916, height: 982,
+  caption: 'Python code next to the running game in the output panel.',
+}
+const mindplayAssets: ImageAsset = {
+  src: 'images/mindplay-code-showcase/project-assets.png',
+  alt: 'Project image library showing sprites alongside the game output',
+  width: 1911, height: 972,
+  caption: 'Project sprites sit alongside the live output.',
+}
+const mindplayProjects: ImageAsset = {
+  src: 'images/mindplay-code-showcase/project-dashboard.png',
+  alt: 'MindPlay Code dashboard with project search, folders and project cards',
+  width: 1907, height: 946,
+  caption: 'Project cards, folders and search in the working dashboard.',
+}
+
 const weddingDesktop = {
   src: 'images/wedding-demo/guest-desktop.png',
   alt: 'Desktop wedding invitation with an illustrated couple, painted clouds and attendance options',
@@ -106,7 +125,7 @@ export const projects: Project[] = [
     liveUrl: 'https://mindplay-programming.github.io/mindplay_code/dashboard.html',
     liveNote: 'Signing in may be required to access the dashboard.',
     cover: dashboard,
-    heroImages: [dashboard, workspace, signIn],
+    heroImages: [mindplayRunning, mindplayProjects, signIn],
     metadata: {
       Industry: 'EdTech',
       Platform: 'Web Application',
@@ -117,8 +136,8 @@ export const projects: Project[] = [
       { title: 'Design Challenge', quote: 'How might we make programming feel like a creative playground rather than a complex technical task?', text: 'I designed the dashboard and workspace around a learner’s next action, from finding a project to seeing the result of a run.', items: ['Reduce unnecessary cognitive load', 'Make programming approachable', 'Simplify project organization', 'Encourage experimentation', 'Provide clear system feedback', 'Maintain an authentic coding experience'] },
       { title: 'Product Architecture', text: 'The dashboard is the starting point for managing projects. The coding workspace brings editing, execution and saving into the same flow.', flow: ['Sign In', 'Personal Dashboard', 'Create or Open Project', 'Coding Workspace', 'Run Code', 'Save or Continue'], items: ['Create folders', 'Organize projects', 'Import ZIP files', 'Download projects', 'Duplicate projects', 'Delete projects', 'Publish and share projects'] },
       { title: 'Design Exploration', text: 'I explored two ways to introduce the robot. One placed it at its coding desk below the sign-in button, leaving a clear path to the action. The other brought it alongside a more compact sign-in panel. These layouts use the same character to give different amounts of space to the welcome and the task.', images: [signIn, signInRounded, signInCompact], imageLayout: 'comparison' },
-      { title: 'Project Management', text: 'The dashboard uses personal project cards and folders to make ongoing work easy to locate. Learners can create a project, import a ZIP, select existing work, and download or manage a project through its actions.', images: [dashboard, folders], imageLayout: 'showcase' },
-      { title: 'Coding Workspace', text: 'The workspace keeps the editor and output together so learners can run code and see the result in context. File tabs and file management support multi-file projects, while saving, publishing, sharing and typography controls remain available as learners need them.', images: [workspace], imageLayout: 'showcase' },
+      { title: 'Project Management', text: 'The dashboard uses personal project cards and folders to make ongoing work easy to locate. Learners can create a project, import a ZIP, select existing work, and download or manage a project through its actions.', images: [mindplayProjects, dashboard, folders], imageLayout: 'showcase' },
+      { title: 'Coding Workspace', text: 'The workspace keeps the editor and output together so learners can run code and see the result in context. File tabs and file management support multi-file projects, while saving, publishing, sharing and typography controls remain available as learners need them. A running maze game shows the relationship between the Python code, its sprites and the live output.', images: [mindplayRunning, mindplayAssets, workspace], imageLayout: 'showcase' },
       { title: 'Components & System States', text: 'New project, ZIP upload and new folder dialogs give each task a focused interaction. Consistent save and cancel actions, distinct delete confirmation, and related project and folder cards help communicate both what an action does and what happens next.', images: [projectDialogs, folderDialogs], imageLayout: 'showcase' },
       { title: 'Visual Identity', text: 'Warm yellows and creams create an approachable atmosphere. Brighter colors give the brand room to play, while consistent interface styling keeps controls recognizable across the product.', colors: ['#FFF3C8','#FFFCF1','#FFD63E','#FBE180','#FFEFB3','#FFB882','#91C695','#1F65C8','#F20099','#BDA858','#EDE2B9','#FFE998'], images: [signIn] },
       { title: 'Character Design', layout: 'character', text: 'The robot gives the product a recurring character. Facial expressions, poses and a superhero cape carry its personality across brand variations. Contextual scenes, including its coding desk, place the character in the same creative activity as the learner.', images: [robotWave, robotStep], imageLayout: 'showcase' },
