@@ -67,16 +67,17 @@ export function ProjectHero({ project }: { project: Project }) {
     <h1>{project.title}</h1>
     <p className="case-subtitle">{project.subtitle ?? project.description}</p>
     {project.liveUrl && <div className="case-live"><LiveProjectLink url={project.liveUrl} prominent />{project.liveNote && <p className="case-live-note">{project.liveNote}</p>}</div>}
-    <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
+    <ProjectMetadata metadata={{
+      ...(project.role ? { Role: project.role } : {}),
+      Disciplines: project.categories.join(' · '),
+      ...(project.deliverables ? { Deliverables: project.deliverables } : {}),
+      ...(project.state ? { Status: project.state } : {}),
+      ...(project.technologies?.length ? { Technologies: project.technologies.join(' · ') } : {}),
+      ...project.metadata,
+    }} />
+    <m.div className="project-hero-visual" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }}>
       {project.heroImages?.length ? <div className="case-hero-images"><ImageGallery images={project.heroImages} eager /></div> : <ProjectArt project={project} eager />}
     </m.div>
-    <ProjectMetadata metadata={{
-      Disciplines: project.categories.join(' · '),
-      ...project.metadata,
-      ...(project.state ? { Status: project.state } : {}),
-      ...(project.role ? { Role: project.role } : {}),
-      ...(project.technologies?.length ? { Technologies: project.technologies.join(' · ') } : {}),
-    }} />
   </section>
 }
 

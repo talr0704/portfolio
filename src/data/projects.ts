@@ -49,6 +49,7 @@ export type Project = {
   featured?: boolean
   overview?: string
   role?: string
+  deliverables?: string
   technologies?: string[]
   gallery?: ImageAsset[]
   liveUrl?: string
@@ -122,6 +123,7 @@ export const projects: Project[] = [
     type: 'Professional · MindPlay',
     disciplines: ['Product & UX/UI', 'Creative Development', 'Learning Experience', 'Visual & Motion Design'],
     role: 'End-to-end product design, learning experience, illustration and development',
+    technologies: ['React', 'JavaScript', 'HTML/CSS', 'Firebase'],
     title: 'MindPlay Code',
     description: 'A playful coding platform that helps young learners write, run and organize their own projects.',
     subtitle: 'Making coding accessible, playful and intuitive.',
@@ -134,6 +136,7 @@ export const projects: Project[] = [
     cover: mindplayRunning,
     coverLayers: [mindplayRunning, mindplayProjects, robotWave],
     state: 'Live educational platform',
+    deliverables: 'Learning flows, browser coding workspace, project dashboard and mascot illustrations',
     heroImages: [mindplayRunning, mindplayProjects, signIn],
     metadata: {
       Industry: 'EdTech',
@@ -141,7 +144,7 @@ export const projects: Project[] = [
       Scope: 'End-to-End Product',
     },
     sections: [
-      { title: 'Overview', chapter: { id: 'product-and-learning', label: 'Product & learning' }, text: 'I led MindPlay Code from learning experience and interface design through illustration and development. I built the experience around the steps young learners take when they start a project, write their first lines and see what their code does.' },
+      { title: 'Overview', chapter: { id: 'product-and-learning', label: 'Product & learning' }, text: 'I initiated MindPlay Code after an external provider discontinued its service. I led the product from learning experience and interface design through illustration and development. I built the experience around the steps young learners take when they start a project, write their first lines and see what their code does.' },
       { title: 'Design Challenge', quote: 'How might we make programming feel like a creative playground rather than a complex technical task?', text: 'I designed the dashboard and workspace around a learner’s next action, from finding a project to seeing the result of a run.', items: ['Reduce unnecessary cognitive load', 'Make programming approachable', 'Simplify project organization', 'Encourage experimentation', 'Provide clear system feedback', 'Maintain an authentic coding experience'] },
       { title: 'Product Architecture', text: 'The dashboard is the starting point for managing projects. The coding workspace brings editing, execution and saving into the same flow.', flow: ['Sign In', 'Personal Dashboard', 'Create or Open Project', 'Coding Workspace', 'Run Code', 'Save or Continue'], items: ['Create folders', 'Organize projects', 'Import ZIP files', 'Download projects', 'Duplicate projects', 'Delete projects', 'Publish and share projects'] },
       { title: 'Design Exploration', chapter: { id: 'interface-and-workflows', label: 'Interface & workflows' }, text: 'I explored two ways to introduce the robot. One placed it at its coding desk below the sign-in button, leaving a clear path to the action. The other brought it alongside a more compact sign-in panel. These layouts use the same character to give different amounts of space to the welcome and the task.', images: [signIn, signInRounded, signInCompact], imageLayout: 'comparison' },
@@ -175,6 +178,7 @@ export const projects: Project[] = [
     homepageCover: projectImages.popa[17],
     coverLayers: [projectImages.popa[9], projectImages.popa[13], popaCharacter],
     state: 'Playable browser prototype',
+    deliverables: 'Illustrated game scenes, interactive activities and an in-scene animation workflow',
     heroImages: [projectImages.popa[17]],
     sections: [
       { title: 'Building a place to play', layout: 'split', text: 'A sofa, window and wardrobe make the living room feel lived-in. A separate prop sheet shows the furniture and smaller objects that give each scene its identity.', images: [projectImages.popa[0], projectImages.popa[16], projectImages.popa[19]] },
@@ -190,6 +194,7 @@ export const projects: Project[] = [
     slug: 'dream-job',
     order: 3,
     title: 'Dream Job',
+    role: 'Product design and full-stack development',
     subtitle: 'Rethinking the job search experience.',
     type: 'Independent project',
     description: 'A pixel-art résumé workspace for tailoring applications from an approved professional profile.',
@@ -205,6 +210,7 @@ export const projects: Project[] = [
     cover: projectImages.dream_job[0],
     coverLayers: [projectImages.dream_job[0], projectImages.dream_job[1], projectImages.dream_job[5]],
     state: 'Deployed web application',
+    deliverables: 'Profile workflow, résumé tailoring interface, review tools and A4 PDF export',
     heroImages: [projectImages.dream_job[0]],
     sections: [
       { title: 'One profile, multiple applications', layout: 'feature', text: 'The workflow starts with an approved professional profile. A job description then provides context for tailoring, and a comparison screen lets the applicant review changes before exporting.', flow: ['Approve profile', 'Add job description', 'Generate a draft', 'Review changes', 'Export to PDF'], images: [projectImages.dream_job[1], projectImages.dream_job[4], projectImages.dream_job[5]], imageLayout: 'comparison' },
@@ -230,6 +236,7 @@ export const projects: Project[] = [
     homepageCover: projectImages.witch_game[6],
     coverLayers: [projectImages.witch_game[6], projectImages.witch_game[2], projectImages.witch_game[5]],
     state: 'Visual game concept',
+    deliverables: 'Character and environment explorations, brand board and game-interface concepts',
     heroImages: [projectImages.witch_game[2]],
     sections: [
       { title: 'Sketching the workshop', layout: 'character', text: 'Early sketches explore the witch, the interior and the shape of the houses. The silhouette sheet compares rooflines, openings and overall proportions. That exploration carries into the design studio, where the parts are presented as pieces the player can choose and assemble.', images: [projectImages.witch_game[0], projectImages.witch_game[1], projectImages.witch_game[3], projectImages.witch_game[7]], imageLayout: 'comparison' },
@@ -255,6 +262,7 @@ export const projects: Project[] = [
     cover: weddingDesktop,
     coverLayers: [{ src: 'assets/projects/wedding-rsvp/spring-meadow.webp', alt: 'Painted spring meadow', width: 1672, height: 941 }, weddingCouple, weddingMobile],
     state: 'Private invitation and host tools',
+    deliverables: 'Responsive guest invitation, RSVP interface and host dashboard',
     heroImages: [weddingDesktop, weddingMobile],
     sections: [
       { title: 'Invitation first, logistics in reach', layout: 'feature', text: 'The guest experience brings event information, directions and the RSVP into one mobile-friendly flow. The form supports yes, no and maybe, along with guest counts when the invitation allows them.', flow: ['Open invitation', 'Review details', 'Choose attendance', 'Confirm response'], images: [weddingMobile, { src: 'images/wedding-demo/attendance-form.png', alt: 'Mobile RSVP form with attendance choices, party counts and optional notes', width: 452, height: 605, caption: 'Mobile attendance form from the local demo.' }], imageLayout: 'comparison' },

@@ -373,3 +373,25 @@ video.case-media { aspect-ratio: auto; max-height: 650px; background: #201d18; }
   .visual-preview-grid:has(a:nth-child(4)) a:first-child { grid-column: auto; }
   .visual-preview-grid:has(a:nth-child(4)) a:first-child .visual-preview-image { aspect-ratio: 1.2; }
 }
+
+.hero-career h1 { width: auto; max-width: 100%; font-size: clamp(2.85rem, 5.2vw, 5.35rem); line-height: 1.02; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; }
+.footer-profile { color: var(--muted); font-size: .84rem; }
+.footer-profile > p { margin-top: 4px; }
+.footer-contact-links { display: flex; flex-wrap: wrap; gap: 8px 15px; }
+.footer-contact-links:not(:empty) { margin-top: 8px; }
+.footer-contact-links .text-link, .contact-links .text-link { overflow-wrap: anywhere; }
+.footer-contact-links svg, .contact-links svg { flex: none; }
+.about-careers { display: grid; gap: 17px; }
+.about-careers h3 { font-size: 1.15rem; margin-bottom: 3px; }
+.contact-page p.contact-location { margin-top: 10px; font-size: .93rem; }
+
+@media (max-width: 730px) {
+  .hero-career h1 { font-size: clamp(2.3rem, 9.5vw, 4.2rem); }
+  .footer-profile { order: 3; flex-basis: 100%; }
+}
+
+.case-hero > .project-meta { border-top: 1px solid var(--rule); }
+.project-hero-visual { margin-top: clamp(16px, 3.5vw, 38px); }
+
+.about-tools { margin-top: 12px; }

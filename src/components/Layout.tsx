@@ -3,6 +3,7 @@ import { ArrowDownRight, ArrowUp, ArrowUpRight, Menu, X } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { m } from 'framer-motion'
 import { profile } from '../data/profile'
+import { ContactLinks, CvLink } from './ContactLinks'
 
 const navigation = [{ label: 'Work', to: '/work' }, { label: 'Visual Playground', to: '/visual-playground' }, { label: 'About', to: '/about' }, { label: 'Contact', to: '/contact' }]
 
@@ -28,7 +29,7 @@ export function Header() {
     </button>
     <nav id="site-nav" className={open ? 'nav nav-open' : 'nav'} aria-label="Main navigation">
       {navigation.map(({ to, label }) => <NavLink key={to} to={to} onClick={() => setOpen(false)}>{label}{to === '/contact' && <ArrowUpRight size={14} aria-hidden />}</NavLink>)}
-      {profile.resume && <a href={profile.resume}>Resume <ArrowUpRight size={14} aria-hidden /></a>}
+      <CvLink className="nav-cv" compact />
     </nav>
   </header>
 }
@@ -37,7 +38,7 @@ export function Footer() {
   return <footer className="site-footer">
     <div className="shell footer-inner">
       <Link to="/" className="brand" aria-label="Tal Rozen home"><span className="monogram">TR<span>.</span></span><span>{profile.name}</span></Link>
-      <span>{profile.title}</span>
+      <div className="footer-profile"><span>{profile.title}</span><p>{profile.availability}</p><ContactLinks footer /></div>
       <a className="text-link" href="#top">Back to top <ArrowUp size={15} aria-hidden /></a>
     </div>
   </footer>
@@ -49,8 +50,8 @@ export function SectionHeading({ label, children }: { label: string; children: R
 
 export function ContactBand() {
   return <section className="contact-band"><div className="shell contact-band-inner">
-    <div><p className="eyebrow">Get in touch</p><h2>Let's build something<br className="desktop-break" /> meaningful.</h2></div>
-    <Link className="button button-dark" to="/contact">Contact <ArrowUpRight size={18} aria-hidden /></Link>
+    <div><p className="eyebrow">{profile.availability}</p><h2>Let’s connect.</h2></div>
+    <Link className="button button-dark" to="/contact">Get in Touch <ArrowUpRight size={18} aria-hidden /></Link>
   </div></section>
 }
 

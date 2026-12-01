@@ -12,7 +12,7 @@ const routes = [
   ['work', 'Work — Tal Rozen', 'Selected product design, learning experience design and creative development work by Tal Rozen.'],
   ['visual-playground', 'Visual Playground — Tal Rozen', visualIntroduction, visualHighlights[0].image.src],
   ['about', 'About — Tal Rozen', profile.introduction],
-  ['contact', 'Contact — Tal Rozen', 'Get in touch with Tal Rozen about product design, creative development and learning experiences.'],
+  ['contact', 'Contact — Tal Rozen', profile.contactDescription],
   ...publishedProjects.map(project => [`work/${project.slug}`, `${project.title} — ${profile.name}`, project.description, project.cover?.src]),
 ]
 

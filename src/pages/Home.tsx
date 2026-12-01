@@ -2,6 +2,7 @@ import { VisualPlaygroundPreview } from './VisualPlayground'
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Boxes, Braces, GraduationCap, PenTool } from 'lucide-react'
 import { m } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { CvLink } from '../components/ContactLinks'
 import { ContactBand, Page, SectionHeading } from '../components/Layout'
 import { assetUrl, ProjectGallery } from '../components/Projects'
 import { profile, capabilities } from '../data/profile'
@@ -16,13 +17,13 @@ function HeroArtwork() {
 
 export default function Home() {
   return <Page title={`${profile.name} — ${profile.title}`} description={profile.introduction}>
-    <section className="hero shell">
+    <section className="hero hero-career shell">
       <m.div className="hero-copy" initial="hidden" animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.09 } } }}>
         {[
-          <p className="eyebrow hero-label"><span />{profile.title}</p>,
-          <h1>I design experiences.<br /><span>I build them, too.</span></h1>,
-          <div className="hero-intro">{profile.homeIntroduction.map(copy => <p key={copy}>{copy}</p>)}</div>,
-          <a className="button button-dark" href="#selected-work">Explore My Work <ArrowDownRight size={18} aria-hidden /></a>,
+          <p className="eyebrow hero-label"><span />{profile.availability}</p>,
+          <h1>Multidisciplinary designer &<br /><span>creative developer.</span></h1>,
+          <div className="hero-intro"><p>{profile.introduction}</p><p>At MindPlay, I designed and developed digital products for young learners, including an end-to-end coding platform.</p></div>,
+          <div className="hero-actions"><a className="button button-dark" href="#selected-work">View My Work <ArrowDownRight size={18} aria-hidden /></a><CvLink /><Link className="text-link" to="/contact">Get in Touch <ArrowUpRight size={17} aria-hidden /></Link></div>,
         ].map((element, index) => <m.div key={index} variants={{ hidden: { opacity: 0, y: 9 }, visible: { opacity: 1, y: 0 } }}>{element}</m.div>)}
       </m.div>
       <HeroArtwork />
@@ -42,7 +43,7 @@ export default function Home() {
     </div></section>
     <section className="shell about-preview section-space">
       <SectionHeading label="About">Hi, I’m Tal.</SectionHeading>
-      <div><p>{profile.philosophy}</p><Link className="text-link" to="/about">More about me <ArrowUpRight size={17} aria-hidden /></Link></div>
+      <div><p>My work brings together product and UX design, game prototyping, creative development and learning experience design.</p><Link className="text-link" to="/about">More about me <ArrowUpRight size={17} aria-hidden /></Link></div>
     </section>
     <ContactBand />
   </Page>
