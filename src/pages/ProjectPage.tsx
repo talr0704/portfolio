@@ -1,7 +1,8 @@
 import type { CSSProperties } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ContactBand, Page } from '../components/Layout'
-import { ColorPalette, ImageGallery, LiveProjectLink, NextProject, ProjectHero, ProjectMetadata, UserFlow } from '../components/Projects'
+import WeddingMotion from '../components/WeddingMotion'
+import { assetUrl, ColorPalette, ImageGallery, LiveProjectLink, NextProject, ProjectHero, ProjectMetadata, UserFlow } from '../components/Projects'
 import { type CaseSection, type Project, publishedProjects } from '../data/projects'
 
 export function NotFound() {
@@ -17,13 +18,13 @@ function CaseMedia({ media }: { media: NonNullable<CaseSection['media']> }) {
   }
 
   const base = import.meta.env.BASE_URL
-  return <video className="case-media" controls aria-label={media.title} preload="metadata" src={media.src.startsWith('https://') ? media.src : base + media.src}>
+  return <video className="case-media" controls aria-label={media.title} preload="none" playsInline poster={media.poster && assetUrl(media.poster.src)} src={media.src.startsWith('https://') ? media.src : base + media.src}>
     {media.captions && <track kind="captions" label="English" srcLang="en" src={base + media.captions} default />}
   </video>
 }
 
-function CaseStudySection({ section }: { section: CaseSection }) {
-  return <section className={`case-section case-${section.layout ?? 'editorial'}`}>
+function CaseStudySection({ section, id }: { section: CaseSection; id?: string }) {
+  return <section id={id} tabIndex={id ? -1 : undefined} className={`case-section case-${section.layout ?? 'editorial'}`}>
     <div className="case-section-heading"><h2>{section.title}</h2></div>
     <div className="case-section-copy">
       {section.quote && <p className="case-statement">{section.quote}</p>}
@@ -35,6 +36,7 @@ function CaseStudySection({ section }: { section: CaseSection }) {
     {section.colors && <ColorPalette colors={section.colors} />}
     {!!section.images?.length && <ImageGallery images={section.images} layout={section.imageLayout} />}
     {section.media && <CaseMedia media={section.media} />}
+    {section.animation === 'wedding-blink' && <WeddingMotion />}
   </section>
 }
 
@@ -66,11 +68,17 @@ export default function ProjectPage() {
   const project = publishedProjects.find(item => item.slug === slug)
   if (!project) return <NotFound />
 
+  const sections = project.sections ?? []
+  const chapters = sections.flatMap(section => section.chapter ? [section.chapter] : [])
   return <Page title={`${project.title} — Tal Rozen`} description={project.description}>
     <ProjectHero project={project} />
-    <div className="shell case-body" style={{ '--project-accent': project.accent } as CSSProperties}>
+    <div className={`shell case-body case-body-${project.slug}`} style={{ '--project-accent': project.accent } as CSSProperties}>
       {project.overview && <CaseStudySection section={{ title: 'Overview', text: project.overview }} />}
-      {project.sections?.map(section => <CaseStudySection key={section.title} section={section} />)}
+      {chapters.length > 0 && <nav className="case-index" aria-label="Case study sections">
+        <span className="eyebrow">In this case study</span>
+        <ul>{chapters.map(chapter => <li key={chapter.id}><a href={`#${chapter.id}`}>{chapter.label}</a></li>)}</ul>
+      </nav>}
+      {sections.map(section => <CaseStudySection key={section.title} section={section} id={section.chapter?.id} />)}
       {project.gallery?.length ? <section className="case-extra-gallery"><h2>More from the project</h2><ImageGallery images={project.gallery} layout="comparison" /></section> : null}
       {project.collection && <Collection collection={project.collection} />}
       <div className="case-end">

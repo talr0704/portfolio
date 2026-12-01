@@ -1,21 +1,21 @@
-import { ArrowDown, ArrowDownRight, ArrowUpRight, Asterisk, Boxes, Braces, GraduationCap, PenTool } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Boxes, Braces, GraduationCap, PenTool } from 'lucide-react'
 import { m } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ContactBand, Page, SectionHeading } from '../components/Layout'
-import { ProjectGallery } from '../components/Projects'
+import { assetUrl, ProjectGallery } from '../components/Projects'
 import { profile, capabilities } from '../data/profile'
+import { projectImages } from '../data/projectImages'
+import { popaCharacter } from '../data/projects'
 
 const icons = [PenTool, Braces, GraduationCap, Boxes]
 
 function HeroArtwork() {
   return <m.div className="hero-art" aria-hidden="true" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: 0.12 }}>
-    <span className="art-coordinate coordinate-top">+</span><span className="art-coordinate coordinate-bottom">+</span>
-    <div className="symbol-composition">
-      <div className="symbol-sheet symbol-outline" />
-      <div className="symbol-sheet symbol-back"><Braces strokeWidth={1.45} /></div>
-      <div className="symbol-sheet symbol-front"><Asterisk strokeWidth={1.1} /></div>
-    </div>
-    <div className="hero-art-caption"><span>DESIGN</span><span className="diagram-line" /><span>CODE</span></div>
+    <img className="hero-scene" src={assetUrl(projectImages.popa[9].src)} alt="" width={1917} height={922} fetchPriority="high" />
+    <img className="hero-character" src={assetUrl(popaCharacter.src)} alt="" width={popaCharacter.width} height={popaCharacter.height} />
+    <img className="hero-workshop" src={assetUrl(projectImages.mindplay_code[10].src)} alt="" width={1673} height={701} />
+    <img className="hero-interface" src={assetUrl(projectImages.dream_job[0].src)} alt="" width={1090} height={851} />
+
   </m.div>
 }
 
@@ -26,7 +26,7 @@ export default function Home() {
         {[
           <p className="eyebrow hero-label"><span />{profile.title}</p>,
           <h1>I design experiences.<br /><span>I build them, too.</span></h1>,
-          <p className="hero-intro">{profile.introduction}</p>,
+          <div className="hero-intro">{profile.homeIntroduction.map(copy => <p key={copy}>{copy}</p>)}</div>,
           <a className="button button-dark" href="#selected-work">Explore My Work <ArrowDownRight size={18} aria-hidden /></a>,
         ].map((element, index) => <m.div key={index} variants={{ hidden: { opacity: 0, y: 9 }, visible: { opacity: 1, y: 0 } }}>{element}</m.div>)}
       </m.div>

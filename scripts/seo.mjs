@@ -40,12 +40,13 @@ await writeFile(resolve(output, '404.html'), pageMarkup('Page not found — Tal 
 
 // Keep the uploaded originals in place and stage only the images used by published projects.
 const uploadedImages = new Set()
+const sectionAssets = sections => sections?.flatMap(section => [...(section.images ?? []), section.media?.poster]) ?? []
 for (const project of publishedProjects) {
   const items = project.collection?.items ?? []
   const assets = [
-    project.cover, ...(project.heroImages ?? []), ...(project.gallery ?? []),
-    ...(project.sections?.flatMap(section => section.images ?? []) ?? []),
-    ...items.flatMap(item => [item.cover, ...(item.images ?? []), ...(item.sections?.flatMap(section => section.images ?? []) ?? [])]),
+    project.cover, ...(project.coverLayers ?? []), ...(project.heroImages ?? []), ...(project.gallery ?? []),
+    ...sectionAssets(project.sections),
+    ...items.flatMap(item => [item.cover, ...(item.images ?? []), ...sectionAssets(item.sections)]),
   ]
   for (const asset of assets) {
     if (asset && /^images\/[^/]+\/[^/]+$/u.test(asset.src)) uploadedImages.add(asset.src)

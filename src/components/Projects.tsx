@@ -4,15 +4,20 @@ import { Link } from 'react-router-dom'
 import { m } from 'framer-motion'
 import { type ImageAsset, type Project, projectFilters, publishedProjects } from '../data/projects'
 
-const assetUrl = (path: string) => /^(https?:)?\/\//.test(path) ? path : import.meta.env.BASE_URL + path.replace(/^\//, '')
+export const assetUrl = (path: string) => /^(https?:)?\/\//.test(path) ? path : import.meta.env.BASE_URL + path.replace(/^\//, '')
 
 function Image({ asset, eager = false }: { asset: ImageAsset; eager?: boolean }) {
-  return <img src={assetUrl(asset.src)} alt={asset.alt} width={asset.width} height={asset.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  return <img src={assetUrl(asset.src)} alt={asset.alt} width={asset.width} height={asset.height} style={{ '--asset-width': `${asset.width}px` } as CSSProperties} loading={eager ? 'eager' : 'lazy'} decoding="async" />
 }
 
 const projectColors = (project: Project) => ({ '--project-accent': project.accent, '--project-ink': project.ink ?? '#22251f' }) as CSSProperties
 
 function ProjectArt({ project, eager }: { project: Project; eager?: boolean }) {
+  if (project.cover && project.coverLayers?.length) {
+    return <div className={`cover-composition cover-${project.slug}`} aria-hidden="true">
+      {project.coverLayers.map((asset, index) => <div className={`cover-layer cover-layer-${index + 1}`} key={asset.src}><Image asset={asset} eager={eager} /></div>)}
+    </div>
+  }
   if (project.cover) return <div className="project-art image-art"><Image asset={project.cover} eager={eager} /></div>
   return <div className="project-art type-art" aria-hidden="true">
     <div className="project-graphic"><span>{'{ '}</span><span className="project-spark">✳</span><span>{' }'}</span></div>
@@ -55,7 +60,7 @@ export function ProjectMetadata({ metadata }: { metadata: Record<string, string>
 }
 
 export function ProjectHero({ project }: { project: Project }) {
-  return <section className="shell case-hero" style={projectColors(project)}>
+  return <section className={`shell case-hero case-hero-${project.slug}`} style={projectColors(project)}>
     <Link to="/work" className="text-link back-link">← All work</Link>
     <p className="eyebrow">{project.type}</p>
     <h1>{project.title}</h1>
@@ -67,6 +72,7 @@ export function ProjectHero({ project }: { project: Project }) {
     <ProjectMetadata metadata={{
       Disciplines: project.categories.join(' · '),
       ...project.metadata,
+      ...(project.state ? { Status: project.state } : {}),
       ...(project.role ? { Role: project.role } : {}),
       ...(project.technologies?.length ? { Technologies: project.technologies.join(' · ') } : {}),
     }} />
@@ -100,6 +106,7 @@ export function ImageGallery({ images, layout = 'showcase', eager = false }: { i
       <div className="lightbox-inner">
         <button className="lightbox-close" type="button" aria-label="Close image viewer" onClick={() => dialog.current?.close()}><X aria-hidden /></button>
         <Image asset={images[active]} eager />
+        {images[active].caption && <p className="lightbox-caption">{images[active].caption}</p>}
         {images.length > 1 && <div className="lightbox-controls">
           <button type="button" onClick={() => setActive((active + images.length - 1) % images.length)}>Previous</button>
           <span aria-live="polite">{active + 1} / {images.length}</span>
