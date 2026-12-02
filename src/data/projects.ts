@@ -1,4 +1,5 @@
 import { projectImages } from './projectImages.ts'
+import { cookieBrand, popaRoomMotion } from './brandStudies.ts'
 
 export type ImageAsset = { src: string; alt: string; width: number; height: number; caption?: string }
 export type CaseSection = {
@@ -16,7 +17,7 @@ export type CaseSection = {
   images?: ImageAsset[]
   imageLayout?: 'comparison' | 'sequence' | 'showcase' | 'bento'
 }
-export const projectFilters = ['Product & UX/UI', 'Game Design', 'Creative Development', 'Learning Experience', 'Visual & Motion Design'] as const
+export const projectFilters = ['Brand & Web Design', 'Visual Identity', 'UI/UX & Product Design', 'Illustration & Game Art', 'Motion & Animation', 'Creative Development', 'Game Design', 'Learning Experience'] as const
 
 type CollectionItem = {
   id: string
@@ -121,7 +122,7 @@ export const projects: Project[] = [
     order: 1,
     featured: true,
     type: 'Professional · MindPlay',
-    disciplines: ['Product & UX/UI', 'Creative Development', 'Learning Experience', 'Visual & Motion Design'],
+    disciplines: ['Brand & Web Design', 'Visual Identity', 'UI/UX & Product Design', 'Illustration & Game Art', 'Motion & Animation', 'Creative Development', 'Learning Experience'],
     role: 'End-to-end product design, learning experience, illustration and development',
     technologies: ['React', 'JavaScript', 'HTML/CSS', 'Firebase'],
     title: 'MindPlay Code',
@@ -154,7 +155,7 @@ export const projects: Project[] = [
       { title: 'Visual Identity', chapter: { id: 'identity-and-motion', label: 'Identity & motion' }, text: 'Warm yellows and creams create an approachable atmosphere. Brighter colors give the brand room to play, while consistent interface styling keeps controls recognizable across the product.', colors: ['#FFF3C8','#FFFCF1','#FFD63E','#FBE180','#FFEFB3','#FFB882','#91C695','#1F65C8','#F20099','#BDA858','#EDE2B9','#FFE998'], images: [signIn] },
       { title: 'Character Design', layout: 'character', text: 'The robot gives the product a recurring character. Facial expressions, poses and a superhero cape carry its personality across brand variations. Contextual scenes, including its coding desk, place the character in the same creative activity as the learner.', images: [robotWave, robotStep], imageLayout: 'comparison' },
       { title: 'Motion Design', layout: 'motion', text: 'Animation preparation separated the head, body, arms, hands, cape and shoes so they could move independently. The desk, chair and laptop were prepared as separate elements for the coding scene.', images: [robotParts, robotFrames], imageLayout: 'showcase' },
-      { title: 'From Design to Development', chapter: { id: 'development-and-outcome', label: 'Development & outcome' }, text: 'The design pairs project navigation with a browser workspace. The editor shows Python files, a Run action and a separate output panel. Save, publish and share controls sit above the workspace so they stay accessible during editing.', layout: 'technical' },
+      { title: 'From Design to Development', chapter: { id: 'development-and-outcome', label: 'Development & outcome' }, text: 'I set the product and learning requirements and designed the interface and mascot assets. I used AI-assisted development while implementing the browser workspace. Python files, the Run action and the output panel stay together so learners can see the result of each change.', layout: 'technical' },
       { title: 'Related learning resource', text: 'MindPlay also offers Python practice exercises for learners.', link: { url: 'https://www.mindplay.co.il/programming-python/practiceinpython', label: 'Explore Python Practice' } },
       { title: 'Final Outcome', quote: 'Design meets technology.', text: 'MindPlay Code brings visual storytelling, interface design, learning experience design and software development together in one educational product.' },
     ],
@@ -171,7 +172,7 @@ export const projects: Project[] = [
     accent: '#F4E3D1',
     ink: '#51392B',
     categories: ['Game Design', 'Illustration', 'Animation'],
-    disciplines: ['Game Design', 'Creative Development', 'Visual & Motion Design'],
+    disciplines: ['Visual Identity', 'Illustration & Game Art', 'Motion & Animation', 'Creative Development', 'Game Design'],
     status: 'published',
     liveUrl: 'https://talr0704.github.io/animation_studio/game.html',
     cover: projectImages.popa[9],
@@ -182,11 +183,13 @@ export const projects: Project[] = [
     heroImages: [projectImages.popa[17]],
     sections: [
       { title: 'Building a place to play', layout: 'split', text: 'A sofa, window and wardrobe make the living room feel lived-in. A separate prop sheet shows the furniture and smaller objects that give each scene its identity.', images: [projectImages.popa[0], projectImages.popa[16], projectImages.popa[19]] },
-      { title: 'One character, many expressions', layout: 'character', text: 'The character sheets show how Popa’s silhouette, proportions and expressions carry across scenes. The browser rig puts separately drawn parts into a shared pose. Animation clips and outfit placement data can be reused across activities.', images: [projectImages.popa[21], projectImages.popa[20]], imageLayout: 'comparison' },
+      { title: 'Visual Style Guide', chapter: { id: 'visual-style-guide', label: 'Visual Style Guide' }, layout: 'character', text: 'This guide draws from the existing character sheets and game artwork. Start new characters with a rounded head, compact body and a silhouette that reads at game scale. Keep facial features aligned across expressions so a new eye or mouth can fit the same pose.', images: [projectImages.popa[21], projectImages.popa[20]], imageLayout: 'comparison' },
+      { title: 'Line, color and modular details', layout: 'technical', text: 'Use warm, weighty outlines for the silhouette and lighter interior marks for details. The swatches sample the supplied artwork. Keep outfit layers aligned to the existing character pose so clothes and accessories can change without changing the body proportions.', colors: ['#EDB273', '#F6E1BE', '#5E9D91', '#9EBE88', '#624333', '#E29078'], images: [projectImages.popa[18], projectImages.popa[15]], imageLayout: 'comparison' },
+      { title: 'Props and environments', layout: 'full', text: 'Carry the rounded contours and warm outlines into furniture and props. The room uses broad color areas behind smaller objects. New interactive items can follow the same scale and outline treatment while keeping their silhouettes easy to distinguish from the background.', images: [projectImages.popa[19], projectImages.popa[16]], imageLayout: 'comparison' },
       { title: 'Dress-up and styling', layout: 'feature', text: 'The closet organizes outfits as sets, with a dedicated view for choosing a look. The salon uses a before-and-after result to show what the player changed.', images: [projectImages.popa[13], projectImages.popa[18], projectImages.popa[1], projectImages.popa[2], projectImages.popa[3], projectImages.popa[14], projectImages.popa[15]], imageLayout: 'bento' },
       { title: 'Small actions, visible changes', layout: 'full', text: 'To make the garden feel like part of the world, the prototype moved watering and harvesting out of menus and into the illustrated scene. The player drags a watering can over the soil and later drags berries into a basket. The garden now has a repeatable harvest practice mode that leaves saved story progress intact.', images: [projectImages.popa[9], projectImages.popa[10], projectImages.popa[11], projectImages.popa[12]], imageLayout: 'comparison' },
       { title: 'From decorating to hatching', layout: 'feature', text: 'The egg activity moves from painting a surface to revealing the hatch. The screenshots show the variation in colors and patterns as well as the change in scale between the workspace and its close-up.', images: [projectImages.popa[4], projectImages.popa[8], projectImages.popa[5], projectImages.popa[6], projectImages.popa[7]], imageLayout: 'comparison' },
-      { title: 'Editing motion inside the game', layout: 'technical', text: 'The animation workflow moved into the game scenes, where the illustrator can check placement against the actual scenery. A shared timeline keeps the authored frame still while it is being edited. One-shot playback then previews the motion in context, and the result can be exported as JSON.', images: [projectImages.popa[22]], media: { kind: 'video', src: 'assets/projects/popas-world/room-movement.webm', title: 'Popa walks through the illustrated room', poster: projectImages.popa[16] } },
+      { title: 'Editing motion inside the game', layout: 'technical', text: 'The animation workflow moved into the game scenes, where the illustrator can check placement against the actual scenery. A shared timeline keeps the authored frame still while it is being edited. One-shot playback then previews the motion in context, and the result can be exported as JSON.', images: [projectImages.popa[22]], media: popaRoomMotion },
     ],
   },
   {
@@ -202,7 +205,7 @@ export const projects: Project[] = [
     accent: '#E9D8F1',
     ink: '#432E5C',
     categories: ['Product Design', 'UX/UI', 'AI-assisted Development'],
-    disciplines: ['Product & UX/UI', 'Creative Development', 'Visual & Motion Design'],
+    disciplines: ['Brand & Web Design', 'Visual Identity', 'UI/UX & Product Design', 'Creative Development'],
     technologies: ['React', 'TypeScript', 'Vite', 'IndexedDB', 'Cloudflare Workers'],
     status: 'published',
     liveUrl: 'https://dream-job-api.tal070498.workers.dev/',
@@ -230,7 +233,7 @@ export const projects: Project[] = [
     accent: '#362139',
     ink: '#FFF1D8',
     categories: ['Game Design', 'Art Direction', 'Visual Design'],
-    disciplines: ['Game Design', 'Visual & Motion Design'],
+    disciplines: ['Brand & Web Design', 'Visual Identity', 'UI/UX & Product Design', 'Illustration & Game Art', 'Game Design'],
     status: 'published',
     cover: projectImages.witch_game[6],
     homepageCover: projectImages.witch_game[6],
@@ -239,9 +242,16 @@ export const projects: Project[] = [
     deliverables: 'Character and environment explorations, brand board and game-interface concepts',
     heroImages: [projectImages.witch_game[2]],
     sections: [
-      { title: 'Sketching the workshop', layout: 'character', text: 'Early sketches explore the witch, the interior and the shape of the houses. The silhouette sheet compares rooflines, openings and overall proportions. That exploration carries into the design studio, where the parts are presented as pieces the player can choose and assemble.', images: [projectImages.witch_game[0], projectImages.witch_game[1], projectImages.witch_game[3], projectImages.witch_game[7]], imageLayout: 'comparison' },
-      { title: 'From design bench to finished order', layout: 'dark', text: 'The interface concepts give each activity its own screen: select the house in the design studio, build it in the workshop, then see the finished order. The screens document the intended game loop.', flow: ['Design the house', 'Assemble the pieces', 'Reveal the order'], images: [projectImages.witch_game[6], projectImages.witch_game[5], projectImages.witch_game[2]], imageLayout: 'comparison' },
-      { title: 'Art direction', layout: 'dark', text: 'The identity board brings together the lettering, icon shapes and workshop colors. The presentation board shows how those choices extend into menus, tools and the order screens.', images: [projectImages.witch_game[4], projectImages.witch_game[8]] },
+      { title: 'Concept Development', chapter: { id: 'concept-development', label: 'Concept' }, layout: 'character', text: 'The early sketches explore the witch, the workshop and roof silhouettes. The house studies move from shape variations to pieces that a player could recognize and assemble.', images: [projectImages.witch_game[0], projectImages.witch_game[1], projectImages.witch_game[3], projectImages.witch_game[7]], imageLayout: 'comparison' },
+      { title: 'Brand Identity', chapter: { id: 'brand-identity', label: 'Brand identity' }, layout: 'dark', text: 'The identity brings bakery warmth into a magical workshop. Icing and baked edges soften the forms, while crooked silhouettes, crescent motifs and violet shadows carry the witch theme into the interface.', images: [cookieBrand.logo] },
+      { title: 'Logo Design', layout: 'full', text: 'The exploration board compares hanging signs, cottages and decorative frames. The final system includes a detailed sign for larger placements, a one-color version for simpler applications and a cottage symbol for small formats.', images: [cookieBrand.exploration, cookieBrand.variants], imageLayout: 'comparison' },
+      { title: 'Color & Typography', layout: 'dark', text: 'Dark plum and chocolate establish the workshop backdrop. Caramel and vanilla highlight the lettering and baked surfaces, while witch purple carries the magical accents. The serif lettering gives the sign and order cards a storybook quality.', colors: ['#302036', '#67412D', '#777D43', '#CB9048', '#F1DCC0', '#9262A2'], images: [cookieBrand.type] },
+      { title: 'Illustration Style', chapter: { id: 'illustration-and-world', label: 'Illustration & world' }, layout: 'character', text: 'The character board pairs exaggerated silhouettes and expressions with a rendered treatment. Warm edge lighting and frosting-like curves connect the characters to the tactile materials used throughout the workshop.', images: [cookieBrand.illustration] },
+      { title: 'Iconography', layout: 'split', text: 'A cottage and crescent remain recognizable at icon size. Baking tools, roof parts and rewards use distinct silhouettes so the objects read as both interface choices and pieces of the same world.', images: [cookieBrand.appIcon, cookieBrand.icons], imageLayout: 'comparison' },
+      { title: 'Environment Design', layout: 'dark', text: 'The environment board shows the hand-drawn workshop layout, a spatial blockout and the finished scene. The central worktable becomes the focal point, framed by the window and lit shelves.', images: [cookieBrand.environment] },
+      { title: 'UI Design', chapter: { id: 'interface-and-outcome', label: 'Interface & outcome' }, layout: 'dark', text: 'The UI kit reuses the sign’s ornamental edges and palette. Just as the original concept defines the house as a set of recognizable parts, the interface organizes those parts around selecting, assembling and completing an order.', flow: ['Design the house', 'Assemble the pieces', 'Reveal the order'], images: [cookieBrand.ui, projectImages.witch_game[6], projectImages.witch_game[5]], imageLayout: 'bento' },
+      { title: 'Final Visual Experience', layout: 'full', text: 'The completed-order concept brings together the character, the workshop, the candy-house materials and the interface. The complete identity and presentation boards show how the individual decisions work as one system.', images: [projectImages.witch_game[2], projectImages.witch_game[4], projectImages.witch_game[8]], imageLayout: 'bento' },
+
     ],
   },
   {
@@ -256,7 +266,7 @@ export const projects: Project[] = [
     accent: '#E8ECD3',
     ink: '#2F4937',
     categories: ['UX/UI', 'Illustration', 'Creative Development'],
-    disciplines: ['Product & UX/UI', 'Creative Development', 'Visual & Motion Design'],
+    disciplines: ['Brand & Web Design', 'Visual Identity', 'UI/UX & Product Design', 'Illustration & Game Art', 'Motion & Animation', 'Creative Development'],
     technologies: ['React', 'Vite', 'Firebase', 'Cloud Functions'],
     status: 'published',
     cover: weddingDesktop,
@@ -292,10 +302,32 @@ export const projects: Project[] = [
     description: 'A collection of visual communication work for MindPlay.',
     accent: '#EEEBE3',
     categories: ['Graphic Design', 'Visual Communication'],
-    disciplines: ['Visual & Motion Design'],
+    disciplines: ['Brand & Web Design', 'Visual Identity', 'Illustration & Game Art'],
     status: 'draft',
     collection: { kind: 'visual', items: [] },
   },
+  {
+    id: 'mindplay-employer-branding',
+    slug: 'mindplay-employer-branding',
+    order: 8,
+    title: 'Employer Branding & Internal Communications',
+    type: 'Professional · MindPlay',
+    description: 'A professional case study for employer branding and internal design work.',
+    accent: '#EEEBE3',
+    categories: ['Employer Branding', 'Internal Communications'],
+    disciplines: ['Brand & Web Design', 'Visual Identity'],
+    status: 'draft',
+    sections: [
+      { title: 'Project Overview', text: '' },
+      { title: 'Objectives', text: '' },
+      { title: 'Target Audience', text: '' },
+      { title: 'My Role', text: '' },
+      { title: 'Visual Direction', text: '' },
+      { title: 'Design Process', text: '' },
+      { title: 'Final Deliverables', text: '' },
+    ],
+  },
+
 ]
 
 export const publishedProjects = projects

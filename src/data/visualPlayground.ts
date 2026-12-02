@@ -1,9 +1,10 @@
 import type { ImageAsset } from './projects'
 import { projectImages } from './projectImages.ts'
+import { cookieBrand } from './brandStudies.ts'
 
 export const visualIntroduction = 'Beyond digital products, I create visual experiences that make ideas accessible, engaging and memorable. This collection brings together character design, illustrations, educational materials, print designs, creative campaigns and visual explorations developed across professional, independent and academic projects.'
 
-export const visualCategories = ['Character Design', 'Illustration', 'Graphic Design', 'Print Design', 'UX/UI Design', 'Educational Design', 'Social Media', 'Campaign Design', 'Digital Design', 'Animation', 'Interactive Design'] as const
+export const visualCategories = ['Character Design', 'Illustration', 'Graphic Design', 'Brand & Web Design', 'Visual Identity', 'Print Design', 'UX/UI Design', 'Educational Design', 'Social Media', 'Campaign Design', 'Digital Design', 'Animation', 'Interactive Design'] as const
 
 export const visualProjectTypes = ['Professional Work', 'Independent Projects', 'Personal Projects', 'Academic Projects'] as const
 type VisualProjectType = typeof visualProjectTypes[number]
@@ -40,7 +41,7 @@ const jellyfish = study('jellyfish', 'Colorful jellyfish against a dark backgrou
 
 const robotTelephone = work('robot-telephone', 'MindPlay robot holding a yellow telephone handset', 581, 405, 'Character Design', 'Illustration')
 const weeklyLoops = work('weekly-loops', 'Hebrew weekly concept poster explaining Python for and while loops', 491, 604, 'Educational Design', 'Illustration', 'Digital Design')
-const campProjects = work('minecraft-camp-projects', 'Minecraft summer camp course page with three project cards', 1130, 796, 'Campaign Design', 'Digital Design', 'Educational Design')
+const campProjects = work('minecraft-camp-projects', 'Minecraft summer camp course page with three project cards', 1130, 796, 'Campaign Design', 'Digital Design', 'Educational Design', 'Brand & Web Design')
 
 const collections: VisualCollection[] = [
   {
@@ -151,6 +152,24 @@ const collections: VisualCollection[] = [
       work('course-about', 'MindPlay course information section with a reclining robot illustration', 673, 322, 'Digital Design', 'Campaign Design'),
       work('course-call-to-action', 'Blue framed course call to action with a small MindPlay robot', 540, 370, 'Digital Design', 'Campaign Design'),
     ] }],
+  },
+  {
+    id: 'brand-style-guides',
+    title: 'Brand Guidelines & Style Guides',
+    description: 'Selected identity studies show how a logo, palette, type treatment, iconography and interface components work together across formats.',
+    context: 'Visual identity and design systems for game concepts',
+    projectType: 'Personal Projects',
+    contribution: 'Identity and art direction studies from The Cookie Atelier.',
+    relatedProject: 'cookie-atelier',
+    accent: '#e9dded',
+    cover: { ...cookieBrand.variants, categories: ['Brand & Web Design', 'Visual Identity', 'Graphic Design'] },
+    series: [
+      { title: 'Color, type and applications', works: [
+        { ...cookieBrand.type, categories: ['Brand & Web Design', 'Visual Identity', 'Graphic Design'] },
+        { ...cookieBrand.appIcon, categories: ['Visual Identity', 'Illustration', 'Digital Design'] },
+        { ...cookieBrand.ui, categories: ['Brand & Web Design', 'Visual Identity', 'UX/UI Design'] },
+      ] },
+    ],
   },
   {
     id: 'gamified-learning',
@@ -268,13 +287,20 @@ const collections: VisualCollection[] = [
 
 ]
 
-export const featuredVisualCollections = ['mascot', 'educational', 'matchia', 'eat-e', 'amda', 'selected-illustrations']
+export const featuredVisualCollections = ['mascot', 'brand-style-guides', 'matchia', 'eat-e', 'amda', 'selected-illustrations']
 
 export const visualCollections = collections.filter(collection => collection.status !== 'draft')
 
-export const visualHighlights = [
-  { collectionId: 'mascot', title: 'MindPlay Mascot Universe', image: robotTelephone, accent: '#f9e9b9' },
-  ...visualCollections.flatMap(collection => collection.cover ? [{
-    collectionId: collection.id, title: collection.title, image: collection.cover, accent: collection.accent,
-  }] : []),
-]
+export const visualHighlights = ['mascot', 'brand-style-guides', 'matchia', 'amda'].flatMap(id => {
+  const collection = visualCollections.find(item => item.id === id)
+  if (!collection) return []
+  const image = collection.cover ?? collection.series[0].works[0]
+  return [{ collectionId: collection.id, title: collection.title, image, accent: collection.accent }]
+})
+
+const marketingPreviews = ['puzzle-flyer', 'passover-winner-banner', 'minecraft-camp-projects']
+export const printMarketingHighlights = marketingPreviews.flatMap(id =>
+  visualCollections.flatMap(collection => collection.series.flatMap(series =>
+    series.works.filter(work => work.src.endsWith(`/${id}.png`)),
+  )),
+)

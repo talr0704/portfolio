@@ -2,25 +2,14 @@ import type { CSSProperties } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ContactBand, Page } from '../components/Layout'
 import WeddingMotion from '../components/WeddingMotion'
-import { assetUrl, ColorPalette, ImageGallery, LiveProjectLink, NextProject, ProjectHero, ProjectMetadata, UserFlow } from '../components/Projects'
+import CaseMedia from '../components/CaseMedia'
+import { ColorPalette, ImageGallery, LiveProjectLink, NextProject, ProjectHero, ProjectMetadata, UserFlow } from '../components/Projects'
 import { type CaseSection, type Project, publishedProjects } from '../data/projects'
 
 export function NotFound() {
   return <Page title="Page not found — Tal Rozen" description="The requested page could not be found.">
     <section className="shell interior-heading"><h1>Page not found.</h1><Link className="button button-dark" to="/work">Explore work</Link></section>
   </Page>
-}
-
-function CaseMedia({ media }: { media: NonNullable<CaseSection['media']> }) {
-  if (media.kind === 'embed') {
-    if (!media.src.startsWith('https://')) return null
-    return <iframe className="case-media" title={media.title} src={media.src} loading="lazy" sandbox="allow-scripts" referrerPolicy="no-referrer" />
-  }
-
-  const base = import.meta.env.BASE_URL
-  return <video className="case-media" controls aria-label={media.title} preload="none" playsInline poster={media.poster && assetUrl(media.poster.src)} src={media.src.startsWith('https://') ? media.src : base + media.src}>
-    {media.captions && <track kind="captions" label="English" srcLang="en" src={base + media.captions} default />}
-  </video>
 }
 
 function CaseStudySection({ section, id }: { section: CaseSection; id?: string }) {

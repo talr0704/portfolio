@@ -1,5 +1,5 @@
 import { VisualPlaygroundPreview } from './VisualPlayground'
-import { ArrowDown, ArrowDownRight, ArrowUpRight, Boxes, Braces, GraduationCap, PenTool } from 'lucide-react'
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Boxes, Braces, GraduationCap, Palette, PenTool } from 'lucide-react'
 import { m } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { CvLink } from '../components/ContactLinks'
@@ -7,7 +7,7 @@ import { ContactBand, Page, SectionHeading } from '../components/Layout'
 import { assetUrl, ProjectGallery } from '../components/Projects'
 import { profile, capabilities } from '../data/profile'
 
-const icons = [PenTool, Braces, GraduationCap, Boxes]
+const icons = [Palette, PenTool, Braces, GraduationCap, Boxes]
 
 function HeroArtwork() {
   return <m.figure className="hero-art" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
@@ -43,7 +43,7 @@ export default function Home() {
     </div></section>
     <section className="shell about-preview section-space">
       <SectionHeading label="About">Hi, I’m Tal.</SectionHeading>
-      <div><p>My work brings together product and UX design, game prototyping, creative development and learning experience design.</p><Link className="text-link" to="/about">More about me <ArrowUpRight size={17} aria-hidden /></Link></div>
+      <div><p>My work brings together brand and web design, visual identity, illustration and motion, with product design and code as part of the same practice.</p><Link className="text-link" to="/about">More about me <ArrowUpRight size={17} aria-hidden /></Link></div>
     </section>
     <ContactBand />
   </Page>

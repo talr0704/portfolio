@@ -429,3 +429,22 @@ video.case-media { aspect-ratio: auto; max-height: 650px; background: #201d18; }
   .collection-preview h2 { font-size: clamp(1.25rem, 5.15vw, 1.65rem); }
   .collection-preview .eyebrow { font-size: .59rem; }
 }
+
+.visual-hero-links, .motion-related { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.visual-print-feature { margin-bottom: clamp(28px, 5vw, 58px); }
+.visual-print-feature h2 { font-size: clamp(1.65rem, 3.4vw, 2.8rem); letter-spacing: -.055em; margin-bottom: 17px; }
+.visual-print-feature .gallery-comparison { grid-template-columns: .65fr 1.15fr 1fr; align-items: stretch; }
+.visual-print-feature .image-gallery figure { display: grid; align-items: center; padding: 10px; background: #ede9df; }
+.visual-print-feature .image-gallery img { max-height: 275px; }
+.motion-design { padding-bottom: var(--section); scroll-margin-top: 16px; }
+.motion-studies { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 24px; }
+.motion-studies article { border: 1px solid var(--rule); padding: clamp(14px, 2.5vw, 28px); }
+.motion-studies h3 { font-size: clamp(1.25rem, 2.6vw, 2rem); }
+.motion-studies article > p { margin-block: 8px 16px; color: var(--muted); }
+.motion-studies article > a { margin-top: 13px; }
+.motion-studies .wedding-portrait { width: min(100%, 250px); }
+@media (max-width: 730px) {
+  .motion-studies { grid-template-columns: 1fr; }
+  .visual-print-feature .gallery-comparison { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; }
+  .visual-print-feature .image-gallery figure:first-child { grid-row: span 2; }
+}

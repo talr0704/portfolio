@@ -2,10 +2,11 @@ export const profile = {
   name: 'Tal Rozen',
   title: 'Multidisciplinary Designer & Creative Developer',
   availability: 'Open to full-time opportunities',
-  introduction: 'I combine design, technology and learning to create intuitive digital products, engaging interactive experiences and meaningful visual communication.',
-  contactIntroduction: 'I’m looking for a full-time role where I can combine design, technology and learning as part of a collaborative team. If you’re hiring for a product, game or learning experience team, I’d love to connect.',
+  introduction: 'I design visual identities, websites and illustrated experiences. I bring brand design, motion and creative development together across digital products, games and learning experiences.',
+  contactIntroduction: 'I’m looking for a full-time role where I can combine design, technology and learning as part of a collaborative team. If you’re hiring for a brand, web, product, game or learning experience team, I’d love to connect.',
   contactDescription: 'Connect with Tal Rozen about full-time roles in product design, creative technology and learning experience.',
   careerInterests: [
+    { title: 'Brand, web & motion', description: 'Visual identity, web design and illustration roles that connect design systems with real applications and motion.' },
     { title: 'Product & UX/UI', description: 'Product design, UX/UI and digital design roles that connect user flows, visual systems and implementation.' },
     { title: 'Games & creative technology', description: 'Game design, creative development and interactive experience roles that bring together mechanics, character and code.' },
     { title: 'Learning experience & EdTech', description: 'Learning experience design, instructional design and educational technology roles focused on how people learn through interaction.' },
@@ -28,6 +29,7 @@ export const profile = {
 }
 
 export const capabilities = [
+  { title: 'Brand & Web Design', skills: ['Visual identity', 'Style guides', 'Responsive web design', 'Digital and print applications'] },
   { title: 'Product & UX Design', skills: ['Product thinking', 'User flows', 'Interaction design', 'Interface design', 'Design systems'] },
   { title: 'Creative Development', skills: ['JavaScript', 'React', 'Python', 'Firebase', 'Interactive web applications'] },
   { title: 'Learning Experience Design', skills: ['Educational products', 'Instructional design', 'Learning journeys', 'Interactive learning experiences'] },
