@@ -333,13 +333,11 @@ export const projects: Project[] = [
           { ...projectImages.witch_game[5], caption: 'Construction workshop · Assemble the house' },
           { ...projectImages.witch_game[2], caption: 'Order complete · Reveal the finished house' },
         ],
-        imageLayout: 'bento',
       },
       {
         title: 'UI Design System',
         text: 'The interface carries the workshop’s palette and ornamental edges into buttons, navigation icons, counters and order cards. The full identity and presentation boards show how those components fit the wider visual system.',
         images: [cookieBrand.ui, projectImages.witch_game[4], projectImages.witch_game[8]],
-        imageLayout: 'bento',
       },
     ],
   },

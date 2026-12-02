@@ -250,6 +250,10 @@ main:focus { outline: none; }
 .case-dark .user-flow { background: #442d49; }
 .case-dark .user-flow li span { background: #624268; }
 .case-body-cookie-atelier .gallery-showcase figure { width: 100%; }
+.case-body-cookie-atelier .image-gallery img[src*="/cookie-brand-details/"] {
+  width: min(100%, var(--asset-width));
+  margin-inline: auto;
+}
 .case-hero-dream-job .case-hero-images, .case-hero-wedding-experience .case-hero-images { padding: clamp(12px, 3vw, 35px); }
 .case-hero-wedding-experience .case-hero-images .image-gallery { grid-template-columns: minmax(0, 1fr) minmax(110px, 24%); gap: 5%; }
 .case-hero-wedding-experience .case-hero-images figure:first-child { grid-column: auto; }
