@@ -1,5 +1,5 @@
 import { projectImages } from './projectImages.ts'
-import { cookieBrand, popaRoomMotion } from './brandStudies.ts'
+import { cookieBrand, cookieSketches, popaRoomMotion } from './brandStudies.ts'
 
 export type ImageAsset = { src: string; alt: string; width: number; height: number; caption?: string }
 export type CaseSection = {
@@ -9,6 +9,9 @@ export type CaseSection = {
   media?: { kind: 'video' | 'embed'; src: string; title: string; captions?: string; poster?: ImageAsset }
   title: string
   text: string
+  subtitle?: string
+  annotations?: { title: string; text: string }[]
+  detailImages?: ImageAsset[]
   quote?: string
   link?: { url: string; label: string }
   items?: string[]
@@ -229,7 +232,7 @@ export const projects: Project[] = [
     subtitle: 'A gingerbread workshop with a little witchcraft.',
     type: 'Personal project',
     description: 'A visual game design project for an enchanted workshop where players design and assemble gingerbread houses.',
-    overview: 'The concept follows a cookie-house order from design to construction and a final reveal. A golden workshop palette and glowing violet details give the three moments a shared world.',
+    overview: 'I developed the game concept and gameplay loop, drew the original sketches, and led the art direction, character exploration, visual identity and interface design. I used AI-assisted visualization to explore how those ideas could look in the workshop and on screen.',
     accent: '#362139',
     ink: '#FFF1D8',
     categories: ['Game Design', 'Art Direction', 'Visual Design'],
@@ -242,16 +245,102 @@ export const projects: Project[] = [
     deliverables: 'Character and environment explorations, brand board and game-interface concepts',
     heroImages: [projectImages.witch_game[2]],
     sections: [
-      { title: 'Concept Development', chapter: { id: 'concept-development', label: 'Concept' }, layout: 'character', text: 'The early sketches explore the witch, the workshop and roof silhouettes. The house studies move from shape variations to pieces that a player could recognize and assemble.', images: [projectImages.witch_game[0], projectImages.witch_game[1], projectImages.witch_game[3], projectImages.witch_game[7]], imageLayout: 'comparison' },
-      { title: 'Brand Identity', chapter: { id: 'brand-identity', label: 'Brand identity' }, layout: 'dark', text: 'The identity brings bakery warmth into a magical workshop. Icing and baked edges soften the forms, while crooked silhouettes, crescent motifs and violet shadows carry the witch theme into the interface.', images: [cookieBrand.logo] },
-      { title: 'Logo Design', layout: 'full', text: 'The exploration board compares hanging signs, cottages and decorative frames. The final system includes a detailed sign for larger placements, a one-color version for simpler applications and a cottage symbol for small formats.', images: [cookieBrand.exploration, cookieBrand.variants], imageLayout: 'comparison' },
-      { title: 'Color & Typography', layout: 'dark', text: 'Dark plum and chocolate establish the workshop backdrop. Caramel and vanilla highlight the lettering and baked surfaces, while witch purple carries the magical accents. The serif lettering gives the sign and order cards a storybook quality.', colors: ['#302036', '#67412D', '#777D43', '#CB9048', '#F1DCC0', '#9262A2'], images: [cookieBrand.type] },
-      { title: 'Illustration Style', chapter: { id: 'illustration-and-world', label: 'Illustration & world' }, layout: 'character', text: 'The character board pairs exaggerated silhouettes and expressions with a rendered treatment. Warm edge lighting and frosting-like curves connect the characters to the tactile materials used throughout the workshop.', images: [cookieBrand.illustration] },
-      { title: 'Iconography', layout: 'split', text: 'A cottage and crescent remain recognizable at icon size. Baking tools, roof parts and rewards use distinct silhouettes so the objects read as both interface choices and pieces of the same world.', images: [cookieBrand.appIcon, cookieBrand.icons], imageLayout: 'comparison' },
-      { title: 'Environment Design', layout: 'dark', text: 'The environment board shows the hand-drawn workshop layout, a spatial blockout and the finished scene. The central worktable becomes the focal point, framed by the window and lit shelves.', images: [cookieBrand.environment] },
-      { title: 'UI Design', chapter: { id: 'interface-and-outcome', label: 'Interface & outcome' }, layout: 'dark', text: 'The UI kit reuses the sign’s ornamental edges and palette. Just as the original concept defines the house as a set of recognizable parts, the interface organizes those parts around selecting, assembling and completing an order.', flow: ['Design the house', 'Assemble the pieces', 'Reveal the order'], images: [cookieBrand.ui, projectImages.witch_game[6], projectImages.witch_game[5]], imageLayout: 'bento' },
-      { title: 'Final Visual Experience', layout: 'full', text: 'The completed-order concept brings together the character, the workshop, the candy-house materials and the interface. The complete identity and presentation boards show how the individual decisions work as one system.', images: [projectImages.witch_game[2], projectImages.witch_game[4], projectImages.witch_game[8]], imageLayout: 'bento' },
-
+      {
+        title: 'Game Concept & Gameplay Loop',
+        chapter: { id: 'concept-development', label: 'Gameplay loop' },
+        text: 'A witch brings an order to an enchanted gingerbread workshop. The player chooses a house shape, materials and decorations, assembles the pieces, then reveals the finished order.',
+        flow: ['Design the house', 'Assemble the pieces', 'Reveal the order'],
+      },
+      {
+        title: 'Art Direction: Sweet & Wicked',
+        chapter: { id: 'brand-identity', label: 'Art direction' },
+        text: 'Icing edges and warm bakery lighting make the workshop inviting. Crooked silhouettes, crescent motifs and violet shadows give it a mischievous side. Dark plum and chocolate ground the palette, with caramel and vanilla for lettering and baked surfaces.',
+        colors: ['#302036', '#67412D', '#777D43', '#CB9048', '#F1DCC0', '#9262A2'],
+      },
+      {
+        title: 'Typography',
+        text: 'Berkshire Swash Regular gives display headings a storybook character. Nunito Regular supports reading, SemiBold serves captions and annotations, Bold identifies functional labels, and ExtraBold emphasizes buttons and numbers. The logo uses custom hand-drawn lettering.',
+        images: [cookieBrand.type],
+      },
+      {
+        title: 'Logo Exploration',
+        subtitle: 'From hand-drawn lettering to a distinctive visual identity.',
+        text: 'The visual identity began with hand-drawn lettering and two complementary logo concepts: an expressive wordmark and an ornamental workshop sign. Irregular letterforms, pointed details and organic curves reflect the handcrafted and mischievous nature of the game.',
+        images: [cookieSketches.logo],
+        annotations: [
+          { title: 'Concept A — Expressive Wordmark', text: 'The upper sketch lets the irregular lettering carry the identity.' },
+          { title: 'Concept B — Workshop Sign', text: 'The lower sketch frames the lettering within an ornamental hanging sign.' },
+        ],
+      },
+      {
+        title: 'Logo Development',
+        text: 'The identity board compares hanging signs, cottages and decorative frames. The developed system includes a detailed sign for larger placements, a one-color version for simpler applications and a cottage symbol for small formats.',
+        images: [cookieBrand.exploration, cookieBrand.variants, cookieBrand.logo],
+        imageLayout: 'bento',
+      },
+      {
+        title: 'Character Exploration',
+        chapter: { id: 'illustration-and-world', label: 'Characters' },
+        subtitle: 'Contrasting silhouettes and expressive personalities.',
+        text: 'Early character sketches explore contrasting body proportions, expressive facial features and distinctive silhouettes. Rounded, compact forms contrast with elongated, angular shapes to give the witches distinct personalities within the same world.',
+        images: [cookieSketches.characters],
+        annotations: [
+          { title: 'Rounded & compact', text: 'On the left, round glasses, curled hair and a broad silhouette repeat the same circular shapes.' },
+          { title: 'Elongated & angular', text: 'On the right, a tall pointed hat, narrow figure and longer limbs create a sharper silhouette.' },
+        ],
+      },
+      {
+        title: 'Costume Development',
+        subtitle: 'Combining witchcraft with the identity of a craftswoman.',
+        text: 'The costume exploration combines traditional witch imagery with the practical clothing of an artisan. Distinctive headwear, layered garments, functional aprons and crafting tools reinforce the character’s role within the workshop.',
+        images: [cookieSketches.costume],
+        detailImages: cookieSketches.costumeDetails,
+      },
+      {
+        title: 'Character Look Development',
+        text: 'The presentation board explores how the exaggerated silhouettes and expressions carry into color and rendered treatments. Warm edge lighting and frosting-like curves connect the characters to the workshop materials.',
+        images: [{ ...cookieBrand.illustration, caption: 'AI-assisted Visual Development · Character treatments and customer lineup' }],
+      },
+      {
+        title: 'Architectural Exploration',
+        text: 'I explored rooflines and house shapes from a pencil sketch through a silhouette study. Distinct outlines and recognizable components give the player meaningful choices during design and assembly.',
+        images: [{ ...projectImages.witch_game[7], caption: 'Original Hand-drawn Sketch · Gingerbread house' }, projectImages.witch_game[3]],
+        imageLayout: 'comparison',
+      },
+      {
+        title: 'Environment Design',
+        chapter: { id: 'environment-design', label: 'Environment' },
+        text: 'The original workshop sketch establishes the worktable, window and shelving. A second sketch explores the witch at the counter. The development board follows the layout through a spatial blockout to the illuminated workshop, with the worktable as the focal point.',
+        images: [
+          { ...projectImages.witch_game[0], caption: 'Original Hand-drawn Sketch · Workshop interior' },
+          { ...projectImages.witch_game[1], caption: 'Original Hand-drawn Sketch · Witch at the workshop counter' },
+          { ...cookieBrand.environment, caption: 'Spatial blockout, environment concept and AI-assisted 3D Visualization' },
+        ],
+        imageLayout: 'bento',
+      },
+      {
+        title: 'Game Assets',
+        text: 'Baking tools, roof parts and rewards use distinct silhouettes so they read as interface choices and as pieces of the same world. The cottage and crescent also carry the identity at icon size.',
+        images: [cookieBrand.icons, cookieBrand.appIcon],
+        imageLayout: 'comparison',
+      },
+      {
+        title: 'Gameplay & UI',
+        chapter: { id: 'interface-and-outcome', label: 'Gameplay & UI' },
+        text: 'The design studio groups choices by house shape, windows, doors and materials. The construction screen turns those choices into pieces to assemble, and the completed order brings the character, house and interface together.',
+        images: [
+          { ...projectImages.witch_game[6], caption: 'Design studio · Choose the house and materials' },
+          { ...projectImages.witch_game[5], caption: 'Construction workshop · Assemble the house' },
+          { ...projectImages.witch_game[2], caption: 'Order complete · Reveal the finished house' },
+        ],
+        imageLayout: 'bento',
+      },
+      {
+        title: 'UI Design System',
+        text: 'The interface carries the workshop’s palette and ornamental edges into buttons, navigation icons, counters and order cards. The full identity and presentation boards show how those components fit the wider visual system.',
+        images: [cookieBrand.ui, projectImages.witch_game[4], projectImages.witch_game[8]],
+        imageLayout: 'bento',
+      },
     ],
   },
   {

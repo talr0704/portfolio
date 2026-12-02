@@ -17,6 +17,23 @@ export const cookieBrand = {
   ui: cookieDetail('ui-kit', 'Selected interface kit with buttons, navigation icons, counters and an order card', 456, 398),
 }
 
+function cookieStudy(file: string, alt: string, width: number, height: number, caption: string): ImageAsset {
+  return { src: `images/witch_game/${file}`, alt, width, height, caption }
+}
+
+export const cookieSketches = {
+  logo: cookieStudy('original-logo-exploration.jpeg', 'Pencil study with an expressive Cookie Atelier wordmark above an ornamental hanging sign', 1080, 846, 'Original Logo Exploration'),
+  characters: cookieStudy('original-character-exploration.jpeg', 'Pencil illustration of a round witch in glasses beside a tall witch in a pointed hat', 932, 1294, 'Original Character Exploration'),
+  costume: cookieStudy('original-costume-study.jpeg', 'Full pencil costume sheet with a witch, decorated hat, apron and curled accessory', 932, 1347, 'Original Costume Study'),
+  costumeDetails: [
+    cookieStudy('costume-detail-hat.png', 'Pointed hat with confectionery decorations around the brim', 189, 213, 'Hat Design'),
+    cookieStudy('costume-detail-silhouette.png', 'Full figure showing how headwear, layered garments and boots shape the silhouette', 424, 915, 'Costume Silhouette'),
+    cookieStudy('costume-detail-apron.png', 'Apron bodice with decorative trim and candy motifs', 269, 222, 'Apron Design'),
+    cookieStudy('costume-detail-clothing.png', 'Pleated skirt with a scalloped hem', 332, 255, 'Clothing Details'),
+    cookieStudy('costume-detail-accessories.png', 'Curled accessory sketch beside the costume', 120, 172, 'Accessories'),
+  ],
+}
+
 export const popaRoomMotion = {
   kind: 'video',
   src: 'assets/projects/popas-world/room-movement.webm',

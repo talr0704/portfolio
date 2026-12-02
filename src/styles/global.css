@@ -250,7 +250,6 @@ main:focus { outline: none; }
 .case-dark .user-flow { background: #442d49; }
 .case-dark .user-flow li span { background: #624268; }
 .case-body-cookie-atelier .gallery-showcase figure { width: 100%; }
-.case-body-cookie-atelier .case-dark .image-gallery img { border: 1px solid #9f7297; }
 .case-hero-dream-job .case-hero-images, .case-hero-wedding-experience .case-hero-images { padding: clamp(12px, 3vw, 35px); }
 .case-hero-wedding-experience .case-hero-images .image-gallery { grid-template-columns: minmax(0, 1fr) minmax(110px, 24%); gap: 5%; }
 .case-hero-wedding-experience .case-hero-images figure:first-child { grid-column: auto; }
@@ -448,3 +447,48 @@ video.case-media { aspect-ratio: auto; max-height: 650px; background: #201d18; }
   .visual-print-feature .gallery-comparison { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; }
   .visual-print-feature .image-gallery figure:first-child { grid-row: span 2; }
 }
+
+@font-face {
+  font-family: 'Berkshire Swash';
+  src: url('/fonts/cookie-atelier/berkshire-swash-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('/fonts/cookie-atelier/nunito-latin-wght-normal.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+.case-body-cookie-atelier { font-family: Nunito, sans-serif; color: #302237; }
+.case-body-cookie-atelier .case-section-heading h2 {
+  font-family: 'Berkshire Swash', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.case-body-cookie-atelier .case-section-copy { color: #493024; }
+.case-body-cookie-atelier .case-subtitle { margin-bottom: .5rem; font-weight: 700; color: #59613b; }
+.case-body-cookie-atelier figcaption, .case-annotations { font-weight: 600; }
+
+.case-annotations {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.case-annotations li { border-top: 1px solid var(--rule); padding-top: 10px; }
+.case-annotations strong, .case-annotations span { display: block; }
+.case-annotations span { color: var(--muted); }
+
+.gallery-details {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  align-items: start;
+}
+.gallery-details img { height: clamp(165px, 20vw, 230px); background: white; }
+
+#environment-design .gallery-bento figure:last-child { grid-column: 1 / -1; }

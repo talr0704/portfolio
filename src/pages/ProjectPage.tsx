@@ -16,6 +16,7 @@ function CaseStudySection({ section, id }: { section: CaseSection; id?: string }
   return <section id={id} tabIndex={id ? -1 : undefined} className={`case-section case-${section.layout ?? 'editorial'}`}>
     <div className="case-section-heading"><h2>{section.title}</h2></div>
     <div className="case-section-copy">
+      {section.subtitle && <p className="case-subtitle">{section.subtitle}</p>}
       {section.quote && <p className="case-statement">{section.quote}</p>}
       <p>{section.text}</p>
       {section.link && <div className="case-live"><LiveProjectLink url={section.link.url} label={section.link.label} /></div>}
@@ -24,6 +25,8 @@ function CaseStudySection({ section, id }: { section: CaseSection; id?: string }
     {section.flow && <UserFlow steps={section.flow} />}
     {section.colors && <ColorPalette colors={section.colors} />}
     {!!section.images?.length && <ImageGallery images={section.images} layout={section.imageLayout} />}
+    {section.annotations && <ul className="case-annotations" aria-label="Artwork annotations">{section.annotations.map(({ title, text }) => <li key={title}><strong>{title}</strong><span>{text}</span></li>)}</ul>}
+    {!!section.detailImages?.length && <ImageGallery images={section.detailImages} layout="details" />}
     {section.media && <CaseMedia media={section.media} />}
     {section.animation === 'wedding-blink' && <WeddingMotion />}
   </section>

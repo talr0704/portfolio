@@ -45,7 +45,7 @@ const uploadedImages = new Set(visualCollections.flatMap(collection => [
   ...(collection.cover ? [collection.cover.src] : []),
   ...collection.series.flatMap(series => series.works.map(work => work.src)),
 ]))
-const sectionAssets = sections => sections?.flatMap(section => [...(section.images ?? []), section.media?.poster]) ?? []
+const sectionAssets = sections => sections?.flatMap(section => [...(section.images ?? []), ...(section.detailImages ?? []), section.media?.poster]) ?? []
 for (const project of publishedProjects) {
   const items = project.collection?.items ?? []
   const assets = [
