@@ -69,14 +69,14 @@ export const projectImages = {
     { src: "images/wedding/צילום מסך 2026-11-30 190417.png", alt: "Mobile wedding invitation with the couple illustration", width: 350, height: 776 },
   ],
   witch_game: [
-    { src: "images/witch_game/WhatsApp Image 2026-11-30 at 16.33.50.jpeg", alt: "Early workshop layout sketch", width: 2040, height: 1536 },
-    { src: "images/witch_game/WhatsApp Image 2026-11-30 at 18.02.32.jpeg", alt: "Early witch character and interior sketch", width: 2040, height: 1536 },
+    { src: "images/witch_game/workshop-interior-sketch.jpeg", alt: "Early workshop layout sketch", width: 1024, height: 709 },
+    { src: "images/witch_game/witch-at-workshop-counter-sketch.png", alt: "Early witch character and interior sketch", width: 1332, height: 883 },
     { src: "images/witch_game/בית העוגיות המכשף_ הזמנה הושלמה.png", alt: "Completed gingerbread house order screen", width: 1670, height: 941 },
     { src: "images/witch_game/דף קונספט לבתי מכשפות ממתקים.png", alt: "Gingerbread house silhouette and shape explorations", width: 1536, height: 1024 },
     { src: "images/witch_game/מצגת זהות מותג למאפייה מכושפת.png", alt: "The Cookie Atelier brand identity board", width: 1536, height: 1024 },
     { src: "images/witch_game/סדנת בניית בית הג׳ינג׳ר המתוק.png", alt: "Gingerbread house construction workshop", width: 1671, height: 941 },
     { src: "images/witch_game/סטודיו לעיצוב בית הממתקים.png", alt: "Cookie Atelier design studio interface", width: 1672, height: 941 },
-    { src: "images/witch_game/צילום מסך 2026-11-30 182846.png", alt: "Pencil sketch of a gingerbread house", width: 471, height: 470 },
+    { src: "images/witch_game/gingerbread-house-sketch.jpeg", alt: "Pencil sketch of a gingerbread house", width: 814, height: 577 },
     { src: "images/witch_game/תיק עבודות_ אטלייה העוגיות.png", alt: "Cookie Atelier concept and interface presentation board", width: 1536, height: 1024 },
   ],
 } satisfies Record<string, ImageAsset[]>
