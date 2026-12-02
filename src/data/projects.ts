@@ -306,28 +306,6 @@ export const projects: Project[] = [
     status: 'draft',
     collection: { kind: 'visual', items: [] },
   },
-  {
-    id: 'mindplay-employer-branding',
-    slug: 'mindplay-employer-branding',
-    order: 8,
-    title: 'Employer Branding & Internal Communications',
-    type: 'Professional · MindPlay',
-    description: 'A professional case study for employer branding and internal design work.',
-    accent: '#EEEBE3',
-    categories: ['Employer Branding', 'Internal Communications'],
-    disciplines: ['Brand & Web Design', 'Visual Identity'],
-    status: 'draft',
-    sections: [
-      { title: 'Project Overview', text: '' },
-      { title: 'Objectives', text: '' },
-      { title: 'Target Audience', text: '' },
-      { title: 'My Role', text: '' },
-      { title: 'Visual Direction', text: '' },
-      { title: 'Design Process', text: '' },
-      { title: 'Final Deliverables', text: '' },
-    ],
-  },
-
 ]
 
 export const publishedProjects = projects
