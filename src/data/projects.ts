@@ -260,7 +260,6 @@ export const projects: Project[] = [
       {
         title: 'Typography',
         text: 'Berkshire Swash Regular gives display headings a storybook character. Nunito Regular supports reading, SemiBold serves captions and annotations, Bold identifies functional labels, and ExtraBold emphasizes buttons and numbers. The logo uses custom hand-drawn lettering.',
-        images: [cookieBrand.type],
       },
       {
         title: 'Logo Exploration',
