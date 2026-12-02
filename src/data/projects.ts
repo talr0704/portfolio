@@ -9,6 +9,7 @@ export type CaseSection = {
   media?: { kind: 'video' | 'embed'; src: string; title: string; captions?: string; poster?: ImageAsset }
   title: string
   text: string
+  typeSamples?: { family: string; weight: number; label: string; sample: string }[]
   subtitle?: string
   annotations?: { title: string; text: string }[]
   detailImages?: ImageAsset[]
@@ -259,6 +260,13 @@ export const projects: Project[] = [
       },
       {
         title: 'Typography',
+        typeSamples: [
+          { family: 'Berkshire Swash', weight: 400, label: 'Regular · Display headings', sample: 'Sweet & Wicked' },
+          { family: 'Nunito', weight: 400, label: 'Regular · Body text', sample: 'Build a gingerbread house from scratch.' },
+          { family: 'Nunito', weight: 600, label: 'SemiBold · Captions', sample: 'Vanilla icing and candied windows' },
+          { family: 'Nunito', weight: 700, label: 'Bold · Interface labels', sample: 'Choose your house shape' },
+          { family: 'Nunito', weight: 800, label: 'ExtraBold · Buttons and numbers', sample: 'Complete order · 250' },
+        ],
         text: 'Berkshire Swash Regular gives display headings a storybook character. Nunito Regular supports reading, SemiBold serves captions and annotations, Bold identifies functional labels, and ExtraBold emphasizes buttons and numbers. The logo uses custom hand-drawn lettering.',
       },
       {

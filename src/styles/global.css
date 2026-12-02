@@ -496,3 +496,18 @@ video.case-media { aspect-ratio: auto; max-height: 650px; background: #201d18; }
 .gallery-details img { height: clamp(165px, 20vw, 230px); background: white; }
 
 #environment-design .gallery-bento figure:last-child { grid-column: 1 / -1; }
+
+.type-samples {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 12px 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.type-samples li { border-top: 1px solid var(--rule); padding: 14px 0; }
+.type-samples li:first-child { grid-column: 1 / -1; }
+.type-sample-label { color: var(--muted); font-size: .85rem; }
+.type-samples p { margin: 5px 0 0; font-size: clamp(1.15rem, 2.3vw, 1.75rem); line-height: 1.25; }
+.type-samples li:first-child p { font-size: clamp(2rem, 5vw, 4.5rem); }

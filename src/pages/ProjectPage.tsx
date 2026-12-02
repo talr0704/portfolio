@@ -24,6 +24,12 @@ function CaseStudySection({ section, id }: { section: CaseSection; id?: string }
     </div>
     {section.flow && <UserFlow steps={section.flow} />}
     {section.colors && <ColorPalette colors={section.colors} />}
+    {section.typeSamples && <ul className="type-samples" aria-label="Typeface specimens">
+      {section.typeSamples.map(({ family, weight, label, sample }) => <li key={`${family}-${weight}`}>
+        <span className="type-sample-label">{family} · {label}</span>
+        <p style={{ fontFamily: family, fontWeight: weight }}>{sample}</p>
+      </li>)}
+    </ul>}
     {!!section.images?.length && <ImageGallery images={section.images} layout={section.imageLayout} />}
     {section.annotations && <ul className="case-annotations" aria-label="Artwork annotations">{section.annotations.map(({ title, text }) => <li key={title}><strong>{title}</strong><span>{text}</span></li>)}</ul>}
     {!!section.detailImages?.length && <ImageGallery images={section.detailImages} layout="details" />}
