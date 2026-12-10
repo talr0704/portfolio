@@ -1,3 +1,4 @@
+import { cookieAtelier } from './cookieAtelier.ts'
 import { projectImages } from './projectImages.ts'
 import { cookieBrand, cookieSketches, popaRoomMotion } from './brandStudies.ts'
 
@@ -232,8 +233,8 @@ export const projects: Project[] = [
     title: 'The Cookie Atelier',
     subtitle: 'A gingerbread workshop with a little witchcraft.',
     type: 'Personal project',
-    description: 'A visual game design project for an enchanted workshop where players design and assemble gingerbread houses.',
-    overview: 'I developed the game concept and gameplay loop, drew the original sketches, and led the art direction, character exploration, visual identity and interface design. I used AI-assisted visualization to explore how those ideas could look in the workshop and on screen.',
+    description: 'A cozy browser-based crafting prototype about building bespoke candy houses for witches.',
+    overview: 'I defined the game concept and player-facing rules, drew the original concept sketches, and led art and interaction iterations. I supplied customer artwork and evaluated the prototype. I used AI assistance for visualization, implementation, asset integration and functional checks.',
     accent: '#362139',
     ink: '#FFF1D8',
     categories: ['Game Design', 'Art Direction', 'Visual Design'],
@@ -242,15 +243,41 @@ export const projects: Project[] = [
     cover: projectImages.witch_game[6],
     homepageCover: projectImages.witch_game[6],
     coverLayers: [projectImages.witch_game[6], projectImages.witch_game[2], projectImages.witch_game[5]],
-    state: 'Visual game concept',
-    deliverables: 'Character and environment explorations, brand board and game-interface concepts',
-    heroImages: [projectImages.witch_game[2]],
+    state: 'Playable browser prototype',
+    deliverables: 'A prototype order loop, interaction studies, character and environment design',
+    heroImages: [cookieAtelier.atelier],
     sections: [
       {
-        title: 'Game Concept & Gameplay Loop',
+        title: 'A Candy-House Commission',
         chapter: { id: 'concept-development', label: 'Gameplay loop' },
-        text: 'A witch brings an order to an enchanted gingerbread workshop. The player chooses a house shape, materials and decorations, assembles the pieces, then reveals the finished order.',
-        flow: ['Design the house', 'Assemble the pieces', 'Reveal the order'],
+        text: 'Play as Violet, a witch baker, and turn an illustrated request into a candy house. The V31 prototype connects ten commissions to seven base designs. The house and checklist give players a clear goal while the decoration leaves room for their own composition.',
+        flow: ['Read a letter', 'Assemble', 'Decorate', 'Check and deliver', 'Earn coins'],
+        images: [cookieAtelier.orderBook, cookieAtelier.placement],
+        imageLayout: 'comparison',
+      },
+      {
+        title: 'Guided Assembly and Freeform Decoration',
+        text: 'Walls and roofs snap to predefined connections. The placement guide shows where an eligible piece goes, and undo lets players recover from mistakes. On eligible roofs, players place cookies and pipe icing by hand. Delivery checks the requested parts and decoration, records a completion ID locally, and awards coins once.',
+        images: [cookieAtelier.cottage],
+      },
+      {
+        title: 'Characters Through Correspondence',
+        chapter: { id: 'correspondence', label: 'Correspondence' },
+        text: 'I chose illustrated letters as the customer communication channel. Portraits and short requests give each witch a voice, and material preferences give that voice a purpose during crafting. Numerical preference scoring, paid premium materials and relationship progression are planned.',
+        images: [cookieAtelier.toymaker],
+      },
+      {
+        title: 'Making the Next Action Visible',
+        chapter: { id: 'interaction-iteration', label: 'Interaction iteration' },
+        text: 'Creator feedback drove the move from pale yellow to turquoise and then to a translucent pink placement guide. Mouse targeting distinguishes neighboring drawer fronts, with a proximity fallback for Space. I also increased Violet’s target height from 1.75 to 2.10 scene units after reviewing her scale beside the fixtures.',
+        images: [cookieAtelier.scaleBefore, cookieAtelier.scaleAfter],
+        imageLayout: 'comparison',
+      },
+      {
+        title: 'Geometry and Validation',
+        chapter: { id: 'technical-design', label: 'Technical design' },
+        text: 'The Three.js prototype uses reusable GLB assets and instanced layouts. A historical same-view shelf comparison went from 4,032 to 2,052 rendered triangles at four draw calls in both views. Violet’s runtime export went from 147,042 to 22,056 raw triangles. Archived Chromium checks covered movement, drawer targeting, portrait loading and delivery persistence. The delivery smoke test set build state through instrumentation. Physical-device frame rates and independent playtesting remain open.',
+        images: [cookieAtelier.geometry],
       },
       {
         title: 'Art Direction: Sweet & Wicked',
@@ -304,6 +331,12 @@ export const projects: Project[] = [
         detailImages: cookieSketches.costumeDetails,
       },
       {
+        title: 'Facial Proportion Study',
+        text: 'An earlier character study used annotated feedback on the skull, eye sockets, cheeks and jaw. A browser preview tested transfer of a Blender-derived head mesh.',
+        images: [cookieAtelier.faceMarkup, cookieAtelier.headSculpt],
+        imageLayout: 'comparison',
+      },
+      {
         title: 'Character Look Development',
         text: 'The presentation board explores how the exaggerated silhouettes and expressions carry into color and rendered treatments. Warm edge lighting and frosting-like curves connect the characters to the workshop materials.',
         images: [{ ...cookieBrand.illustration, caption: 'AI-assisted Visual Development · Character treatments and customer lineup' }],
@@ -332,13 +365,13 @@ export const projects: Project[] = [
         imageLayout: 'comparison',
       },
       {
-        title: 'Gameplay & UI',
-        chapter: { id: 'interface-and-outcome', label: 'Gameplay & UI' },
-        text: 'The design studio groups choices by house shape, windows, doors and materials. The construction screen turns those choices into pieces to assemble, and the completed order brings the character, house and interface together.',
+        title: 'Early Interface Concepts',
+        chapter: { id: 'interface-and-outcome', label: 'Interface concepts' },
+        text: 'These early interface concepts explore piece selection, assembly and the finished order reveal.',
         images: [
-          { ...projectImages.witch_game[6], caption: 'Design studio · Choose the house and materials' },
-          { ...projectImages.witch_game[5], caption: 'Construction workshop · Assemble the house' },
-          { ...projectImages.witch_game[2], caption: 'Order complete · Reveal the finished house' },
+          { ...projectImages.witch_game[6], caption: 'Design studio concept · House and material choices' },
+          { ...projectImages.witch_game[5], caption: 'Assembly concept · Component tray and work surface' },
+          { ...projectImages.witch_game[2], caption: 'Delivery concept · Finished candy house' },
         ],
       },
       {

@@ -1,0 +1,12 @@
+export const cookieAtelier = {
+  atelier: { src: "images/cookie-atelier-runtime/current-atelier.webp", alt: "V31 prototype · Atelier overview, Low / Performance mode.", width: 1150, height: 760, caption: "V31 prototype · Atelier overview, Low / Performance mode." },
+  orderBook: { src: "images/cookie-atelier-runtime/order-book-grandma.webp", alt: "V31 prototype · The grandmother’s illustrated commission.", width: 1150, height: 760, caption: "V31 prototype · The grandmother’s illustrated commission." },
+  placement: { src: "images/cookie-atelier-runtime/assembly-ghost.webp", alt: "V31 prototype · The pink guide marks an authored connection.", width: 1150, height: 760, caption: "V31 prototype · The pink guide marks an authored connection." },
+  cottage: { src: "images/cookie-atelier-runtime/cottage-reference.webp", alt: "V31 reference mode · A completed cottage example.", width: 1150, height: 760, caption: "V31 reference mode · A completed cottage example." },
+  toymaker: { src: "images/cookie-atelier-runtime/toymaker-witch.webp", alt: "Customer artwork · The Toymaker Witch.", width: 1147, height: 1200, caption: "Customer artwork · The Toymaker Witch." },
+  scaleBefore: { src: "images/cookie-atelier-runtime/violet-height-before.webp", alt: "Earlier runtime capture · Violet’s target height is 1.75 scene units.", width: 950, height: 650, caption: "Earlier runtime capture · Violet’s target height is 1.75 scene units." },
+  scaleAfter: { src: "images/cookie-atelier-runtime/violet-height-after.webp", alt: "Matching runtime view · Violet’s target height is 2.10 scene units.", width: 950, height: 650, caption: "Matching runtime view · Violet’s target height is 2.10 scene units." },
+  faceMarkup: { src: "images/cookie-atelier-runtime/facial-proportion-markup.webp", alt: "Earlier character study · Annotated facial proportions.", width: 892, height: 665, caption: "Earlier character study · Annotated facial proportions." },
+  headSculpt: { src: "images/cookie-atelier-runtime/blender-sculpt-quarter.webp", alt: "Earlier technical study · A Blender-derived head mesh in a browser preview render.", width: 540, height: 540, caption: "Earlier technical study · A Blender-derived head mesh in a browser preview render." },
+  geometry: { src: "images/cookie-atelier-runtime/component-geometry.webp", alt: "Geometry comparison · Historical shelf draw triangles and raw Violet asset triangles.", width: 1352, height: 396, caption: "Geometry comparison · Historical shelf draw triangles and raw Violet asset triangles." },
+}
