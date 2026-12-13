@@ -22,7 +22,8 @@ export type CaseSection = {
   images?: ImageAsset[]
   imageLayout?: 'comparison' | 'sequence' | 'showcase' | 'bento'
 }
-export const projectFilters = ['Brand & Web Design', 'Visual Identity', 'UI/UX & Product Design', 'Illustration & Game Art', 'Motion & Animation', 'Creative Development', 'Game Design', 'Learning Experience'] as const
+export const learningFilter = 'Instructional Design & Learning Development'
+export const projectFilters = [learningFilter, 'Brand & Web Design', 'Visual Identity', 'UI/UX & Product Design', 'Illustration & Game Art', 'Motion & Animation', 'Creative Development', 'Game Design'] as const
 
 type CollectionItem = {
   id: string
@@ -80,7 +81,7 @@ export type Project = {
 
 const [signIn, dashboard, signInRounded, signInCompact, folders, projectDialogs, folderDialogs, workspace, robotParts, robotFrames, robotWave, robotStep] = projectImages.mindplay_code
 
-const mindplayRunning: ImageAsset = {
+export const mindplayRunning: ImageAsset = {
   src: 'images/mindplay-code-showcase/running-project.png',
   alt: 'Python editor beside the running maze game and its score',
   width: 1916, height: 982,
@@ -127,7 +128,7 @@ export const projects: Project[] = [
     order: 1,
     featured: true,
     type: 'Professional · MindPlay',
-    disciplines: ['Brand & Web Design', 'Visual Identity', 'UI/UX & Product Design', 'Illustration & Game Art', 'Motion & Animation', 'Creative Development', 'Learning Experience'],
+    disciplines: ['Brand & Web Design', 'Visual Identity', 'UI/UX & Product Design', 'Illustration & Game Art', 'Motion & Animation', 'Creative Development', learningFilter],
     role: 'End-to-end product design, learning experience, illustration and development',
     technologies: ['React', 'JavaScript', 'HTML/CSS', 'Firebase'],
     title: 'MindPlay Code',
@@ -151,6 +152,7 @@ export const projects: Project[] = [
     },
     sections: [
       { title: 'Overview', chapter: { id: 'product-and-learning', label: 'Product & learning' }, text: 'I initiated MindPlay Code after an external provider discontinued its service. I led the product from learning experience and interface design through illustration and development. I built the experience around the steps young learners take when they start a project, write their first lines and see what their code does.' },
+      { title: 'One workspace, different needs', text: 'Students needed to resume work without waiting for an instructor. Instructors needed to follow individual progress, and management needed visibility into how classes were progressing. I used feedback from instructors and students to refine the steps for finding, running and sharing work. A saved project gives an instructor something concrete to review with a learner.' },
       { title: 'Design Challenge', quote: 'How might we make programming feel like a creative playground rather than a complex technical task?', text: 'I designed the dashboard and workspace around a learner’s next action, from finding a project to seeing the result of a run.', items: ['Reduce unnecessary cognitive load', 'Make programming approachable', 'Simplify project organization', 'Encourage experimentation', 'Provide clear system feedback', 'Maintain an authentic coding experience'] },
       { title: 'Product Architecture', text: 'The dashboard is the starting point for managing projects. The coding workspace brings editing, execution and saving into the same flow.', flow: ['Sign In', 'Personal Dashboard', 'Create or Open Project', 'Coding Workspace', 'Run Code', 'Save or Continue'], items: ['Create folders', 'Organize projects', 'Import ZIP files', 'Download projects', 'Duplicate projects', 'Delete projects', 'Publish and share projects'] },
       { title: 'Design Exploration', chapter: { id: 'interface-and-workflows', label: 'Interface & workflows' }, text: 'I explored two ways to introduce the robot. One placed it at its coding desk below the sign-in button, leaving a clear path to the action. The other brought it alongside a more compact sign-in panel. These layouts use the same character to give different amounts of space to the welcome and the task.', images: [signIn, signInRounded, signInCompact], imageLayout: 'comparison' },
@@ -162,7 +164,7 @@ export const projects: Project[] = [
       { title: 'Motion Design', layout: 'motion', text: 'Animation preparation separated the head, body, arms, hands, cape and shoes so they could move independently. The desk, chair and laptop were prepared as separate elements for the coding scene.', images: [robotParts, robotFrames], imageLayout: 'showcase' },
       { title: 'From Design to Development', chapter: { id: 'development-and-outcome', label: 'Development & outcome' }, text: 'I set the product and learning requirements and designed the interface and mascot assets. I used AI-assisted development while implementing the browser workspace. Python files, the Run action and the output panel stay together so learners can see the result of each change.', layout: 'technical' },
       { title: 'Related learning resource', text: 'MindPlay also offers Python practice exercises for learners.', link: { url: 'https://www.mindplay.co.il/programming-python/practiceinpython', label: 'Explore Python Practice' } },
-      { title: 'Final Outcome', quote: 'Design meets technology.', text: 'MindPlay Code brings visual storytelling, interface design, learning experience design and software development together in one educational product.' },
+      { title: 'Final Outcome', text: 'I kept the first run simple for less confident learners while leaving file management, sharing and multi-file projects within reach for experienced students. Keeping the output beside the code also gives instructors and learners a shared view when discussing what changed.' },
     ],
   },
   {
@@ -408,17 +410,52 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'interactive-coding-exercises',
-    slug: 'interactive-coding-exercises',
-    order: 6,
-    title: 'Interactive Coding Exercises',
-    type: 'Professional · MindPlay',
-    description: 'A collection of guided programming exercises.',
-    accent: '#DDE5D5',
-    categories: ['Instructional Design', 'EdTech', 'Development'],
-    disciplines: ['Learning Experience', 'Creative Development'],
-    status: 'draft',
-    collection: { kind: 'exercises', items: [] },
+    id: 'instructor-onboarding', slug: 'instructor-onboarding', order: 0, featured: true,
+    title: 'Instructor Onboarding & Training Redesign',
+    type: 'Professional · MindPlay', status: 'published', accent: '#dce6d3',
+    disciplines: [learningFilter], categories: ['Instructional Design', 'Technical Training'],
+    description: 'Helping new instructors explain technical concepts to children through recorded demonstrations, visual lesson plans and teaching practice.',
+    role: 'Needs analysis, instructional strategy, content and visual design, training delivery and evaluation',
+    deliverables: 'Explanation framework, recorded demonstrations, lesson plans and readiness tasks',
+    metadata: { Audience: 'New technical instructors' },
+    sections: [
+      { title: 'The gap between knowing and teaching', text: 'New instructors could look up what a lesson covered. What they needed to see was how to explain it to a child. Recurring questions exposed two gaps in onboarding — too few teaching demonstrations and no shared structure for explanations.' },
+      { title: 'Make the teaching visible', text: 'I developed a reusable explanation framework and recorded demonstrations so instructors could hear how a technical idea unfolds in a lesson. I paired practical examples with visual lesson plans that instructors could scan while teaching.', flow: ['Watch a demonstration', 'Review the lesson plan', 'Practice explaining', 'Check readiness'] },
+      { title: 'Check readiness through practice', text: 'I used practical tasks to assess how prepared instructors were to teach. After delivery, I revisited the guidance whenever several instructors asked the same question. Those questions helped me decide where an example would be more useful than another paragraph.' },
+      { title: 'What changed', text: 'Instructors gave positive feedback, lessons ran more smoothly and teaching resources became more consistent. Internal data also showed encouraging student retention trends. The data could not isolate the effect of onboarding on retention.' },
+    ],
+  },
+  {
+    id: 'teen-software-development', slug: 'teen-software-development', order: 1.1,
+    title: 'From Code to Learning Experience',
+    type: 'Professional · MindPlay', status: 'published', accent: '#dce5f0', featured: true,
+    disciplines: [learningFilter, 'Creative Development', 'UI/UX & Product Design'],
+    categories: ['Curriculum Development', 'Software Engineering', 'Learning Experience Design'],
+    description: 'I independently built five applications and a year of project-based learning for approximately 70–80 students aged 12–16, supported by 10 instructors.',
+    subtitle: 'End-to-end development of an advanced technology curriculum',
+    role: 'Sole curriculum designer and full-stack developer',
+    metadata: { Duration: 'One academic year', Reach: 'Approximately 70–80 students aged 12–16', Delivery: '10 instructors · 5 software projects' },
+    cover: {src:'curriculum/3.png',width:1280,height:850,alt:'Weather App city and forecast selector'},
+    coverLayers: [1,3,5].map(i => ({src:`curriculum/${i}.png`,width:1280,height:i===5?1030:850,alt:''})),
+    overview: 'How can a teenager who has just learned to write a condition understand a machine learning model? I designed the third year at MindPlay around five working applications. Students start by writing rules for movie recommendations and finish by exploring how a classifier learns rules from examples.',
+  },
+  {
+    id: 'interactive-coding-exercises', slug: 'interactive-coding-exercises', order: 1.2,
+    title: 'Interactive Coding Learning Experiences',
+    type: 'Professional · MindPlay', status: 'published', accent: '#ffe4bd',
+    description: 'Self-paced programming practice with difficulty levels, immediate feedback and a record of each attempt.',
+    categories: ['Learning Technologies', 'UX/UI', 'AI-Assisted Development'],
+    disciplines: [learningFilter, 'Creative Development', 'UI/UX & Product Design'],
+    liveUrl: 'https://www.mindplay.co.il/programming-python/practiceinpython',
+    role: 'Learning design, interaction design and AI-assisted development',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Google Forms'],
+    metadata: { Audience: 'Students practicing programming independently' },
+    sections: [
+      { title: 'Practice without waiting for help', text: 'When students work at different speeds, a single exercise can leave some stuck and others ready to move on. I organized practice by difficulty and placed feedback directly after each attempt so learners can adjust their approach independently.', flow: ['Choose a level', 'Try a task', 'Check feedback', 'Revise', 'Review progress'] },
+      { title: 'How feedback works', text: 'In the English practice section, predefined rules check responses and give immediate feedback. I used AI to assist development. No language model generates the feedback learners see.' },
+      { title: 'Inside the movie recommendation lab', text: 'I designed seven questions around a browser simulation of a Flask application. Learners match concepts, complete code, inspect JSON and choose movies that satisfy a filter. They must answer correctly to advance, while only a correct first attempt earns a point.', items: ['Architecture', 'HTML forms', 'POST', 'request.form', 'JSON', 'Python filtering', 'Debugging'] },
+      { title: 'What the score leaves out', text: 'The review shows correct and incorrect attempts alongside expected answers. A learner who retries successfully can see where their reasoning changed. Progress stays in the browser, and students can review and submit their results to the instructor through Google Forms.', link: { url: 'https://github.com/talr0704/web-mindplay-learn-code', label: 'Explore the source on GitHub' } },
+    ],
   },
   {
     id: 'mindplay-visual-design',

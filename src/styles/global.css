@@ -377,7 +377,7 @@ video.case-media { aspect-ratio: auto; max-height: 650px; background: #201d18; }
   .visual-preview-grid:has(a:nth-child(4)) a:first-child .visual-preview-image { aspect-ratio: 1.2; }
 }
 
-.hero-career h1 { width: auto; max-width: 100%; font-size: clamp(2.85rem, 5.2vw, 5.35rem); line-height: 1.02; }
+.hero-career h1 { width: auto; max-width: 100%; font-size: clamp(2.85rem, 4.65vw, 4.7rem); line-height: 1.02; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; }
 .footer-profile { color: var(--muted); font-size: .84rem; }
 .footer-profile > p { margin-top: 4px; }
@@ -511,3 +511,21 @@ video.case-media { aspect-ratio: auto; max-height: 650px; background: #201d18; }
 .type-sample-label { color: var(--muted); font-size: .85rem; }
 .type-samples p { margin: 5px 0 0; font-size: clamp(1.15rem, 2.3vw, 1.75rem); line-height: 1.25; }
 .type-samples li:first-child p { font-size: clamp(2rem, 5vw, 4.5rem); }
+
+/* Learning process, case covers and work samples */
+.lesson-art { display: flex; width: min(78%, 650px); align-items: center; justify-content: center; container-type: inline-size; }
+.lesson-art span { display: grid; justify-items: center; gap: 2cqw; width: 31%; padding: 5cqw 0; border: 1px solid; border-radius: 2cqw; background: var(--paper); font: 750 4cqw var(--heading); box-shadow: 0 1cqw 0 currentColor; transform: rotate(-8deg); }
+.lesson-art span:last-child { transform: rotate(8deg); }
+.lesson-art span:nth-child(2) { z-index: 1; background: #fbe180; transform: translateY(-10%); }
+.lesson-art svg { width: 12cqw; height: 12cqw; }
+.learning ol, .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 24px; list-style: none; margin: 36px 0; padding: 0; }
+.learning li { padding: 22px 0; border-top: 1px solid var(--rule); }
+.learning li .eyebrow { display: flex; align-items: center; justify-content: space-between; color: var(--green); }
+.learning h3 { font-size: 1.24rem; margin: 20px 0 8px; }
+.learning p { color: var(--muted); line-height: 1.6; }
+.samples .image-gallery { display: block; margin: 0; }
+.samples .image-gallery button, .sample-map { display: grid; place-items: center; background: var(--sage); height: 245px; padding: 16px; width: 100%; }
+.samples .image-gallery img { object-fit: contain; height: 210px; width: 100%; }
+.sample-map { font: 750 clamp(1.35rem, 2vw, 2rem)/1.5 var(--heading); background: #e0e6f6; padding: 10%; }
+.samples article:last-child .sample-map { background: #ffe4bd; }
+.samples .text-link { margin-top: 14px; }

@@ -1,8 +1,8 @@
 import { useRef, useState, type CSSProperties } from 'react'
-import { ArrowRight, ArrowUpRight, X } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Presentation, Video, ClipboardCheck, CodeXml, Database, Globe, ListChecks, RotateCcw, ArrowRight, ArrowUpRight, X } from 'lucide-react'
+import { Link, useSearchParams } from 'react-router-dom'
 import { m } from 'framer-motion'
-import { type ImageAsset, type Project, projectFilters, publishedProjects } from '../data/projects'
+import { type ImageAsset, type Project, learningFilter, projectFilters, publishedProjects } from '../data/projects'
 
 export const assetUrl = (path: string) => /^(https?:)?\/\//.test(path) ? path : import.meta.env.BASE_URL + path.replace(/^\//, '')
 
@@ -20,9 +20,13 @@ function ProjectArt({ project, eager, coverOverride }: { project: Project; eager
     </div>
   }
   if (project.cover) return <div className="project-art image-art"><Image asset={project.cover} eager={eager} /></div>
+  const steps = project.slug === 'instructor-onboarding'
+    ? [[Video, 'Observe'], [Presentation, 'Teach'], [ClipboardCheck, 'Assess']] as const
+    : project.slug === 'teen-software-development'
+      ? [[CodeXml, 'Python'], [Globe, 'Web'], [Database, 'Data']] as const
+      : [[CodeXml, 'Try'], [ListChecks, 'Check'], [RotateCcw, 'Retry']] as const
   return <div className="project-art type-art" aria-hidden="true">
-    <div className="project-graphic"><span>{'{ '}</span><span className="project-spark">✳</span><span>{' }'}</span></div>
-    <span className="art-name">{project.title}</span>
+    <div className="lesson-art">{steps.map(([Icon, label]) => <span key={label}><Icon strokeWidth={1.4} />{label}</span>)}</div>
   </div>
 }
 
@@ -32,7 +36,15 @@ export function LiveProjectLink({ url, prominent = false, label = 'Explore Live 
 }
 
 export function ProjectGallery({ homepage = false }: { homepage?: boolean }) {
-  const [filter, setFilter] = useState<(typeof projectFilters)[number] | 'All Projects'>('All Projects')
+  const [params, setParams] = useSearchParams()
+  const focus = params.get('focus')
+  const filter = focus === 'learning' ? learningFilter : projectFilters.find(label => label === focus) ?? 'All Projects'
+  function setFilter(label: string) {
+    const next = new URLSearchParams(params)
+    if (label === 'All Projects') next.delete('focus')
+    else next.set('focus', label === learningFilter ? 'learning' : label)
+    setParams(next, { preventScrollReset: true })
+  }
   const visible = publishedProjects.filter(project => filter === 'All Projects' || project.disciplines.includes(filter))
 
   return <>

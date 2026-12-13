@@ -1,3 +1,4 @@
+import { LearningProcess } from '../components/Learning'
 import { VisualPlaygroundPreview } from './VisualPlayground'
 import { ArrowDown, ArrowDownRight, ArrowUpRight, Boxes, Braces, GraduationCap, Palette, PenTool } from 'lucide-react'
 import { m } from 'framer-motion'
@@ -21,9 +22,9 @@ export default function Home() {
       <m.div className="hero-copy" initial="hidden" animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.09 } } }}>
         {[
           <p className="eyebrow hero-label"><span />{profile.availability}</p>,
-          <h1>Multidisciplinary designer &<br /><span>creative developer.</span></h1>,
-          <div className="hero-intro"><p>{profile.introduction}</p><p>At MindPlay, I designed and developed digital products for young learners, including an end-to-end coding platform.</p></div>,
-          <div className="hero-actions"><a className="button button-dark" href="#selected-work">View My Work <ArrowDownRight size={18} aria-hidden /></a><CvLink /><Link className="text-link" to="/contact">Get in Touch <ArrowUpRight size={17} aria-hidden /></Link></div>,
+          <h1>Instructional designer &<br /><span>creative technologist.</span></h1>,
+          <div className="hero-intro"><p>{profile.introduction}</p><p>I’ve developed <strong>30+ courses and learning programs</strong> and trained approximately <strong><span style={{ whiteSpace: "nowrap" }}>26–50</span> instructors</strong>.</p></div>,
+          <div className="hero-actions"><a className="button button-dark" href="#selected-work">View My Work <ArrowDownRight size={18} aria-hidden /></a><Link className="text-link" to="/work?focus=learning">Learning projects <ArrowUpRight size={17} aria-hidden /></Link><CvLink /><Link className="text-link" to="/contact">Get in Touch <ArrowUpRight size={17} aria-hidden /></Link></div>,
         ].map((element, index) => <m.div key={index} variants={{ hidden: { opacity: 0, y: 9 }, visible: { opacity: 1, y: 0 } }}>{element}</m.div>)}
       </m.div>
       <HeroArtwork />
@@ -33,6 +34,7 @@ export default function Home() {
       <div className="heading-row"><SectionHeading label="Portfolio">Selected Work</SectionHeading><Link className="text-link" to="/work">All work <ArrowUpRight size={17} aria-hidden /></Link></div>
       <ProjectGallery homepage />
     </section>
+    <LearningProcess />
     <VisualPlaygroundPreview />
     <section className="capability-band section-space"><div className="shell capability-grid">
       <SectionHeading label="Capabilities">Where design<br /> meets technology.</SectionHeading>
@@ -43,7 +45,7 @@ export default function Home() {
     </div></section>
     <section className="shell about-preview section-space">
       <SectionHeading label="About">Hi, I’m Tal.</SectionHeading>
-      <div><p>My work brings together brand and web design, visual identity, illustration and motion, with product design and code as part of the same practice.</p><Link className="text-link" to="/about">More about me <ArrowUpRight size={17} aria-hidden /></Link></div>
+      <div><p>I studied Instructional Design & Learning Technologies at Holon Institute of Technology (HIT). Today I bring that background to product design, brand identities, illustration and motion.</p><Link className="text-link" to="/about">More about me <ArrowUpRight size={17} aria-hidden /></Link></div>
     </section>
     <ContactBand />
   </Page>

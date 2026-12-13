@@ -1,0 +1,45 @@
+.cover-teen-software-development .cover-layer { width: 42%; border-radius: 5px; box-shadow: 0 12px 32px #15233533; top: 16%; }
+.cover-teen-software-development .cover-layer-1 { left: 3%; transform: rotate(-6deg); }
+.cover-teen-software-development .cover-layer-2 { left: 29%; top: 25%; z-index:4; }
+.cover-teen-software-development .cover-layer-3 { right: 3%; transform: rotate(6deg); }
+.case-hero-teen-software-development .cover-composition { aspect-ratio: 2.4; }
+.curriculum { padding-block: var(--section); }
+.curriculum h2 { font: 750 clamp(1.85rem,3.6vw,3.6rem)/1.1 var(--heading); letter-spacing: -.05em; margin: 14px 0 24px; }
+.curriculum h3 { margin-block: 2rem 1rem; }
+.curriculum p { max-width: 72ch; line-height: 1.7; }
+.curriculum nav { display: grid; grid-template-columns: repeat(5,1fr); gap: 5px; margin: 44px 0; }
+.curriculum nav a { padding: clamp(14px,1.5vw,26px); font-size: .87rem; }
+.curriculum nav a:hover strong { text-decoration: underline; }
+.curriculum nav svg { display: inline; vertical-align: middle; margin-right: 10px; }
+.curriculum nav strong { display:block; font: 750 1.2rem var(--heading); margin: 26px 0 4px; }
+.curriculum section { scroll-margin-top: 80px; padding-block: clamp(40px,5vw,80px); border-top:1px solid var(--rule); }
+.module { display:grid; grid-template-columns: 1fr 1.15fr; gap:32px; align-items:center; }
+.module > * { min-width:0; }
+.module:nth-of-type(even) .capture { order:-1; }
+.capture { padding: 6%; }
+.capture img { box-shadow:0 8px 24px #2222; }
+.module details,.module fieldset { margin-top:20px; }
+.module summary { font-weight:700; cursor:pointer; }
+.module fieldset { border:1px solid var(--rule); padding:14px; }
+.module legend,.module label { font-size:.88rem; }
+.module label { display:inline-block; margin-right:12px; }
+.module input[type=text] { display:block; max-width:100%; width:32ch; padding:8px; font:inherit; }
+.module output { display:block; font-weight:bold; margin-top:10px; overflow-wrap:anywhere; }
+.curriculum .user-flow { grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); }
+.curriculum .user-flow li { overflow-wrap:anywhere; }
+.curriculum dl { display:grid; grid-template-columns:1fr 1fr; gap:10px 40px; margin:30px 0 64px; }
+.curriculum dl div { padding:16px 0; border-top:1px solid var(--rule); }
+.curriculum dt { font-weight:750; }
+.curriculum dd { color:var(--muted); margin:6px 0; }
+#teaching .user-flow { margin:26px 0 54px; }
+#teaching small { display:block; margin-top:26px; }
+@media(max-width:940px) {
+ .curriculum nav { grid-template-columns:1fr 1fr; }
+ .module,.curriculum dl,.curriculum .user-flow { grid-template-columns: minmax(0,1fr); }
+ .module:nth-of-type(even) .capture { order:0; }
+ .curriculum .user-flow svg { rotate:90deg; }
+ .curriculum nav strong { margin-top:10px; }
+ .cover-teen-software-development .cover-layer { width:52%; }
+ .cover-teen-software-development .cover-layer-2 { left:24%; }
+ .case-hero-teen-software-development .cover-composition { aspect-ratio:1.55; }
+}

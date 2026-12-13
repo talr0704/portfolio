@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ContactBand, Page } from '../components/Layout'
+import Curriculum from '../components/Curriculum'
 import WeddingMotion from '../components/WeddingMotion'
 import CaseMedia from '../components/CaseMedia'
 import { ColorPalette, ImageGallery, LiveProjectLink, NextProject, ProjectHero, ProjectMetadata, UserFlow } from '../components/Projects'
@@ -31,7 +32,7 @@ function CaseStudySection({ section, id }: { section: CaseSection; id?: string }
       </li>)}
     </ul>}
     {!!section.images?.length && <ImageGallery images={section.images} layout={section.imageLayout} />}
-    {section.annotations && <ul className="case-annotations" aria-label="Artwork annotations">{section.annotations.map(({ title, text }) => <li key={title}><strong>{title}</strong><span>{text}</span></li>)}</ul>}
+    {section.annotations && <ul className="case-annotations" aria-label="Design details">{section.annotations.map(({ title, text }) => <li key={title}><strong>{title}</strong><span>{text}</span></li>)}</ul>}
     {!!section.detailImages?.length && <ImageGallery images={section.detailImages} layout="details" />}
     {section.media && <CaseMedia media={section.media} />}
     {section.animation === 'wedding-blink' && <WeddingMotion />}
@@ -72,6 +73,7 @@ export default function ProjectPage() {
     <ProjectHero project={project} />
     <div className={`shell case-body case-body-${project.slug}`} style={{ '--project-accent': project.accent } as CSSProperties}>
       {project.overview && <CaseStudySection section={{ title: 'Overview', text: project.overview }} />}
+      {project.slug === 'teen-software-development' && <Curriculum />}
       {chapters.length > 0 && <nav className="case-index" aria-label="Case study sections">
         <span className="eyebrow">In this case study</span>
         <ul>{chapters.map(chapter => <li key={chapter.id}><a href={`#${chapter.id}`}>{chapter.label}</a></li>)}</ul>
