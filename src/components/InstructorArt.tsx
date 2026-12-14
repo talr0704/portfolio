@@ -1,64 +1,571 @@
-import {useRef,useState} from 'react'
-import {resources} from '../data/instructor'
-const ink='#29362c',gold='#e7c57f',leaf='#a8b694',skin='#e6ab83',paper='#fffdf6'
-function Tutor({teach=false}){
-return <g stroke={ink} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
-<path fill={ink} d="M22 124Q-8 68 29 43Q23 3 65 12Q100 20 77 60L58 118Z"/>
-<circle fill={ink} cx="32" cy="19" r="17"/><path d="M16 32Q26 20 42 24" stroke={gold} fill="none"/>
-<path fill={skin} d="M44 76L51 45Q66 47 70 29L79 37L85 50L80 52Q80 69 66 65L65 82Q48 94 44 76Z"/>
-<circle cx="74" cy="43" r="1"/><path d="M72 57Q76 60 79 56M54 45Q43 38 48 51L52 53" fill="none"/><circle cx="49" cy="54" r="3" fill={gold}/>
-<path fill={teach?leaf:gold} d="M9 151Q10 77 44 71Q57 87 66 74Q86 81 90 112L95 151Z"/>
-<path d="M37 77Q56 97 70 80M26 106L23 138M80 112L83 143" fill="none"/>
-<g transform={teach?'rotate(-28 53 113)':''}><path fill={skin} d="M74 115L113 120L130 110Q137 109 127 121Q154 116 145 123L123 137L78 139Z"/>
-<path fill={teach?leaf:gold} d="M53 94L67 116L95 116L94 144L48 145Q35 145 31 111M87 117L86 144"/></g></g>}
-function Sheet({code=false}){
-return <g stroke={ink} strokeWidth="2"><rect width="106" height="99" rx="5" fill={code?ink:paper}/><path d="M11 12h3m5 0h3m5 0h3" stroke={code?gold:ink} strokeWidth="4"/>
-{code?<text x="7" y="44" fontSize="9" fill={gold} stroke="none" fontFamily="monospace">for i in range(4):<tspan x="20" dy="17" fill={paper}>print("Hi!")</tspan></text>: [32,54,76].map(y=><g key={y}><path d={'M12 '+y+'l4 5 9 -11'} fill="none"/><path stroke={leaf} strokeWidth="5" d={'M33 '+y+'h57'}/></g>)}</g>}
-export function Art({n=0}:{n?:number}){
-const teaching=[1,3,5,7].includes(n)
-return <svg className="art" viewBox="0 0 300 190" aria-hidden="true">
-<path fill={['#e3e6d5','#f2dfb9','#ead5c5'][n%3]} d="M22 163C-9 88 74 6 167 22S295 88 271 163Z"/>
-{n===2||n===6?<g transform="translate(150 23) rotate(7)"><Sheet/><path fill={gold} stroke={ink} d="M30 -5h48v15H30Z"/></g>:teaching?<g transform="translate(125 9)"><rect width="157" height="95" rx="4" fill={ink}/><text x="23" y="26" fill={paper} fontSize="14">{n===5?'Try it together':'Repeat 4 times'}</text>{[40,69,98,127].map(x=><g key={x}><circle cx={x} cy="53" r="11" fill={gold}/><path d={'M'+(x-4)+' 49h3m4 6h3'} stroke={ink} strokeWidth="3"/></g>)}<path d="M129 72q0 16 -88 7l7 5m-7 -5 7 -4" stroke={leaf} fill="none"/></g>:<g transform="translate(151 19) scale(1.14)"><Sheet code/></g>}
-<g transform="translate(26 13)"><Tutor teach={teaching}/></g>
-{n===1||n===7?<g transform="translate(287 72) scale(-.61 .61)">{n===7?<Tutor/>:<g stroke={ink} strokeWidth="3"><path d="M15 151Q16 73 56 76L81 88L98 151Z" fill="#c58f73"/><path d="M35 64L43 82Q61 97 70 80L70 72Q96 73 86 30L35 20Z" fill={skin}/><path d="M33 64Q5 52 21 29Q9 9 49 12Q68 -4 80 16Q111 16 85 41Q60 30 54 56L46 47Z" fill={ink}/><circle cx="75" cy="48" r="2"/><path d="M72 61L84 59M50 115L82 135L127 109" strokeWidth="10" fill="none"/><path d="M50 115L82 135L127 109" stroke={skin} strokeWidth="7" fill="none"/></g>}</g>:n===3?<g fill={paper} stroke={ink} strokeWidth="2"><rect x="10" y="5" width="282" height="166" rx="9" fill="none"/><circle cx="155" cy="122" r="22"/><path d="M149 111l17 11-17 11Z" fill={ink}/><path strokeWidth="5" d="M20 155h257"/><path stroke={gold} strokeWidth="5" d="M20 155h104"/></g>:n===5?<g transform="translate(181 105) scale(.65)"><Sheet/></g>:<path fill={leaf} stroke={ink} strokeWidth="2" d="M113 155h52l18 -65h94l-22 74H113Z"/>}
-<path stroke={ink} strokeWidth="3" d="M9 165H293"/>{n===4&&<text x="204" y="138" fontSize="35" fill={ink}>?!</text>}{n===6&&<path d="M178 130l15 14 44 -45" stroke={ink} fill="none" strokeWidth="7"/>}</svg>}
-export function Network(){
- return <svg viewBox="0 0 480 380" role="img" aria-label="From writing code to planning a lesson and teaching a child">
- <circle cx="240" cy="190" r="172" fill="#e2e6d7"/>
- <path d="M90 86Q381 -60 385 196T84 97" stroke={ink} strokeDasharray="6 6" strokeWidth="2" fill="none"/>
- <g transform="translate(20 53) rotate(-6) scale(1.6)"><Sheet code/></g>
- <g transform="translate(315 11) rotate(8) scale(1.22)"><Sheet/></g>
- <g transform="translate(134 144) scale(1.22)"><Tutor teach/></g>
- <g transform="translate(449 228) scale(-.86 .86)"><Tutor/></g>
- <path d="M101 333H457" stroke={ink} strokeWidth="4"/>
- <g transform="translate(34 245) rotate(6)"><rect width="110" height="72" fill={gold}/><text x="13" y="29">Predict</text><text x="13" y="52">then run!</text></g>
- </svg>
+import { useRef, useState } from 'react'
+import { resources } from '../data/instructor'
+import { InstructorFigure, Monitor, Room, Motion } from './Faculty'
+const pine = '#314637',
+  ochre = '#d4a74e',
+  rust = '#9e553c',
+  cream = '#fffaf1',
+  mint = '#dce5d3'
+export function Biscuit({ filled = true }: { filled?: boolean }) {
+  return (
+    <svg viewBox="0 0 124 100" aria-hidden="true">
+      <ellipse cx="64" cy="62" rx="56" ry="34" fill="#634420" opacity=".18" />
+      <ellipse cx="62" cy="54" rx="56" ry="35" fill="#a8b3a0" />
+      <ellipse cx="62" cy="49" rx="56" ry="35" fill={cream} />
+      <ellipse
+        cx="62"
+        cy="49"
+        rx="50"
+        ry="30"
+        stroke="#75907f"
+        strokeWidth="1.7"
+        fill="none"
+      />
+      <ellipse cx="62" cy="50" rx="41" ry="24" fill="#e2e2d2" />
+      <path d="M28 60Q57 83 93 62" stroke="white" strokeWidth="3" fill="none" />
+      {filled && (
+        <g className="dropCookie">
+          <ellipse
+            cx="63"
+            cy="54"
+            rx="35"
+            ry="22"
+            fill="#66411d"
+            opacity=".2"
+          />
+          <path
+            fill="#995322"
+            d="M28 44Q31 20 70 21Q108 28 95 54Q88 70 55 69Q28 68 28 44"
+          />
+          <path
+            fill="#e6ae5e"
+            d="M28 46Q26 32 41 26Q49 18 65 20Q83 19 91 31Q102 38 94 51Q90 60 70 63Q53 66 43 60Q27 56 28 46"
+          />
+          <path
+            stroke="#f6cf87"
+            strokeWidth="3"
+            fill="none"
+            d="M34 39Q40 24 66 24M74 25l9 4"
+          />
+          {[
+            [45, 35],
+            [69, 31],
+            [86, 43],
+            [59, 44],
+            [71, 54],
+            [40, 48],
+          ].map(([x, y]) => (
+            <path
+              key={x}
+              transform={'translate(' + x + ' ' + y + ')'}
+              d="M-4 1L0-4Q6-3 4 2Q1 5-4 1"
+              fill="#633923"
+            />
+          ))}
+          <path
+            d="M53 31h3m-2 23h4m26-2h3M35 44h2m33-4h4"
+            stroke="#b17038"
+            strokeWidth="2"
+          />
+        </g>
+      )}
+    </svg>
+  )
 }
-export function Studio(){
-return <svg viewBox="0 0 500 414" role="img" aria-label="An instructor rehearses a Python lesson with a video demonstration, preparation checklist and teaching notes.">
-<path fill={leaf} d="M57 364Q-34 146 167 49T447 349Z"/>
-<path d="M27 194Q6 68 146 81T443 208Q536 318 393 374" stroke={ink} strokeDasharray="5 6" fill="none"/>
-<g transform="translate(17 67) rotate(-10)"><Sheet/><path fill={gold} d="M26 -7h54V8H26Z"/></g>
-<g transform="translate(197 6) rotate(4)"><rect width="277" height="154" rx="9" fill={paper} stroke={ink} strokeWidth="3"/><g transform="translate(14 8) scale(.78)"><Tutor teach/></g><g transform="translate(130 12)"><Sheet code/></g><circle cx="125" cy="75" r="21" fill={gold}/><path d="M119 64l17 11 -17 11Z" fill={ink}/><path d="M12 136H262" stroke={ink} strokeWidth="5"/><path d="M12 136H167" stroke="#b57150" strokeWidth="5"/></g>
-<g transform="translate(55 87) scale(1.82)"><Tutor/></g>
-<g transform="translate(269 188) skewX(-10) scale(1.76 1.67)"><Sheet code/></g>
-<path stroke={ink} strokeWidth="4" d="M12 364H485M198 356H427"/>
-<g transform="translate(29 316) rotate(-7)"><path fill={paper} stroke={ink} strokeWidth="2" d="M0 0h148l25 79H20Z"/><text x="20" y="26" fontSize="15" fontWeight="bold">Lesson 04</text><text x="26" y="49" fontSize="13">Teaching loops</text><path d="M29 61H131" stroke={leaf} strokeWidth="4"/></g>
-<path d="M176 395l95 -24" stroke="#b16e4f" strokeWidth="8"/><path d="M172 391l-13 8 16 -1Z" fill={ink}/></svg>}
-const samples=[
-['01 / Repetition','One instruction, many turns','Say hello once per plate.','Repeat the same action four times.'],
-['Lesson plan · Loops','Goal    Predict the number of greetings','Prepare    Four plates and four cookies','Explain    One action per plate','Practice    Change 4 to 6 and run','Check    Why did two more lines appear?'],
-['Replay · A worked example','00:00   Model the action     00:24   Trace the code','Pause before running. Ask for a prediction.'],
-['How a loop works','Start with four plates','One plate → one cookie → next plate','Stop when every plate has a cookie.'],
-['practice.py    /    Change the greeting','for i in range(3):','    print("Hello!")','Expected output','Hello!','Hello!','Hello!'],
-['Teaching template','Introduce     What repeats in daily life?','Demonstrate     Set out the plates.','Explain     Repeat one step per plate.','Practice     Try a different count.','Check     Explain the last step.'],
-['Nothing printed','Did Python show an error?','Yes   →   IndentationError','            Indent print inside the loop.','No    →   Is the range empty?','            Try range(1) and run again.'],
-['Before class','Review the lesson','Test the code','Prepare examples','Check the environment','Review activities']]
-function Sample({i}:{i:number}){
-const [title,...lines]=samples[i]
-return <div className={'sample s'+i}><strong>{title}</strong>{[0,2].includes(i)&&<Art n={i?3:1}/>}
-{lines.map((l,j)=><div key={j}>{i===7?(j<3?'☑  ':'☐  '):i===5?'0'+(j+1)+'   ':''}{l}{i===3&&j===0&&<div className="dots">{[1,2,3,4].map(k=><span key={k}>{k}</span>)}</div>}</div>)}</div>}
-export function Desk(){
- const ref=useRef<HTMLDialogElement>(null),[index,set]=useState(0)
- return <><div className="desk">{resources.map(([t,p],i)=><div key={t}><button aria-label={'Enlarge '+t} onClick={()=>{set(i);ref.current?.showModal()}}><Sample i={i}/></button><h3>{t}</h3><p>{p}</p></div>)}</div>
- <dialog ref={ref} aria-label="Resource illustration"><button onClick={()=>ref.current?.close()}>Close ×</button><h3>{resources[index][0]}</h3><Sample i={index}/><p>{resources[index][1]}</p></dialog></>}
+export function Sample({ n }: { n: number }) {
+  const title = [
+    'One loop, three turns',
+    'Planning the lesson',
+    'Replay the example',
+    'What repeats?',
+    'Make two greetings',
+    'Teaching template',
+    'Why no output?',
+    'Before class',
+  ][n]
+  const lines = [
+    ['for i in range(3):', '    print(i)'],
+    [
+      'Aim    Predict the output',
+      'Prep   Three counters',
+      'Model  Count from zero',
+      'Try    Change the limit',
+    ],
+    [],
+    [],
+    ['for i in range(2):', '    print("Hi")'],
+    [
+      '01   Familiar example',
+      '02   Guided attempt',
+      '03   Check understanding',
+    ],
+    ['No lines printed', 'Could the range be empty?', 'Inspect the stop value'],
+    [
+      'Run the project',
+      'Check the example',
+      'Prepare a question',
+      'Rehearse the transition',
+    ],
+  ][n]
+  return (
+    <svg
+      className="specimen"
+      viewBox="0 0 340 215"
+      role="img"
+      aria-label={title + '. ' + lines.join('. ')}
+    >
+      {n === 2 ? (
+        <g transform="translate(22 5) scale(1.45)">
+          <Monitor />
+        </g>
+      ) : (
+        <>
+          {n === 1 || n === 7 ? (
+            <>
+              <rect
+                x="56"
+                y="13"
+                width="230"
+                height="195"
+                rx="6"
+                fill={n === 7 ? '#a07851' : pine}
+              />
+              <path fill={cream} d="M66 23H276V198H66Z" />
+              <path fill="#99a08b" d="M139 16h19q12-23 24 0h19v16h-62Z" />
+              {n === 1 &&
+                [0, 1, 2, 3, 4, 5].map((i) => (
+                  <path
+                    key={i}
+                    d={'M51 ' + (50 + i * 25) + 'h20'}
+                    stroke="#d5b365"
+                    strokeWidth="5"
+                  />
+                ))}
+            </>
+          ) : (
+            <>
+              <rect
+                x="30"
+                y="21"
+                width="296"
+                height="176"
+                fill={n === 0 ? pine : '#b4ab98'}
+                rx="6"
+              />
+              <rect
+                x="21"
+                y="13"
+                width="296"
+                height="176"
+                rx="6"
+                fill={n === 4 ? pine : cream}
+              />
+            </>
+          )}
+          <text
+            x={n === 1 || n === 7 ? 81 : 39}
+            y="58"
+            fontSize="21"
+            fontFamily="Georgia"
+            fill={n === 4 ? cream : pine}
+          >
+            {title}
+          </text>
+          {lines.map((t, i) => (
+            <g
+              key={t}
+              transform={
+                'translate(' +
+                (n === 1 || n === 7 ? 80 : 39) +
+                ' ' +
+                (83 + i * (n === 6 ? 38 : n === 5 ? 34 : 26)) +
+                ')'
+              }
+            >
+              {n === 7 && (
+                <>
+                  <rect
+                    y="-10"
+                    width="13"
+                    height="13"
+                    stroke={pine}
+                    fill="none"
+                  />
+                  {i < 2 && (
+                    <path
+                      d="M1-6l5 5 9-11"
+                      stroke={rust}
+                      strokeWidth="2"
+                      fill="none"
+                    />
+                  )}
+                </>
+              )}
+              {n === 6 && (
+                <>
+                  <circle cx="6" cy="-4" r="5" fill={i === 0 ? rust : pine} />
+                  {i < 2 && (
+                    <path d="M6 2v25" stroke={pine} strokeDasharray="3 2" />
+                  )}
+                </>
+              )}
+              {n === 5 && (
+                <rect
+                  x="-5"
+                  y="-15"
+                  width={225 + i * 15}
+                  height="27"
+                  fill={[mint, '#f4dfac', '#eed9ca'][i]}
+                />
+              )}
+              <text
+                xmlSpace="preserve"
+                x={n >= 6 ? 23 : 0}
+                fontSize="14"
+                fontFamily={n === 0 || n === 4 ? 'monospace' : 'inherit'}
+                fill={n === 4 ? '#fbe2a7' : pine}
+              >
+                {t}
+              </text>
+              {(n === 1 || n === 7) && <path stroke="#c8cab9" d="M0 8H180" />}
+            </g>
+          ))}
+          {n === 0 && (
+            <>
+              <path stroke={ochre} strokeWidth="4" d="M38 128h120" />
+              <g transform="translate(246 99) scale(-.34 .34)">
+                <InstructorFigure pose="teach" />
+              </g>
+            </>
+          )}
+          {n === 4 && (
+            <>
+              <path stroke="#859478" d="M39 130H298" />
+              <text x="39" y="161" fill="white" fontFamily="monospace">
+                Hi　Hi　✓ Two lines
+              </text>
+            </>
+          )}
+          {n === 3 && (
+            <>
+              <path
+                stroke={rust}
+                strokeDasharray="4 4"
+                fill="none"
+                d="M65 105Q165 46 270 105"
+              />
+              {[0, 1, 2].map((i) => (
+                <g key={i} transform={'translate(' + (30 + i * 94) + ' 86)'}>
+                  <svg width="85" height="72">
+                    <Biscuit />
+                  </svg>
+                  <text x="24" y="84" fill={pine} fontSize="14">
+                    i = {i}
+                  </text>
+                </g>
+              ))}
+            </>
+          )}
+        </>
+      )}
+    </svg>
+  )
+}
+export function Desk() {
+  const [i, set] = useState(0),
+    ref = useRef<HTMLDialogElement>(null)
+  return (
+    <>
+      <div className="desk">
+        {resources.map(([t, p], j) => (
+          <div key={t}>
+            <div className="displayPaper paper">
+              <Sample n={j} />
+              <button
+                aria-label={'Enlarge ' + t}
+                onClick={() => {
+                  set(j)
+                  ref.current?.showModal()
+                }}
+              >
+                <u>Enlarge {t}</u>
+              </button>
+            </div>
+            <h3>{t}</h3>
+            <p>{p}</p>
+          </div>
+        ))}
+      </div>
+      <dialog ref={ref} aria-label="Resource illustration">
+        <button onClick={() => ref.current?.close()}>Close ×</button>
+        <h3>{resources[i][0]}</h3>
+        <Sample n={i} />
+        <p>{resources[i][1]}</p>
+      </dialog>
+    </>
+  )
+}
+export function Research({ n }: { n: number }) {
+  return (
+    <svg viewBox="0 0 92 68" aria-hidden="true">
+      <g transform={'rotate(' + (n % 2 ? 6 : -6) + ' 46 34)'}>
+        <path fill="#9c845d" opacity=".4" d="M14 15h67v47H14Z" />
+        <path fill={cream} d="M11 10h67v48H11Z" />
+        {n === 2 || n === 1 || n === 6 ? (
+          <>
+            <g transform="translate(31 28) scale(.19)">
+              <InstructorFigure pose="teach" />
+            </g>
+            {n !== 2 ? (
+              <g transform="translate(61 27) scale(-.2 .2)">
+                <InstructorFigure pose="mentor" />
+              </g>
+            ) : (
+              <path d="M47 25h24v15H47Z" fill={pine} />
+            )}
+          </>
+        ) : n === 5 ? (
+          <>
+            <path
+              d="M20 21H70M20 30H70M20 39H70M20 48H70M36 20V48M51 20V48"
+              stroke="#97a286"
+            />
+            <path d="M21 25h14m2 9h13m2 10h17" stroke={ochre} strokeWidth="6" />
+          </>
+        ) : (
+          <>
+            <path
+              fill={n === 4 ? ochre : '#bdcfae'}
+              d="M17 19h35v20H32l-8 6v-6h-7Z"
+            />
+            <path fill={rust} d="M41 29h30v17h-6v6l-7-6H41Z" />
+            <text x="25" y="34" fill={pine} fontSize="15">
+              {n === 0 ? '?' : '…'}
+            </text>
+            <path d="M47 35h18m-18 5h10" stroke={cream} />
+          </>
+        )}
+        <path fill="#ddbf81" opacity=".82" d="M32 6h26l-3 10H29Z" />
+      </g>
+    </svg>
+  )
+}
+export function Transformation() {
+  return (
+    <div className="foldout">
+      <div>
+        <h3>Before · Read and observe</h3>
+        <div className="scatter">
+          <Sample n={1} />
+          <Room n={1} />
+        </div>
+        <p>
+          Reading a plan and shadowing a colleague offered two useful
+          perspectives. Instructors had to work out how to connect them on their
+          own.
+        </p>
+      </div>
+      <div>
+        <h3>After · A sequence to revisit</h3>
+        <div className="ribbon">
+          <Sample n={2} />
+          <Sample n={4} />
+          <Room n={2} />
+        </div>
+        <p>
+          A recorded model and shared teaching templates supported guided
+          practice. Instructors could simulate a lesson, discuss readiness and
+          return to specific resources after individual feedback.
+        </p>
+      </div>
+    </div>
+  )
+}
+export function Revision() {
+  return (
+    <Motion>
+      <div className="revision">
+        {[
+          'Collect questions from lessons and instructor feedback.',
+          'Compare recurring difficulties with changes in the tools.',
+          'Revise a lesson plan, add an example or record a walkthrough.',
+          'Bring the revised explanation back into class.',
+        ].map((t, i) => (
+          <div key={t}>
+            {i === 0 ? (
+              <Research n={3} />
+            ) : i === 3 ? (
+              <Room n={1} />
+            ) : (
+              <Sample n={i === 1 ? 6 : 1} />
+            )}
+            <b>
+              0{i + 1}　{['Listen', 'Investigate', 'Revise', 'Teach again'][i]}
+            </b>
+            <p>{t}</p>
+          </div>
+        ))}
+      </div>
+    </Motion>
+  )
+}
+export function Network() {
+  return (
+    <div className="panorama paper">
+      <div>
+        <svg
+          viewBox="0 0 250 175"
+          role="img"
+          aria-label="A programming workspace"
+        >
+          <g transform="translate(21 12)">
+            <Monitor teach />
+          </g>
+        </svg>
+      </div>
+      <div>
+        <Sample n={1} />
+      </div>
+      <div>
+        <Outcome />
+      </div>
+    </div>
+  )
+}
+export function Seminar({ review = false }: { review?: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 420 290"
+      role="img"
+      aria-label={
+        review
+          ? 'An experienced instructor observes a practice explanation and records the next step'
+          : 'A facilitator and two instructors rehearse an explanation on a video call'
+      }
+    >
+      <ellipse cx="210" cy="266" rx="200" ry="13" fill="#c3bda5" />
+      <rect x="40" y="15" width="340" height="232" rx="14" fill="#536353" />
+      <rect x="44" y="19" width="332" height="226" rx="12" fill="#243228" />
+      <svg x="56" y="33" width="195" height="171" viewBox="0 0 195 171">
+        <rect width="195" height="171" fill="#e6d6b9" rx="5" />
+        <path fill={cream} d="M72 15h113v113H72Z" />
+        <text x="90" y="40" fill={pine} fontSize="16" fontFamily="Georgia">
+          Repeat × 3
+        </text>
+        {[0, 1, 2].map((j) => (
+          <svg key={j} width="35" height="38" x={79 + j * 34} y="70">
+            <Biscuit />
+          </svg>
+        ))}
+        <g transform="translate(46 62) scale(.67)">
+          <InstructorFigure pose="teach" />
+        </g>
+      </svg>
+      {[0, 1].map((j) => (
+        <svg key={j} x="259" y={33 + j * 88} width="104" height="82">
+          <rect
+            width="104"
+            height="82"
+            fill={j ? '#c3cdb9' : '#dfb998'}
+            rx="5"
+          />
+          <g transform="translate(54 36) scale(-.48 .48)">
+            <InstructorFigure pose={j ? 'listen' : 'mentor'} />
+          </g>
+        </svg>
+      ))}
+      <path fill="#9ba395" d="M40 245H380L412 261H8Z" />
+      <path fill="#636f60" d="M8 261H412Q411 270 397 270H23Q8 270 8 261" />
+      <path stroke="#d9dace" strokeWidth="3" d="M168 256h82" />
+      <path fill="#b75e44" d="M189 214h42q12 8 0 16h-42q-12-8 0-16" />
+      <path
+        stroke="#eae6d7"
+        strokeWidth="2"
+        fill="none"
+        d="M199 224q10-8 21 0"
+      />
+      {review && (
+        <g transform="rotate(6 300 200)">
+          <path fill="#ae8963" d="M232 87h169v186H232Z" />
+          <path fill={cream} d="M240 96h153v168H240Z" />
+          <path fill="#657964" d="M286 81h60v25h-60Z" />
+          <text x="252" y="135" fontFamily="Georgia" fill={pine} fontSize="19">
+            Observation
+          </text>
+          {['Clarity', 'Pacing', 'Example', 'Next step'].map((t, i) => (
+            <g key={t}>
+              <text x="253" y={163 + 26 * i} fontSize="14" fill={pine}>
+                {t}
+              </text>
+              <path d={'M253 ' + (169 + 26 * i) + 'h120'} stroke="#cdc6b4" />
+            </g>
+          ))}
+          <path d="M373 170l-35 70" stroke={rust} strokeWidth="7" />
+          <path fill={pine} d="M334 240l7 3-9 7Z" />
+        </g>
+      )}
+    </svg>
+  )
+}
+export function Outcome() {
+  return (
+    <svg
+      viewBox="0 0 420 330"
+      role="img"
+      aria-label="An instructor independently leading a lesson while a mentor observes from the side"
+    >
+      <path d="M32 305V120Q28 22 180 18T392 134V305Z" fill="#b9c7a9" />
+      <rect x="142" y="59" width="220" height="162" rx="6" fill="#f6f2e6" />
+      <path d="M152 213H351" stroke="#a57f5e" strokeWidth="8" />
+      <text fontFamily="Georgia" x="171" y="96" fontSize="22" fill={pine}>
+        What repeats?
+      </text>
+      {[0, 1, 2].map((j) => (
+        <svg key={j} x={165 + 60 * j} y="114" width="57" height="56">
+          <Biscuit />
+        </svg>
+      ))}
+      <g transform="translate(100 107) scale(.91)">
+        <InstructorFigure pose="teach" />
+      </g>
+      <path d="M49 301h330l28 29H13Z" fill="#d1a980" />
+      <g transform="translate(342 238) scale(-1.25 1.25)">
+        <InstructorFigure pose="mentor" />
+      </g>
+      <path fill={pine} d="M296 330v-23q0-32 36-32h50q29 0 29 32v23" />
+      <path fill={cream} d="M190 306l53-2 12 19-53 1Z" />
+      <path stroke={rust} strokeWidth="3" d="M225 319l40-19" />
+    </svg>
+  )
+}
+export function Principle() {
+  return (
+    <div className="principle">
+      <div>
+        <small>What the instructor traces</small>
+        <h3>Understand the program</h3>
+        <pre>{'for i in range(3):\n    print(i)'}</pre>
+        <p>
+          Follow the variable as it takes the values 0, 1 and 2. Check where the
+          loop stops.
+        </p>
+      </div>
+      <div>
+        <small>What the learner can see</small>
+        <h3>Make the program understandable</h3>
+        <div className="counting">
+          {[0, 1, 2].map((i) => (
+            <div key={i}>
+              <Biscuit />
+              <b>i = {i}</b>
+            </div>
+          ))}
+        </div>
+        <p>
+          Set out three plates. Put one cookie on each. Ask which action repeats
+          and why there are three turns even though the last number is 2.
+        </p>
+      </div>
+    </div>
+  )
+}

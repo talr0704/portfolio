@@ -1,0 +1,334 @@
+.enable {
+  --oak: #344331;
+  --parchment: #f1eee3;
+  --ochre: #d5b365;
+  --fern: #91a387;
+  --ease: cubic-bezier(0.22, 0.65, 0.34, 1);
+}
+.enable .opening {
+  display: grid;
+  grid-template-columns: 1.85fr 1fr;
+  align-items: end;
+  gap: 5%;
+  margin: 34px 0 18px;
+}
+.enable .opening h1 {
+  font-size: clamp(42px, 4.75vw, 72px);
+  margin: 0;
+  text-wrap: balance;
+}
+.enable .opening > p {
+  font-size: clamp(16px, 1.32vw, 20px);
+  line-height: 1.55;
+  padding-bottom: 5px;
+}
+.frieze {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr 1fr;
+  align-items: end;
+  gap: 2%;
+}
+.enable .frieze button,
+.enable .frieze button:is(:hover, [aria-pressed='true']) {
+  display: block;
+  width: 100%;
+  background: none;
+  color: var(--oak);
+  padding: 0;
+}
+.frieze button span {
+  display: block;
+  position: relative;
+}
+.frieze button span:after,
+.enable .paper:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.13' d='M0 0h140v140H0z'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+.frieze button b {
+  font: normal clamp(24px, 2.2vw, 36px) Georgia;
+  letter-spacing: -0.04em;
+  display: inline-block;
+  border-bottom: 3px solid transparent;
+  margin: 10px 0;
+}
+.frieze button:hover b,
+.frieze .current b {
+  border-color: #b99049;
+}
+.frieze p {
+  font-size: 15px;
+  text-align: center;
+  margin: auto;
+  max-width: 37ch !important;
+  text-wrap: balance;
+}
+.enable .return {
+  position: relative;
+  text-align: center;
+  margin: 10px 0 20px;
+}
+.enable .return svg {
+  height: 53px;
+}
+.return span {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--paper);
+  padding-inline: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--oak);
+  white-space: nowrap;
+}
+.why {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--sage);
+  padding: 10px 24px;
+  gap: 14px;
+  font-size: 15px;
+  min-height: 78px;
+}
+.enable .why p {
+  max-width: 92ch;
+}
+.enable .why button {
+  border: 1px solid;
+  white-space: nowrap;
+}
+.mobileWhy {
+  display: none;
+}
+@keyframes enBlink {
+  0%,
+  41%,
+  44%,
+  100% {
+    transform: scaleY(1);
+  }
+  42.5% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes enLean {
+  0%,
+  26%,
+  88%,
+  100% {
+    transform: rotate(0);
+  }
+  49%,
+  69% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes enWrite {
+  0%,
+  36%,
+  67%,
+  100% {
+    transform: rotate(0);
+  }
+  40%,
+  48%,
+  56%,
+  64% {
+    transform: rotate(-3deg) translateX(4px);
+  }
+  44%,
+  52%,
+  60% {
+    transform: translateX(1px);
+  }
+}
+@keyframes enPoint {
+  0%,
+  24%,
+  91%,
+  100% {
+    transform: rotate(32deg);
+  }
+  39%,
+  78% {
+    transform: rotate(0);
+  }
+}
+@keyframes enLit {
+  0%,
+  12%,
+  91%,
+  100% {
+    opacity: 0.18;
+  }
+  25%,
+  76% {
+    opacity: 1;
+  }
+}
+@keyframes enKey {
+  0%,
+  40%,
+  63%,
+  100% {
+    fill: #fffaf0;
+    transform: none;
+  }
+  44%,
+  56% {
+    fill: #e7b855;
+    transform: translateY(3px);
+  }
+}
+@keyframes enJump {
+  0%,
+  48%,
+  65%,
+  100% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+  56% {
+    transform: translateY(-15px);
+    animation-timing-function: ease-in;
+  }
+}
+@keyframes enTrace {
+  0% {
+    stroke-dashoffset: 150;
+  }
+  85%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes enReveal {
+  0%,
+  20%,
+  100% {
+    opacity: 0.16;
+  }
+  32%,
+  92% {
+    opacity: 1;
+  }
+}
+@keyframes enFlow {
+  to {
+    stroke-dashoffset: 40;
+  }
+}
+@keyframes enBreathe {
+  50% {
+    transform: scaleY(1.018);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faculty .current .blink {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: enBlink 5s infinite;
+  }
+  .faculty .current .breath {
+    transform-origin: 0 120px;
+    animation: enBreathe 5s ease-in-out infinite;
+  }
+  .faculty .current .tilt {
+    transform-origin: 0 15px;
+    animation: enLean 10s var(--ease) infinite;
+  }
+  .faculty .current .writing {
+    transform-origin: 18px 61px;
+    animation: enWrite 10s infinite;
+  }
+  .faculty .current .gesture,
+  .faculty .current .consult {
+    animation: enPoint 10s var(--ease) infinite;
+  }
+  .faculty .current .lit {
+    animation: enLit 10s infinite;
+  }
+  .faculty .current .leap {
+    animation: enJump 10s infinite;
+  }
+  .faculty .current .keyPress {
+    animation: enKey 10s infinite;
+  }
+  .faculty .current .progress {
+    stroke-dasharray: 156;
+    animation: enTrace 10s linear infinite;
+  }
+  .faculty .current :is(.appear, .reviewNote) {
+    animation: enReveal 10s infinite;
+  }
+  .faculty .current .r1 {
+    animation-delay: 0.9s;
+  }
+  .faculty .current .r2 {
+    animation-delay: 1.8s;
+  }
+  .faculty .return path {
+    animation: enFlow 6s linear infinite;
+  }
+  .sceneMotion:not(.inView) *,
+  .faculty.paused * {
+    animation-play-state: paused !important;
+  }
+}
+@media (max-width: 930px) {
+  .enable .opening {
+    display: block;
+  }
+  .opening > p {
+    margin-top: 16px;
+  }
+  .frieze {
+    align-items: start;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .frieze p {
+    font-size: 14px;
+  }
+}
+@media (max-width: 700px) {
+  .frieze {
+    display: block;
+  }
+  .frieze > div {
+    margin: 26px auto;
+    max-width: 425px;
+  }
+  .frieze .current .mobileWhy {
+    display: block;
+    margin-top: 12px;
+    font-weight: 600;
+  }
+  .why p {
+    display: none;
+  }
+  .why {
+    min-height: 0;
+    justify-content: center;
+    padding: 0;
+    background: none;
+  }
+  .return span {
+    position: static;
+    white-space: normal;
+    display: block;
+    transform: none;
+  }
+  .enable .return svg {
+    height: 30px;
+  }
+  .enable .opening h1 {
+    font-size: clamp(36px, 10vw, 52px);
+  }
+}
