@@ -1,3 +1,4 @@
+import PracticeExamples from './PracticeExamples'
 import {lazy,Suspense,useEffect,useRef,useState,type ReactNode} from 'react'
 import {Link} from 'react-router-dom'
 import {publishedProjects,type Project} from '../data/projects'
@@ -50,12 +51,13 @@ export default function CodingCase({project:p}:{project:Project}){
  return <article className="ic shell">
  <section id="scope"><Link to="/work" className="text-link">← All work</Link>
  <div className="ic-pair"><div><small>MindPlay · Learning technologies</small><h1>{p.title}</h1>
- <h3>From copying code to thinking like a programmer.</h3><p>{p.description}</p><a className="ic-main" href="#playground">Try the activities ↓</a></div>
+ <h3>From copying code to thinking like a programmer.</h3><p>{p.description}</p><a className="ic-main" href="#playground">Try the activities ↓</a> <a className="text-link" href="#original-examples">Original screens ↓</a></div>
  <figure><img width="600" height="510" alt={p.cover!.alt} src={assetUrl(p.cover!.src)}/><figcaption>Concept illustration · New examples created for this portfolio</figcaption></figure></div>
  <div className="ic-facts">{[['≈50–100','students'],['8–16','age range'],['56','challenge entries'],['10','question formats'],['7','lab stations'],['3','typing paths']].map(([n,t])=><div key={t}><b>{n}</b>{t}</div>)}</div>
  <p><b>{p.role}</b></p><p>{p.categories.join(' · ')}</p><p>{p.technologies?.join(' · ')}</p>
  <p>I identified the needs, defined the product, wrote exercises and designed the interface. I developed, tested, introduced and maintained the application independently of MindPlay Code.</p></section>
 
+ <PracticeExamples/>
  <section id="challenge"><small>01 / The learning challenge</small><h2>Knowing the code is not the same as understanding it.</h2>
  <div className="ic-pair"><div><Learner scene={3}/><h3>Follow a worked example</h3><p>Copying a working line gives a beginner a starting point. Seeing 4 on screen tells us the line ran. Can they explain why?</p></div>
  <div><Learner scene={4}/><h3>Change the question</h3><p>Can you make 4 appear another way? Predict a result, build the expression and explain it. Run it, observe the output and revise it if needed.</p></div></div></section>

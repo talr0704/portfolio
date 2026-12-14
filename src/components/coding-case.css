@@ -169,3 +169,19 @@
 .ic .ic-keys button{padding:4px 0;white-space:nowrap;line-height:1.2}
 .ic .ic-keys button[aria-label=Delete]{flex:2.2}
 .ic .ic-keys button[aria-label*="Shift"]{flex:2}
+
+.ic .original-layout{display:grid;grid-template-columns:1.55fr 1fr;gap:var(--gap);align-items:center}
+.ic .original-shot{background:var(--mint);padding:16px;cursor:zoom-in;border:0}
+.ic .original-shot img{width:100%;height:clamp(380px,43vw,620px);object-fit:contain}
+.ic .original-shot span{display:block;margin-top:12px}
+.ic #original-examples dialog{padding:0;border:0;width:fit-content;max-width:96vw;max-height:92dvh}
+.ic #original-examples dialog::backdrop{background:#17271bc9}
+.ic #original-examples dialog div{position:sticky;top:0;left:0;display:flex;align-items:center;gap:18px;padding:8px;background:var(--sage)}
+.ic #original-examples dialog img{max-width:none}
+.ic #scope .ic-main + a{margin:12px}
+@media(max-width:850px){
+ .ic .original-layout{grid-template-columns:minmax(0,1fr)}
+ .ic .original-shot img{height:min(82vw,480px)}
+ .ic .original-shot{padding:8px}
+ .ic .original-layout .ic-choices button{padding:8px 10px;font-size:14px}
+}
