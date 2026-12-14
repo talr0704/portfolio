@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 350" fill="none" stroke="#24382d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<rect width="840" height="350" fill="#dce6d3" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 350" fill="none" stroke="#182f51" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect width="840" height="350" fill="#dce9f6" stroke="none"/>
 <path d="M46 140H788M700 211V293H140V213M130 226L140 213L150 226M268 130L280 140L268 150M548 130L560 140L548 150"/>
-<g fill="#f8f7f2"><circle cx="140" cy="140" r="98"/><circle cx="420" cy="140" r="98" fill="#ffda64"/><circle cx="700" cy="140" r="98"/></g>
-<rect x="78" y="88" width="124" height="92" rx="8" fill="#3b5844"/><path d="M91 104H106M91 114H112M91 124H101M93 162H187" stroke="#fff"/>
-<path d="M130 111L158 128L130 145Z" fill="#ffda64"/><circle cx="119" cy="162" r="6" fill="#ffda64"/>
+<g fill="#fbfaff"><circle cx="140" cy="140" r="98"/><circle cx="420" cy="140" r="98" fill="#ffa678"/><circle cx="700" cy="140" r="98"/></g>
+<rect x="78" y="88" width="124" height="92" rx="8" fill="#39689c"/><path d="M91 104H106M91 114H112M91 124H101M93 162H187" stroke="#fff"/>
+<path d="M130 111L158 128L130 145Z" fill="#ffa678"/><circle cx="119" cy="162" r="6" fill="#ffa678"/>
 <path d="M388 88H480V153H457L445 166V153H388Z" fill="#fff"/><path d="M410 108H453M410 120H433M410 132H445"/>
-<circle cx="380" cy="134" r="15" fill="#f8f7f2"/><path d="M354 184Q357 146 390 155L417 133L426 143L397 174V184Z" fill="#3b5844"/>
-<rect x="654" y="81" width="92" height="113" rx="6" fill="#fff"/><rect x="681" y="74" width="38" height="16" rx="5" fill="#ffda64"/>
-<path d="M667 114l6 6 10-14M667 139l6 6 10-14M696 114h32M696 139h26M667 166h35"/><circle cx="738" cy="169" r="23" fill="#ffda64"/><path d="M726 169l9 9 15-18"/>
-<g font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle" font-size="22" stroke="none" fill="#24382d">
+<circle cx="380" cy="134" r="15" fill="#fbfaff"/><path d="M354 184Q357 146 390 155L417 133L426 143L397 174V184Z" fill="#39689c"/>
+<rect x="654" y="81" width="92" height="113" rx="6" fill="#fff"/><rect x="681" y="74" width="38" height="16" rx="5" fill="#ffa678"/>
+<path d="M667 114l6 6 10-14M667 139l6 6 10-14M696 114h32M696 139h26M667 166h35"/><circle cx="738" cy="169" r="23" fill="#ffa678"/><path d="M726 169l9 9 15-18"/>
+<g font-family="Arial,sans-serif" font-weight="bold" text-anchor="middle" font-size="22" stroke="none" fill="#182f51">
 <text x="140" y="211">Observe</text><text x="420" y="211">Teach</text><text x="700" y="221">Assess</text>
-<rect x="225" y="272" width="390" height="43" rx="22" fill="#24382d"/><text x="420" y="300" fill="#fff" font-size="19">Feedback &amp; continued practice</text></g></svg>
+<rect x="225" y="272" width="390" height="43" rx="22" fill="#182f51"/><text x="420" y="300" fill="#fff" font-size="19">Feedback &amp; continued practice</text></g></svg>

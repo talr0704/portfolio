@@ -33,8 +33,8 @@ export function Platform(){
 }
 
 function Plate({filled}:{filled:boolean}){
- return <svg viewBox="0 0 100 102" aria-hidden="true" stroke="#294433" strokeWidth="2">
- <circle cx="50" cy="53" r="45" fill="#bccdb5"/><circle cx="50" cy="49" r="45" fill="#fffdf4"/><circle cx="50" cy="49" r="36" fill="#eef2e7" stroke="#98ac90"/>
+ return <svg viewBox="0 0 100 102" aria-hidden="true" stroke="#193357" strokeWidth="2">
+ <circle cx="50" cy="53" r="45" fill="#c2d6ea"/><circle cx="50" cy="49" r="45" fill="#fffdf4"/><circle cx="50" cy="49" r="36" fill="#f1f6fa" stroke="#a5bcd4"/>
  {filled&&<g className="reveal"><path fill="#f1b853" d="M52 17Q75 18 81 42Q88 64 63 78Q33 88 20 60Q11 37 36 22Z"/>{[[41,35],[65,41],[34,58],[55,66],[51,49]].map(([x,y])=><circle key={x} cx={x} cy={y} r="4" fill="#674624" stroke="none"/>)}</g>}</svg>
 }
 
