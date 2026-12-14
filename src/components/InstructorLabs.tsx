@@ -1,7 +1,7 @@
 import {Art} from './InstructorArt'
-import {useEffect,useState} from 'react'
+import {useEffect,useState,useRef} from 'react'
 import {useReducedMotion} from 'framer-motion'
-import {mindplayAssets,mindplayProjects,mindplayRunning} from '../data/projects'
+import {mindplayProjects} from '../data/projects'
 import {assetUrl} from './Projects'
 import {cycle,evidence,scenes} from '../data/instructor'
 
@@ -22,18 +22,81 @@ export function Explorer({kind}:{kind:'sources'|'cycle'|'support'}){
  </div>
 }
 
-const views=[
- {name:'Prepare',image:mindplayProjects,point:[49,42],caption:'Project library',text:'Instructors reviewed ready-made examples, practiced writing code and completed training assignments in the same environment children would use. Trying an upcoming project first helped them anticipate the steps they would need to explain.'},
- {name:'Teach',image:mindplayRunning,point:[65,34],caption:'Running project',text:'During class, instructors reviewed exercises and solutions, shared projects and duplicated work. Keeping code beside the running game gave the group a common reference for discussing the effect of a change.'},
- {name:'Improve',image:mindplayAssets,point:[17,24],caption:'Project assets',text:'Instructors practiced debugging and explored solutions independently. For example, comparing a sprite file with the game output gives an instructor a concrete place to begin investigating a visual mismatch.'}
+const views = [
+  {
+    name: 'Prepare',
+    heading: 'Prepare before entering the classroom',
+    objective: 'Instructors rehearsed upcoming student projects in the same workspace they would use in class.',
+    image: mindplayProjects,
+    steps: [
+      ['Open a project', <>Use <bdi lang="he">חיפוש פרויקט</bdi> (Search projects), then choose <bdi lang="he">פתח</bdi> (Open) on the matching card.</>],
+      ['Review the code', 'For Dinosaur, find the function that responds to the spacebar.'],
+      ['Run the game', 'Press Space on the ground, then again during a jump.'],
+      ['Predict the behavior', 'The first press should start a jump. The second should be ignored until the dinosaur lands.'],
+    ],
+    caption: <>The <bdi lang="he">הפרויקטים שלי</bdi> (My Projects) dashboard shows how to open a project. The Dinosaur card isn’t visible in this capture.</>,
+    benefit: 'Recognize the controls, code and expected behavior before demonstrating them.',
+  },
+  {
+    name: 'Teach',
+    heading: 'Make programming concepts visible',
+    objective: 'Instructors used the running game to show children how a key press, a condition and a changing variable work together.',
+    image: {src:'instructor-dino/jump.png',width:1896,height:813,alt:'Dinosaur game with lines 55–57 boxed in green and an arrow pointing to the dinosaur above the ground.'},
+    steps: [
+      ['Explain the condition', <>Line 55 checks <code>if is_jump == "no":</code> so a jump can start only when one isn’t already underway.</>],
+      ['Trigger the action', <>Line 60 binds Space to <code>jump()</code>. Lines 56–57 set <code>dino.y_place = 6</code> and <code>is_jump = "yes"</code>. The game loop uses this state to update movement.</>],
+      ['Observe the result', 'Follow the green arrow to the airborne dinosaur. Ask the class why pressing Space again won’t start a second jump.'],
+    ],
+    caption: <>The green box marks the decision inside <code>jump()</code>. The preview shows its effect. Below it, <bdi lang="he">פלט</bdi> means Output and <bdi lang="he">נקה</bdi> means Clear.</>,
+    benefit: 'Give children a visible example they can use to explain a condition in their own words.',
+  },
+  {
+    name: 'Improve',
+    heading: 'Turn errors into learning opportunities',
+    objective: 'Instructors practiced tracing a Python error back to its source before suggesting a change.',
+    image: {src:'instructor-dino/error.png',width:1906,height:817,alt:'Python AttributeError in the Output panel. Green markings connect high on line 32 to height on line 36.'},
+    steps: [
+      ['Read the error', <>The lower-right panel reports an <code>AttributeError</code> on line 36. The Hebrew explanation says the object lacks the requested attribute or function.</>],
+      ['Locate the reference', <>On the pink line, Python tries to read <code>dino.height</code> from the Turtle object.</>],
+      ['Compare the names', <>Follow the green connector back to line 32. It defines <code>dino.high = 64</code>. Python treats these names as distinct.</>],
+      ['Consider a correction', <>One possible change to line 32 would match the name used on line 36.<code className="mp-fix">dino.height = 64</code></>],
+    ],
+    caption: <>I paired the original Python message with a Hebrew explanation in <bdi lang="he">פלט</bdi> (Output). The line number and highlighted code help readers move from the message to the exact expression to inspect.</>,
+    benefit: 'Build a repeatable debugging habit for solving classroom problems independently.',
+  },
 ]
+
 export function Platform(){
- const [i,set]=useState(0),v=views[i]
- return <div className="platform">
- <h3>From Training to Real-world Performance</h3>
- <Switch labels={views.map(x=>x.name)} value={i} onChange={set} label="Instructor use"/>
- <div aria-live="polite"><div className={"screen view"+i}>{views.map(({image},j)=><img key={j} aria-hidden={i!==j} src={assetUrl(image.src)} alt={image.alt} width={image.width} height={image.height} onError={e=>{e.currentTarget.alt='Screenshot unavailable. See the description below.'}}/>)}<span aria-hidden="true" style={{left:v.point[0]+'%',top:v.point[1]+'%'}}></span></div>
- <div className="annotation"><strong>0{i+1} / {v.caption}</strong><p>{v.text}</p></div></div></div>
+  const [i,set] = useState(0)
+  const [zoom,setZoom] = useState(false)
+  const dialog = useRef<HTMLDialogElement>(null)
+  const v = views[i]
+  const picture = <img src={assetUrl(v.image.src)} alt={v.image.alt} width={v.image.width} height={v.image.height}/>
+  return <div className="mp">
+    <Switch label="Instructor activity" labels={views.map(x=>x.name)} value={i} onChange={set}/>
+    <div className="mp-layout">
+      <div aria-live="polite">
+        <small>0{i+1} / {v.name}</small>
+        <h3>{v.heading}</h3>
+        <p>{v.objective}</p>
+        <ol>{v.steps.map(([title,body],j)=><li key={j}><strong>{title}</strong>{body}</li>)}</ol>
+      </div>
+      <figure>
+        <button className="mp-open" aria-label={'Expand '+v.name+' screenshot'} onClick={()=>dialog.current?.showModal()}>
+          {picture}<span>Expand screenshot ↗</span>
+        </button>
+        <figcaption>{v.caption}</figcaption>
+        <p className="mp-goal"><strong>Learning goal</strong>{v.benefit}</p>
+      </figure>
+    </div>
+    <dialog ref={dialog} aria-label={v.name+' screenshot'} onClose={()=>setZoom(false)}>
+      <div className="mp-controls"><strong>{v.name}</strong>
+        <button onClick={()=>setZoom(!zoom)}>{zoom?'Fit image':'Actual size'}</button>
+        <button onClick={()=>dialog.current?.close()}>Close ×</button>
+      </div>
+      <div className={'mp-pan'+(zoom?' enlarged':'')} tabIndex={0} role="region" aria-label="Screenshot detail">{picture}</div>
+    </dialog>
+  </div>
 }
 
 function Plate({filled}:{filled:boolean}){
