@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 580" fill="#faf8ee" stroke="#22251f" stroke-width="2.6" stroke-linejoin="round" font-family="monospace" font-size="18">
+<defs>
+<pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" stroke="#cb9760" opacity=".45" fill="none" stroke-width="1"/></pattern>
+<g id="key"><rect y="4" width="35" height="32" rx="6" fill="#9ca88d"/><rect width="35" height="30" rx="5"/></g>
+<g id="row"><use href="#key"/><use href="#key" x="41"/><use href="#key" x="82"/><use href="#key" x="123"/><use href="#key" x="164"/><use href="#key" x="205"/><use href="#key" x="246"/></g>
+<path id="spark" d="M0 -27 Q2 -2 21 0 Q2 2 0 27 Q-2 2 -21 0 Q-2 -2 0 -27Z" fill="#ffe372"/>
+</defs>
+<rect width="650" height="580" fill="#ffe4bd" stroke="none"/><rect width="650" height="580" fill="url(#grid)" stroke="none"/>
+<circle cx="328" cy="281" r="214" fill="#f7d765" stroke="none"/>
+<path fill="none" d="M168 353C-52 403 93 502 204 485M455 352C672 332 626 546 486 486" stroke-width="5"/>
+<g transform="translate(110 102) rotate(-5 200 130)">
+<rect x="7" y="10" width="404" height="273" rx="18" fill="#22251f"/><rect width="404" height="273" rx="18" fill="#b9d0b4"/>
+<rect x="13" y="43" width="378" height="215" rx="9" fill="#232d28"/>
+<circle cx="24" cy="23" r="6" fill="#fd946c"/><circle cx="44" cy="23" r="6" fill="#ffe372"/><circle cx="64" cy="23" r="6"/>
+<g stroke="none" fill="#22251f"><text x="152" y="29">screen.py</text>
+<text x="32" y="89" fill="#abb9b2">1<tspan x="32" dy="38">2</tspan><tspan x="32" dy="38">3</tspan></text>
+<text x="65" y="89" fill="#fff" font-size="23">seats = <tspan fill="#ffae87">3</tspan><tspan x="65" dy="38" fill="#f7dc73">if </tspan>seats &gt; 0:<tspan x="118" dy="38" fill="#c2debe">print(</tspan><tspan fill="#ffbd98">"Open"</tspan>)</text>
+<text x="65" y="227" fill="#f7dc73">▶  Run</text></g><path d="M66 140V159H99l-6 -6m6 6-6 6" fill="none" stroke="#ffe372"/>
+</g>
+<g transform="translate(408 298) rotate(6)"><rect x="4" y="6" width="190" height="86" rx="10" fill="#22251f"/><rect width="190" height="86" rx="10"/><circle cx="35" cy="44" r="19" fill="#b9d0b4"/><path d="M25 44l7 7 14-16" fill="none" stroke-width="4"/><text x="68" y="33" stroke="none" fill="#22251f" font-size="14">OUTPUT<tspan x="68" dy="32" font-size="27">Open</tspan></text></g>
+<g transform="translate(173 411) skewX(-14) rotate(-4)"><rect x="4" y="7" width="329" height="139" rx="13" fill="#22251f"/><rect width="329" height="139" rx="13" fill="#c7dbc3"/><use href="#row" x="16" y="11"/><use href="#row" x="26" y="53"/><use href="#key" x="149" y="53" fill="#ff996e"/><rect x="80" y="96" width="168" height="30" rx="6"/><text fill="#22251f" stroke="none" x="27" y="32" letter-spacing="30">PYTHON(</text><text fill="#22251f" stroke="none" x="37" y="74" letter-spacing="30">ASDFJKL</text></g>
+<g transform="translate(26 245) rotate(-11)"><rect y="4" width="143" height="95" rx="9" fill="#22251f"/><rect width="143" height="95" rx="9"/><rect x="10" y="10" width="90" height="33" rx="5" fill="#ffae87"/><rect x="35" y="51" width="98" height="33" rx="5" fill="#ffe372"/><text x="22" y="33" stroke="none" fill="#22251f">SELECT<tspan x="57" dy="41">title</tspan></text></g>
+<g transform="translate(430 28) rotate(9)"><rect y="6" width="188" height="132" rx="9" fill="#22251f"/><rect width="188" height="132" rx="9"/><rect x="16" y="21" width="58" height="48" fill="#ffae87"/><path d="M16 33H74M45 69v9m-16 0h32M84 44h27l-6 -6m6 6-6 6"/><path d="M123 31v35c0 14 48 14 48 0V31" fill="#b9d0b4"/><ellipse cx="147" cy="31" rx="24" ry="9" fill="#b9d0b4"/><path d="M123 48c0 14 48 14 48 0M20 105h146" fill="none"/>
+<circle cx='20' cy='105' r='7' fill='#f5cf56'/>
+<circle cx='44' cy='105' r='7' fill='#f5cf56'/>
+<circle cx='68' cy='105' r='7' fill='#f5cf56'/>
+<circle cx='92' cy='105' r='7' fill='ivory'/>
+<circle cx='116' cy='105' r='7' fill='ivory'/>
+<circle cx='140' cy='105' r='7' fill='ivory'/>
+<circle cx='164' cy='105' r='7' fill='ivory'/>
+</g><use href="#spark" x="70" y="98"/><use href="#spark" x="578" y="237"/><use href="#spark" x="533" y="520"/></svg>
