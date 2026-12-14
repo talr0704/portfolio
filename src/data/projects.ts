@@ -87,13 +87,13 @@ export const mindplayRunning: ImageAsset = {
   width: 1916, height: 982,
   caption: 'Python code next to the running game in the output panel.',
 }
-const mindplayAssets: ImageAsset = {
+export const mindplayAssets: ImageAsset = {
   src: 'images/mindplay-code-showcase/project-assets.png',
   alt: 'Project image library showing sprites alongside the game output',
   width: 1911, height: 972,
   caption: 'Project sprites sit alongside the live output.',
 }
-const mindplayProjects: ImageAsset = {
+export const mindplayProjects: ImageAsset = {
   src: 'images/mindplay-code-showcase/project-dashboard.png',
   alt: 'MindPlay Code dashboard with project search, folders and project cards',
   width: 1907, height: 946,
@@ -411,19 +411,11 @@ export const projects: Project[] = [
   },
   {
     id: 'instructor-onboarding', slug: 'instructor-onboarding', order: 0, featured: true,
-    title: 'Instructor Onboarding & Training Redesign',
+    title: 'Building a Technical Instructor Enablement Program',
     type: 'Professional · MindPlay', status: 'published', accent: '#dce6d3',
-    disciplines: [learningFilter], categories: ['Instructional Design', 'Technical Training'],
-    description: 'Helping new instructors explain technical concepts to children through recorded demonstrations, visual lesson plans and teaching practice.',
-    role: 'Needs analysis, instructional strategy, content and visual design, training delivery and evaluation',
-    deliverables: 'Explanation framework, recorded demonstrations, lesson plans and readiness tasks',
-    metadata: { Audience: 'New technical instructors' },
-    sections: [
-      { title: 'The gap between knowing and teaching', text: 'New instructors could look up what a lesson covered. What they needed to see was how to explain it to a child. Recurring questions exposed two gaps in onboarding — too few teaching demonstrations and no shared structure for explanations.' },
-      { title: 'Make the teaching visible', text: 'I developed a reusable explanation framework and recorded demonstrations so instructors could hear how a technical idea unfolds in a lesson. I paired practical examples with visual lesson plans that instructors could scan while teaching.', flow: ['Watch a demonstration', 'Review the lesson plan', 'Practice explaining', 'Check readiness'] },
-      { title: 'Check readiness through practice', text: 'I used practical tasks to assess how prepared instructors were to teach. After delivery, I revisited the guidance whenever several instructors asked the same question. Those questions helped me decide where an example would be more useful than another paragraph.' },
-      { title: 'What changed', text: 'Instructors gave positive feedback, lessons ran more smoothly and teaching resources became more consistent. Internal data also showed encouraging student retention trends. The data could not isolate the effect of onboarding on retention.' },
-    ],
+    disciplines: [learningFilter], categories: ['Learning & Development', 'Instructional Design', 'Technical Training'],
+    description: 'I independently designed, delivered and managed continuous training for 21–30 computer science students teaching programming to children, from onboarding through classroom practice and ongoing support.',
+    cover: {src:'instructor-path.svg',width:840,height:350,alt:'Instructors observe a demonstration, practice teaching, assess readiness and revisit skills with feedback.'},
   },
   {
     id: 'teen-software-development', slug: 'teen-software-development', order: 1.1,

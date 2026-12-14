@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ContactBand, Page } from '../components/Layout'
+import Instructor from '../components/Instructor'
 import Curriculum from '../components/Curriculum'
 import WeddingMotion from '../components/WeddingMotion'
 import CaseMedia from '../components/CaseMedia'
@@ -70,6 +71,7 @@ export default function ProjectPage() {
   const sections = project.sections ?? []
   const chapters = sections.flatMap(section => section.chapter ? [section.chapter] : [])
   return <Page title={`${project.title} — Tal Rozen`} description={project.description}>
+    {project.slug === 'instructor-onboarding' ? <Instructor project={project}/> : <>
     <ProjectHero project={project} />
     <div className={`shell case-body case-body-${project.slug}`} style={{ '--project-accent': project.accent } as CSSProperties}>
       {project.overview && <CaseStudySection section={{ title: 'Overview', text: project.overview }} />}
@@ -86,6 +88,7 @@ export default function ProjectPage() {
         <NextProject current={project} />
       </div>
     </div>
+    </>}
     <ContactBand />
   </Page>
 }
