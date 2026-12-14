@@ -18,7 +18,7 @@ export default function PracticeExamples(){
  const [file,label,title,text,alt]=examples[index]
  const src=assetUrl('practice-examples/'+file+'.png')
  const move=(d:number)=>set(i=>(i+d+examples.length)%examples.length)
- return <section id="original-examples">
+ return <section id="original-examples"><div className="shell">
  <small>Inside the original application · Hebrew interface</small>
  <h2>What students saw on screen</h2>
  <div className="original-layout">
@@ -28,5 +28,5 @@ export default function PracticeExamples(){
  <button onClick={()=>move(-1)}>← Previous</button> <button onClick={()=>move(1)}>Next →</button>
  </div></div>
  <dialog ref={dialog} aria-label="Original screenshot"><div><button onClick={()=>dialog.current?.close()}>Close ×</button><b>{label}</b></div><img src={src} alt={alt}/></dialog>
- </section>
+ </div></section>
 }

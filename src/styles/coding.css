@@ -544,3 +544,19 @@
     grid-template-columns: repeat(5, 1fr);
   }
 }
+.coding .original-layout{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(20px,3vw,48px);align-items:center}
+.coding .original-shot{background:#c8dbce;padding:16px;cursor:zoom-in;border:0}
+.coding .original-shot img{width:100%;height:clamp(380px,43vw,620px);object-fit:contain}
+.coding .original-shot span{display:block;margin-top:12px}
+.coding #original-examples dialog{padding:0;border:0;width:fit-content;max-width:96vw;max-height:92dvh}
+.coding #original-examples dialog::backdrop{background:#17271bc9}
+.coding #original-examples dialog div{position:sticky;top:0;left:0;display:flex;align-items:center;gap:18px;padding:8px;background:var(--sage)}
+.coding #original-examples dialog img{max-width:none;width:auto}
+.coding header .primary + a{margin:12px}
+@media(max-width:850px){
+ .coding .original-layout{grid-template-columns:minmax(0,1fr)}
+ .coding .original-shot img{height:min(82vw,480px)}
+ .coding .original-shot{padding:8px}
+ .coding .original-layout .ic-choices button{padding:8px 10px;font-size:14px}
+}
+.coding #original-examples h2{margin-bottom:30px}.coding .original-layout .ic-choices{margin-bottom:20px}.coding .original-layout .ic-choices button{font-size:14px;padding:9px 11px}

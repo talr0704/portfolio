@@ -1,3 +1,4 @@
+import PracticeExamples from './PracticeExamples'
 import { lazy, Suspense, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import '../styles/coding.css'
@@ -253,7 +254,7 @@ export default function Coding() {
           </p>
           <a className="primary" href="#play">
             Try the exercises ↓
-          </a>
+          </a> <a href="#original-examples">Original screens ↓</a>
         </div>
         <figure>
           <img
@@ -263,8 +264,7 @@ export default function Coding() {
             alt="An illustrated Python editor prints Open when seats are available, surrounded by SQL fragments, a keyboard and lab stations."
           />
           <figcaption>
-            Concept illustration · All examples and visuals created for this
-            portfolio
+            Concept illustration created for this portfolio
           </figcaption>
         </figure>
       </header>
@@ -301,6 +301,7 @@ export default function Coding() {
           level.
         </div>
       </div>
+      <PracticeExamples/>
       <Chapter
         id="challenge"
         label="01   /   The learning challenge"
