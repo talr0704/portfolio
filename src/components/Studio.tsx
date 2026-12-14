@@ -1,3 +1,4 @@
+import { Shot, Detail } from './Evidence'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 const names = [
   'Predict output',
@@ -30,14 +31,14 @@ function Exercise({ index: i, reset }: { index: number; reset: () => void }) {
     levels.join() === '0,0,1',
     order.join() === '0,1,2,3,4,5',
     order.join() === '0,1,2,3',
-    answer === 'print',
+    answer === 'genre',
   ][i]
   const reason = [
     'Python multiplies before adding. Double 2, then add 2.',
     'Only the print call belongs inside the condition. Indent it by four spaces.',
     'Name the column after SELECT, the table after FROM and the sorting column and direction after ORDER BY.',
     'A server needs the submitted genre before filtering. The filtered list must exist before the response.',
-    'print sends a value to the screen. len counts items and input waits for text.',
+    'The name becomes the key. Flask looks for genre, while comedy is the value.',
   ][i]
   if (i === 5) return <Typing />
   return (
@@ -49,7 +50,7 @@ function Exercise({ index: i, reset }: { index: number; reset: () => void }) {
             'Print only when seats are available.',
             'List film titles alphabetically.',
             'Trace a single form request.',
-            'Display the ticket count.',
+            'Send comedy under the field Flask expects.',
           ][i]
         }
       </h3>
@@ -140,20 +141,33 @@ function Exercise({ index: i, reset }: { index: number; reset: () => void }) {
           ))}
         {i === 4 && (
           <pre>
-            tickets = 4{'\n'}
+            {'request.form["genre"]\n<select name="'}
             <select
-              aria-label="Missing function"
+              aria-label="Field name"
               value={answer}
               onChange={(e) => set(e.target.value)}
             >
-              {['', 'len', 'input', 'print'].map((v) => (
+              {['', 'comedy', 'genre', 'title'].map((v) => (
                 <option value={v} key={v}>
                   {v || 'Choose…'}
                 </option>
               ))}
             </select>
-            (tickets)
+            {'">\n  <option value="comedy">Comedy</option>\n</select>'}
+            {answer && '\n\nPayload → ' + answer + '=comedy'}
           </pre>
+        )}
+        {i === 4 && answer && (
+          <p role="note">
+            Form preview　
+            <select aria-label="Chosen genre" disabled>
+              <option>Comedy</option>
+            </select>{' '}
+            →{' '}
+            {answer === 'genre'
+              ? 'Flask receives comedy'
+              : 'Missing key “genre”'}
+          </p>
         )}
       </div>
       <button className="primary" onClick={() => check(true)}>
@@ -165,6 +179,13 @@ function Exercise({ index: i, reset }: { index: number; reset: () => void }) {
           <p className={ok ? 'yes' : 'no'}>
             {ok ? 'Correct! ' : 'Try again. '}
             {reason}
+            {ok && i === 3 && (
+              <div className="trace">
+                {steps.map((x) => (
+                  <span key={x}>{x}</span>
+                ))}
+              </div>
+            )}
           </p>
         )}
       </div>
@@ -175,7 +196,7 @@ function Playground() {
   const [i, pick] = useState(0),
     [key, reset] = useState(0)
   return (
-    <div className="playbox">
+    <div className="workshop inset">
       <div>
         {names.map((n, j) => (
           <button key={n} aria-pressed={j === i} onClick={() => pick(j)}>
@@ -183,21 +204,115 @@ function Playground() {
           </button>
         ))}
       </div>
-      <div>
-        <Exercise index={i} key={i + '-' + key} reset={() => reset(key + 1)} />
+      <div className="duo inset">
+        <div>
+          <Shot
+            id={['loop', 'blocks', 'sql', 'post', 'form', 'commands'][i]}
+            label={names[i] + ' · original exercise'}
+            marks={
+              [
+                [
+                  [86, 57],
+                  [25, 89],
+                ],
+                [
+                  [84, 53],
+                  [75, 77],
+                ],
+                [
+                  [40, 38],
+                  [63, 61],
+                ],
+                [
+                  [85, 45],
+                  [72, 72],
+                ],
+                [
+                  [25, 32],
+                  [58, 55],
+                ],
+                [
+                  [55, 57],
+                  [68, 77],
+                ],
+              ][i]
+            }
+          />
+          <p>
+            {
+              [
+                '① Trace the loop. ② Compare the output. Try predicting a shorter expression.',
+                '① Arrows move individual lines. ② A shifted line changes which branch runs.',
+                '① The original uses a CREATE TABLE task. ② Fragments remove typing demands. Try SELECT here.',
+                '① Follow the request. ② Move events to show what depends on a previous step.',
+                '① Find the missing field. ② Distinguish the key from its value.',
+                '① Read the target. ② Type it into the field.',
+              ][i]
+            }
+          </p>
+          <Detail
+            id={['loop', 'blocks', 'sql', 'post', 'form', 'commands'][i]}
+            y={[56, 55, 39, 59, 32, 59][i]}
+            x={[12, 89, 26, 64, 16, 52][i]}
+          />
+        </div>
+        <div className="paper">
+          <Exercise
+            index={i}
+            key={i + '-' + key}
+            reset={() => reset(key + 1)}
+          />
+        </div>
       </div>
     </div>
   )
 }
-function Typing({ keyboard = false }) {
-  const [v, type] = useState(''),
+function Typing({ keyboard = false }: { keyboard?: boolean }) {
+  const [target, choose] = useState(keyboard ? '()' : 'print'),
+    [v, set] = useState(''),
     [shift, toggle] = useState(false)
-  const target = keyboard ? '()' : 'print(7)'
-  const count = [...v].filter((c, i) => target[i] === c).length
-  const next = target[v.length]
+  const [stats, update] = useState({ total: 0, right: 0, start: 0, end: 0 })
+  function type(value: string) {
+    const now = performance.now()
+    let prefix = 0
+    while (
+      prefix < v.length &&
+      prefix < value.length &&
+      v[prefix] === value[prefix]
+    )
+      prefix++
+    const chars = [...value.slice(prefix)]
+    if (chars.length)
+      update({
+        total: stats.total + chars.length,
+        right:
+          stats.right + chars.filter((c, i) => target[prefix + i] === c).length,
+        start: stats.start || now,
+        end: now,
+      })
+    set(value)
+    toggle(false)
+  }
+  function reset(t: string) {
+    choose(t)
+    set('')
+    toggle(false)
+    update({ total: 0, right: 0, start: 0, end: 0 })
+  }
+  const base = "90[]';,",
+    upper = '(){}":<'
+  const next = target[v.length],
+    needed = upper.includes(next),
+    pos = (needed ? upper : base).indexOf(next)
   return (
     <div>
-      <h3>{keyboard ? 'Type the parentheses' : 'Type the Python command'}</h3>
+      <h3>{keyboard ? 'Find the next key' : 'Type the Python command'}</h3>
+      {keyboard &&
+        ['()', '[]', '{}', '""', "''", ';:', ',<'].map((t) => (
+          <button key={t} aria-pressed={target === t} onClick={() => reset(t)}>
+            {t}
+          </button>
+        ))}
       <pre>
         {[...target].map((c, i) => (
           <span
@@ -206,7 +321,7 @@ function Typing({ keyboard = false }) {
               i === v.length
                 ? 'cursor'
                 : i < v.length
-                  ? c === v[i]
+                  ? v[i] === c
                     ? 'yes'
                     : 'no'
                   : ''
@@ -217,60 +332,64 @@ function Typing({ keyboard = false }) {
         ))}
       </pre>
       <input
-        autoCapitalize="off"
-        autoComplete="off"
-        spellCheck={false}
+        dir="ltr"
         aria-label={'Type ' + target}
+        autoComplete="off"
+        autoCapitalize="off"
+        spellCheck={false}
         value={v}
+        maxLength={target.length}
         onChange={(e) => type(e.target.value)}
       />
       <p role="status">
         {v === target
           ? 'Complete!'
-          : count < v.length
-            ? 'Mismatch. Edit the highlighted character.'
-            : 'Keep typing.'}
-        　{v.length ? Math.round((count / v.length) * 100) + '% accurate' : '—'}{' '}
-        · {count}/{target.length} matched
+          : target.startsWith(v)
+            ? 'Keep typing.'
+            : 'Mismatch. Delete and correct the marked character.'}{' '}
+        {stats.total
+          ? Math.round((100 * stats.right) / stats.total) + '% accurate'
+          : '—'}{' '}
+        · {v.length}/{target.length} entered{' '}
+        {stats.end > stats.start && stats.total > 1
+          ? ' · ' +
+            Math.round((stats.right * 60000) / (stats.end - stats.start)) +
+            ' correct/min'
+          : ''}
       </p>
       {keyboard && (
         <>
           <p>
-            US English layout · Use Shift with 9 for ( and 0 for ). Tap Shift
-            once per symbol on this keyboard.
+            US English ·{' '}
+            {next
+              ? (needed ? 'Shift + ' : '') + base[pos] + ' → ' + next
+              : 'Check your result'}
           </p>
           <div className="keys">
-            {[...'1234567890'].map((c, i) => (
+            {[...base].map((c, i) => (
               <button
                 key={c}
-                className={next && '!@#$%^&*()'[i] === next ? 'cursor' : ''}
-                onClick={() => {
-                  type(v + (shift ? '!@#$%^&*()'[i] : c))
-                  toggle(false)
-                }}
+                className={pos === i ? 'cursor' : ''}
+                disabled={!next}
+                onClick={() => type(v + (shift ? upper[i] : c))}
               >
-                {'!@#$%^&*()'[i]}
+                {upper[i]}
                 <br />
                 {c}
               </button>
             ))}
           </div>
-          {['Left', 'Right'].map((s) => (
-            <button key={s} aria-pressed={shift} onClick={() => toggle(!shift)}>
-              {s} Shift
-            </button>
-          ))}
+          <button
+            className={needed ? 'cursor' : ''}
+            aria-pressed={shift}
+            onClick={() => toggle(!shift)}
+          >
+            Shift {shift ? '✓' : ''}
+          </button>
           <button onClick={() => type(v.slice(0, -1))}>Delete</button>
         </>
       )}
-      <button
-        onClick={() => {
-          type('')
-          toggle(false)
-        }}
-      >
-        Reset
-      </button>
+      <button onClick={() => reset(target)}>Reset</button>
     </div>
   )
 }
@@ -296,7 +415,12 @@ function Python() {
       output(s)
       set(false)
     }
-    const w = new Worker(import.meta.env.BASE_URL + 'print-worker.js')
+    let w: Worker
+    try {
+      w = new Worker(import.meta.env.BASE_URL + 'print-worker.js')
+    } catch {
+      return end('Python could not load. Try again.')
+    }
     worker.current = w
     timer.current = window.setTimeout(
       () => end('Loading timed out. Try again.'),
@@ -357,6 +481,25 @@ function Python() {
       </div>
       <div>
         Expected output　12<pre role="status">{result}</pre>
+        <div className="trace" key={result}>
+          {[
+            src,
+            busy ? result : 'Pyodide',
+            result === 'Ready' ? 'Output pending' : result.split('  ')[0],
+            'Target 12',
+            result.includes('✓')
+              ? 'Match'
+              : result.includes('Try again')
+                ? 'Revise'
+                : result === 'Ready'
+                  ? 'Run to check'
+                  : busy
+                    ? 'Waiting'
+                    : 'Check code',
+          ].map((t, i) => (
+            <span key={i}>{t}</span>
+          ))}
+        </div>
         <small>
           Real Python · One print expression · Runtime loads on first run
         </small>
@@ -394,6 +537,7 @@ const films = [
   { title: 'Orbital Mail', genre: 'Sci-fi' },
 ]
 function Movie() {
+  const [station, visit] = useState(0)
   const [g, genre] = useState('Sci-fi'),
     [i, step] = useState(0),
     [auto, play] = useState(false)
@@ -419,7 +563,12 @@ function Movie() {
   ]
   return (
     <>
-      <div className="cinema">
+      <div className="cinema inset">
+        <h3>Request simulator</h3>
+        <p>
+          Change the genre and step through a local example. The browser
+          simulates Flask and filters sample data.
+        </p>
         <label>
           Genre{' '}
           <select
@@ -452,11 +601,28 @@ function Movie() {
         >
           <path d="M85 46H600V110H85V46" strokeDasharray="7 6" fill="none" />
           <path d="m213 36 12 10-12 10m276 44-12 10 12 10" fill="none" />
-          <rect x="22" y="16" width="120" height="86" rx="6" />
+          <rect
+            fill={i === 0 || i === 6 ? '#ffa978' : '#faf8f1'}
+            x="22"
+            y="16"
+            width="120"
+            height="86"
+            rx="6"
+          />
           <path d="M22 36h120M38 54h72m-72 16h47" />
-          <rect x="285" y="16" width="130" height="86" rx="10" fill="#b9d0b4" />
+          <rect
+            x="285"
+            y="16"
+            width="130"
+            height="86"
+            rx="10"
+            fill={[2, 3, 5].includes(i) ? '#ffa978' : '#b9d0b4'}
+          />
           <path d="M300 36h100m-100 21h100m-100 21h100" />
-          <path d="M553 31v55c0 23 108 23 108 0V31" fill="#f6de82" />
+          <path
+            d="M553 31v55c0 23 108 23 108 0V31"
+            fill={i === 4 ? '#ffa978' : '#f6de82'}
+          />
           <ellipse cx="607" cy="30" rx="54" ry="16" />
           <path d="M553 56c0 23 108 23 108 0" fill="none" />
           <g stroke="none" fill="#22251f" fontSize="22" textAnchor="middle">
@@ -498,7 +664,24 @@ function Movie() {
               ][i]
             }
           </h3>
-          <pre>{snippets[i]}</pre>
+          <div className="trace" key={i}>
+            {[
+              g,
+              [
+                'HTML field',
+                'POST body',
+                'Flask route',
+                'Python value',
+                'JSON records',
+                'HTML response',
+                'Browser',
+              ][i],
+              i >= 4 ? titles.join(' · ') : 'genre=' + g,
+            ].map((x, k) => (
+              <span key={k}>{x}</span>
+            ))}
+          </div>
+          <pre className="active-code">{snippets[i]}</pre>
         </div>
         <button
           disabled={!i}
@@ -528,21 +711,45 @@ function Movie() {
           Reset
         </button>
       </div>
-      <h3>Seven learning stations</h3>
-      <p>
-        The lessons separate the data structure from the filtering rule. Each
-        station asks learners to do something with the connection they just
-        explored.
-      </p>
-      <div className="codingRoutes">
-        {stations.map(([s, a], j) => (
-          <div key={s}>
-            <b>
-              0{j + 1}　{s}
-            </b>
-            　{a}
-          </div>
-        ))}
+      <h3>Explore the seven original stations</h3>
+      {stations.map(([name], j) => (
+        <button
+          key={name}
+          aria-pressed={station === j}
+          onClick={() => visit(j)}
+        >
+          {j + 1}　{name}
+        </button>
+      ))}
+      <div className="duo inset">
+        <Shot
+          id={'lab' + (station + 1)}
+          label={stations[station][0] + ' · original station'}
+        />
+        <div>
+          <span className="eyebrow">Station 0{station + 1} / 07</span>
+          <h3>{stations[station][0]}</h3>
+          <p>{stations[station][1]}</p>
+          <pre>
+            {
+              [
+                'Browser → Flask → data',
+                'name="genre" → comedy',
+                'POST /choice',
+                'request.form["genre"]',
+                '{"genre": "comedy"}',
+                'film["genre"] == choice',
+                'Python → template → browser',
+              ][station]
+            }
+          </pre>
+          {station < 3 && (
+            <Shot
+              id={['architecture', 'form', 'post'][station]}
+              label="Creator capture · compare the task layout"
+            />
+          )}
+        </div>
       </div>
     </>
   )
@@ -573,7 +780,7 @@ function Score() {
             ? 'Try again. GET is the default when method is omitted. Read the attribute and revise your choice.'
             : ''}
       </p>
-      <div id="assessment">
+      <div id="comparison">
         <h2>What the score leaves out.</h2>
         <p>
           In the movie lab, a correct answer unlocked the next station. Only a

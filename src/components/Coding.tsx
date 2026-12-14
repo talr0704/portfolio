@@ -1,73 +1,8 @@
-import PracticeExamples from './PracticeExamples'
+import { Shot, Reel, Detail } from './Evidence'
 import { lazy, Suspense, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import '../styles/coding.css'
 const Studio = lazy(() => import('./Studio'))
-const needs = [
-  [
-    'Programming literacy',
-    'English commands and punctuation slow down typing',
-    'Type commands with visual key cues',
-    'Typing',
-    'Check each character',
-  ],
-  [
-    'Programming literacy',
-    'Syntax and indentation are hard to see',
-    'Move lines into a conditional',
-    'Indentation',
-    'Compare block levels',
-  ],
-  [
-    'Conceptual understanding',
-    'Copying can hide gaps in understanding',
-    'Trace a variable before running',
-    'Prediction',
-    'Explain the output',
-  ],
-  [
-    'Conceptual understanding',
-    'Connections between files feel invisible',
-    'Follow a field across files',
-    'Architecture lab',
-    'Locate a missing key',
-  ],
-  [
-    'Independent problem-solving',
-    'Starting a program alone is difficult',
-    'Build a statement from parts',
-    'Syntax builder',
-    'Check each slot',
-  ],
-  [
-    'Independent problem-solving',
-    'Each error prompts a call for help',
-    'Edit a faulty line',
-    'Debugging',
-    'Compare with a solution',
-  ],
-  [
-    'Learning flexibility',
-    'Learners progress at different speeds',
-    'Order a request at your own pace',
-    'Sequencing',
-    'Check dependencies',
-  ],
-  [
-    'Learning flexibility',
-    'Practice stops when class ends',
-    'Revisit a command at home',
-    'Code completion',
-    'Check missing terms',
-  ],
-  [
-    'Learning flexibility',
-    'Early finishers need a next step',
-    'Write and run a new solution',
-    'Python editor',
-    'Compare output',
-  ],
-]
 const formats = [
   [
     'Single choice',
@@ -153,87 +88,353 @@ function Chapter({
     </section>
   )
 }
-function Map() {
-  const [i, pick] = useState(1)
-  return (
-    <div className="duo">
-      <div>
-        {needs.map(([area, n], j) => (
-          <div key={n}>
-            {area !== needs[j - 1]?.[0] && <h3>{area}</h3>}
-            <button aria-pressed={i === j} onClick={() => pick(j)}>
-              {n} <span>↗</span>
-            </button>
-          </div>
-        ))}
-      </div>
-      <div className="codingTree" aria-live="polite">
-        <small>Design response / 0{i + 1}</small>
-        {needs[i].slice(2).map((n, j) => (
-          <div key={n}>
-            {['Learner action', 'Interaction', 'Feedback'][j]}
-            <strong>{n}</strong>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-function Portrait({ n }: { n: number }) {
-  return (
-    <svg
-      viewBox="0 0 300 160"
-      aria-hidden="true"
-      fill={['#c3d3b7', '#ffe4bd', '#f6de82'][n]}
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinejoin="round"
-    >
-      <path d="M12 148h276" />
-      <rect x="145" y="12" width="128" height="82" rx="4" />
-      {n === 0 ? (
-        <path d="M160 30h68m-55 14h70m-70 14h50m-63 14h50" />
-      ) : n === 1 ? (
-        <path
-          fill="ivory"
-          d="M207 12v82m-62-40h128m-128 0 25-20 37 20 34-15 32 15"
-        />
-      ) : (
-        <path d="m160 76 35-36 24 16 36-32m-15 0h15v15" fill="none" />
-      )}
-      <path d="M36 148q0-66 53-66t51 66" />
-      <path
-        fill="#fff7e7"
-        d="M72 91V66Q47 22 91 21Q119 20 117 53l7 10-8 1q0 19-20 16v11q-9 10-24 0Z"
-      />
-      <path
-        fill="currentColor"
-        d={
-          n === 1
-            ? 'M113 33q-10 10-32 8l-12 50H42Q36 3 89 12q29 2 24 21'
-            : 'M115 33q-19 9-29 4l-6 17q-16-8-8 17-26-11-14-34-2-23 26-21 20-11 31 17'
-        }
-      />
-      <circle cx="108" cy="52" r="1.6" />
-      <path d="M116 70q-5 3-9-2M60 122l24 15h40" fill="none" />
-      <path d="M97 147h127l15-58h-96l-14 51H97Z" fill="#faf8ee" />
-      <text
-        x="165"
-        y="121"
-        fill="currentColor"
-        stroke="none"
-        fontFamily="monospace"
-      >
-        {['&lt;/&gt;', '( )', '+1'][n]}
-      </text>
-    </svg>
-  )
-}
 function Demo({ name }: { name: string }) {
   return (
     <Suspense fallback={<p role="status">Loading exercise…</p>}>
       <Studio name={name} />
     </Suspense>
+  )
+}
+
+const needs = [
+  [
+    'Copying a solution',
+    'Reason about a loop',
+    'Predict the last number before running it',
+    'Compare the last line with the target of 5',
+    'loop',
+    87,
+  ],
+  [
+    'Starting alone',
+    'Break a problem into steps',
+    'Edit one boundary in a working loop',
+    'Run again and inspect the missing iteration',
+    'off',
+    60,
+  ],
+  [
+    'English symbols',
+    'Find punctuation on a keyboard',
+    'Type parentheses with Shift',
+    'Follow the key cue and check each character',
+    'keys',
+    43,
+  ],
+  [
+    'Invisible syntax',
+    'Recognize a block',
+    'Move a statement inside the condition',
+    'Compare the indentation of each line',
+    'blocks',
+    57,
+  ],
+  [
+    'Execution order',
+    'Trace cause and effect',
+    'Reorder a POST request',
+    'Check whether the route runs before the field is read',
+    'post',
+    61,
+  ],
+  [
+    'Separate files',
+    'Connect a form to Python',
+    'Match the form name to the server lookup',
+    'Check the submitted key and value separately',
+    'form',
+    34,
+  ],
+  [
+    'Waiting for help',
+    'Diagnose a mistake independently',
+    'Revise an architecture answer',
+    'Read the explanation and retry before advancing',
+    'hit',
+    87,
+  ],
+  [
+    'Finishing early',
+    'Extend a familiar skill',
+    'Choose a mini project and combine commands',
+    'Use the task criteria to check the result',
+    'mini_projects',
+    34,
+  ],
+  [
+    'Practice at home',
+    'Close gaps between lessons',
+    'Repeat a short typing challenge',
+    'Watch the correct character count change',
+    'commands',
+    63,
+  ],
+]
+function Decisions() {
+  const [n, set] = useState(0)
+  const [, goal, act, check, id, y] = needs[n]
+  return (
+    <>
+      <div className="duo">
+        <div>
+          <h3>Copy the example</h3>
+          <pre>
+            {
+              'points = 0\nwhile points < 5:\n    points += 1\n    print(points)'
+            }
+          </pre>
+          Five lines of output can hide a guess.
+        </div>
+        <div>
+          <h3>Change the stopping point</h3>
+          <pre>{'while points < 4:    # What changes?'}</pre>Predict → edit →
+          run → explain why 5 disappeared.
+        </div>
+      </div>
+      <h3>Which difficulty is getting in the way?</h3>
+      {needs.map(([name], i) => (
+        <button key={name} aria-pressed={n === i} onClick={() => set(i)}>
+          {name}
+        </button>
+      ))}
+      <div className="duo inset">
+        <div aria-live="polite">
+          <span className="eyebrow">0{n + 1} / Learning objective</span>
+          <h3>{goal}</h3>
+          <div className="trace">
+            {[
+              'Tracing',
+              'Decomposition',
+              'Key location',
+              'Scope',
+              'Dependencies',
+              'Data mapping',
+              'Self-correction',
+              'Transfer',
+              'Recall',
+            ]
+              .slice(n, n + 1)
+              .concat([
+                String(act),
+                [
+                  'Python editor',
+                  'Boundary test',
+                  'Guided keyboard',
+                  'Line controls',
+                  'Ordering',
+                  'Code gaps',
+                  'Station retry',
+                  'Project menu',
+                  'Timed typing',
+                ][n],
+              ])
+              .map((x) => (
+                <span key={x}>{x}</span>
+              ))}
+          </div>
+          <Detail
+            id={String(id)}
+            x={[4, 95, 45, 90, 62, 20, 55, 80, 50][n]}
+            y={Number(y)}
+          />
+          <p>
+            <b>Feedback</b>　{check}.
+          </p>
+        </div>
+        <Shot id={String(id)} label={String(act)} />
+      </div>
+    </>
+  )
+}
+const paths = [
+  ['Basics', '31', 'basics', 'Revisit a single command.'],
+  ['Year 1', '10', 'projects_y1', 'Combine familiar instructions.'],
+  ['Year 2', '2', 'projects_y2', 'Apply a sequence to a project.'],
+  [
+    'Year 3',
+    '11',
+    'projects_y3',
+    'Trace data across files. One entry opens the film lab.',
+  ],
+  [
+    'Mini projects',
+    '2',
+    'mini_projects',
+    'Extend a lesson with an independent build.',
+  ],
+  [
+    'Typing',
+    '3 paths',
+    'commands',
+    'Practice keystrokes separately from the 56 challenges.',
+  ],
+]
+function Tour() {
+  const [n, set] = useState(0)
+  const [title, count, id, note] = paths[n]
+  return (
+    <>
+      <div className="duo">
+        <Shot
+          id="home"
+          label="The original Hebrew menu reads right to left"
+          marks={[
+            [78, 42],
+            [55, 42],
+            [32, 42],
+            [78, 65],
+            [55, 65],
+            [32, 65],
+          ]}
+        />
+        <div>
+          {paths.map(([label], i) => (
+            <button key={label} aria-pressed={n === i} onClick={() => set(i)}>
+              {i + 1}　{label}
+            </button>
+          ))}
+          <p aria-live="polite">
+            <b>
+              {title} · {count}
+            </b>
+            　{note}
+          </p>
+          <Shot id={id} label={title + ' · original practice menu'} />
+        </div>
+      </div>
+      <div className="three inset">
+        {[
+          'In class|Complete the assigned challenge after a demonstration.',
+          'At home|Choose a short refresher and repeat it at your own pace.',
+          'Finished early?|Open a mini project while classmates finish the core task.',
+        ].map((s, i) => (
+          <div key={s}>
+            <Detail
+              id={['loop', 'commands', 'mini_projects'][i]}
+              x={[7, 50, 76][i]}
+              y={[57, 67, 31][i]}
+            />
+            <h3>{s.split('|')[0]}</h3>
+            {s.split('|')[1]}
+          </div>
+        ))}
+      </div>
+    </>
+  )
+}
+function Engine() {
+  const [n, set] = useState(0)
+  const types =
+    'quiz trueFalse multiSelect order fill predictOutput debug match indent dragIntoCode'.split(
+      ' ',
+    )
+  const [title, code, action, rule] = formats[n]
+  return (
+    <div className="inset">
+      <h3>One question engine, ten ways to answer</h3>
+      <p>
+        I chose the response by skill and difficulty. Recognition needs a
+        choice. Writing a condition demands control over every space.
+      </p>
+      {formats.map(([name], i) => (
+        <button key={name} aria-pressed={n === i} onClick={() => set(i)}>
+          {name}
+        </button>
+      ))}
+      <div className="duo inset">
+        <div aria-live="polite">
+          <Shot
+            id={'format' + n}
+            label={
+              title +
+              ([1, 2].includes(n)
+                ? ' · original renderer with new sample data'
+                : ' · original question')
+            }
+          />
+          <p>
+            Practice idea　<code>{code}</code>
+          </p>
+          {action}
+        </div>
+        <div>
+          Original dispatch · question-renderers.js
+          <pre>
+            {'case "' +
+              types[n] +
+              '":\n  render' +
+              types[n][0].toUpperCase() +
+              types[n].slice(1) +
+              '(fb, root)\n  break'}
+          </pre>
+          {rule}
+        </div>
+      </div>
+    </div>
+  )
+}
+const tech = [
+  [
+    'HTML + CSS',
+    'home',
+    'Hebrew instructions flow right to left. Code retains its left-to-right reading order.',
+    'index.html → category.html → challenge.html',
+  ],
+  [
+    'JavaScript',
+    'blocks',
+    'A question type selects the renderer. The renderer builds controls and checks a response.',
+    'fb.type → renderIndent → line levels',
+  ],
+  [
+    'Python',
+    'fixed',
+    'Pyodide captures printed output in the browser. The exercise compares normalized text when it has a target.',
+    'const out = pyodide.runPython(wrapped);',
+  ],
+  [
+    'Typing',
+    'typed',
+    'The original counts correct actions per minute and correct actions as a share of attempts. A streak grows on completion.',
+    'key input → target → accuracy + speed',
+  ],
+  [
+    'Local history',
+    'saved',
+    'The editor restores work on this device. The film lab separately saves attempts and expected answers.',
+    'editor.value = localStorage.getItem(key) ?? (ch.starter ?? "");',
+  ],
+  [
+    'Reporting',
+    'review',
+    'After review, a learner could open a prefilled Google Form and submit it manually. This exhibit sends nothing.',
+    'local history → review → prefill → manual submission',
+  ],
+]
+function Stack() {
+  const [n, set] = useState(0)
+  const [name, id, body, snippet] = tech[n]
+  return (
+    <>
+      <div className="duo">
+        <div>
+          {tech.map(([s], i) => (
+            <button key={s} aria-pressed={n === i} onClick={() => set(i)}>
+              {s}
+            </button>
+          ))}
+          <h3>{name}</h3>
+          <p>{body}</p>
+          <pre>{snippet}</pre>
+        </div>
+        <Shot id={id} label={name + ' · original interface'} />
+      </div>
+      <Engine />
+      <p>
+        AI assisted development. Predefined checks evaluate practice answers,
+        and Pyodide runs Python. Learners receive feedback from these rules.
+      </p>
+    </>
   )
 }
 export default function Coding() {
@@ -254,19 +455,20 @@ export default function Coding() {
           </p>
           <a className="primary" href="#play">
             Try the exercises ↓
-          </a> <a href="#original-examples">Original screens ↓</a>
+          </a>{' '}
+          <a href="#original-examples">Product tour ↓</a>
         </div>
-        <figure>
+        <div className="cover">
+          <Shot hero id="home" label="Original platform · six entry points" />
           <img
-            width="650"
-            height="580"
-            src={import.meta.env.BASE_URL + 'coding-studio.svg'}
-            alt="An illustrated Python editor prints Open when seats are available, surrounded by SQL fragments, a keyboard and lab stations."
+            src={import.meta.env.BASE_URL + 'practice-examples/fixed.png'}
+            alt="Python loop printing 1 through 5"
           />
-          <figcaption>
-            Concept illustration created for this portfolio
-          </figcaption>
-        </figure>
+          <img
+            src={import.meta.env.BASE_URL + 'practice-examples/keys.png'}
+            alt="Keyboard with highlighted Shift and number keys"
+          />
+        </div>
       </header>
       <div className="shell stats">
         {[
@@ -301,416 +503,196 @@ export default function Coding() {
           level.
         </div>
       </div>
-      <PracticeExamples/>
+
       <Chapter
         id="challenge"
-        label="01   /   The learning challenge"
-        title="Knowing the code is not the same as understanding it."
         theme="sage"
+        label="01 / Instructional design"
+        title="What happens if I change one line?"
       >
-        <div className="duo">
-          <div>
-            <pre>seats = 3{'\n'}print(seats) → 3</pre>
-            <h3>Follow an example</h3>
-            <p>
-              Copying a working line gives a beginner a starting point. Seeing 3
-              on screen tells me little about whether they could explain or
-              change the program.
-            </p>
-          </div>
-          <div>
-            <pre>seats = 3{'\n'}print(seats - 1) → ?</pre>
-            <h3>Change one detail</h3>
-            <p>
-              One ticket sells. Predict the new count, write the expression and
-              explain it. Run the program, observe the result, then correct and
-              retry.
-            </p>
-          </div>
-        </div>
+        <Decisions />
       </Chapter>
       <Chapter
-        id="needs"
-        label="02   /   Nine observed needs"
-        title="Where did learners get stuck?"
-      >
-        <p>
-          I grouped the difficulties I observed into four themes for this case
-          study. Choose a need to trace one possible design response.
-        </p>
-        <Map />
-      </Chapter>
-      <Chapter
-        id="strategy"
-        label="03   /   Instructional decisions"
-        title="Different skills require different interactions."
-        theme="yellow"
-      >
-        <p>
-          I started with the objective, identified the skill and adjusted the
-          difficulty. Removing typing lets a learner concentrate on logic.
-          Bringing the editor back tests whether they can express that logic
-          independently.
-        </p>
-        <div className="matrix">
-          {[
-            ['Objective', 'Learner action', 'Format', 'Feedback'],
-            ['Structure', 'Shift a line', 'Indentation', 'Block depth'],
-            ['Fluency', 'Type a command', 'Typing', 'Character cues'],
-            ['Syntax', 'Assemble parts', 'Code assembly', 'Slot checks'],
-            ['Control flow', 'Sort steps', 'Ordering', 'Sequence check'],
-            ['Application', 'Write and run', 'Python editor', 'Output check'],
-            ['Architecture', 'Trace data', 'Movie lab', 'Attempt review'],
-          ].map((row) => (
-            <div key={row[0]}>
-              {row.map((c) => (
-                <span key={c}>{c}</span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </Chapter>
-      <Chapter
-        id="ecosystem"
-        label="04   /   Content architecture"
+        id="original-examples"
+        label="02 / Product tour"
         title="Six ways into practice."
       >
-        <div className="duo">
-          <div>
-            <h3>56 coding challenges</h3>
-            <p>
-              Fundamentals gave learners a place to revisit gaps. Three years of
-              project practice tied skills to classwork. Mini projects invited
-              independent experimentation.
-            </p>
-            <p>
-              <b>06 · Programming English and typing</b> runs alongside the five
-              coding categories. Both typing and the separate architecture lab
-              sit outside the count.
-            </p>
-          </div>
-          <div id="distribution">
-            {[31, 10, 2, 11, 2].map((n, i) => (
-              <div key={i}>
-                0{i + 1}　
-                {
-                  [
-                    'Programming fundamentals',
-                    'Year 1 project practice',
-                    'Year 2 project practice',
-                    'Year 3 project practice',
-                    'Independent mini projects',
-                  ][i]
-                }
-                <b>{n}</b>
-                <div style={{ width: (n / 31) * 100 + '%' }} />
-              </div>
-            ))}
-            <small>Available challenges by category</small>
-          </div>
-        </div>
-        <h3>One platform, different learning moments.</h3>
-        <p>
-          Illustrative scenarios across required assignments and optional
-          practice
-        </p>
-        <div className="three">
-          {[
-            'In class, a learner tries a condition just introduced by the instructor.',
-            'At home, a learner revisits punctuation and checks each attempt independently.',
-            'Finished early, a learner tackles a mini project while classmates complete the assignment.',
-          ].map((t, i) => (
-            <div key={t}>
-              <Portrait n={i} />
-              {t}
-            </div>
-          ))}
-        </div>
-      </Chapter>
-      <Chapter
-        id="library"
-        label="05   /   Interaction design library"
-        title="Ten ways to ask a question."
-        theme="sage"
-      >
-        <p>
-          These original examples illustrate the question renderer. Open a
-          format to see the learning decision and how the answer is checked.
-          Python execution, typing and the lab have their own logic.
-        </p>
-        {formats.map(([name, example, action, check], i) => (
-          <details key={name} open={i === 0}>
-            <summary>
-              <span>
-                {String(i + 1).padStart(2, '0')}　{name}
-              </span>
-              <code>{example}</code>
-            </summary>
-            <p>
-              {action} <b>{check}</b> The result determines which feedback
-              appears.
-            </p>
-          </details>
-        ))}
+        <Tour />
       </Chapter>
       <Chapter
         id="play"
-        label="06   /   Interactive playground"
-        title="Experience the learning design."
+        theme="forest"
+        label="03 / Interaction studio"
+        title="Try the work of a learner."
       >
         <p>
-          Original interactive demonstrations created for this portfolio,
-          illustrating the interaction patterns used in the project.
+          Open any image for the original Hebrew interface. The English
+          exercises alongside it are working adaptations for this portfolio.
         </p>
+        <div className="duo">
+          <Shot
+            id="loop"
+            label="Python · count up to five"
+            marks={[
+              [90, 27],
+              [87, 56],
+              [56, 72],
+              [12, 73],
+              [18, 89],
+              [70, 78],
+            ]}
+          />
+          <div>
+            <h3>Where did the last number go?</h3>
+            <p>
+              ① Read the task. ② Edit the loop. ③ Check the target. ④ Run. ⑤
+              Read the output. ⑥ Use the verdict to revise.
+            </p>
+            <Reel
+              frames={[
+                ['initial', 'Starter code'],
+                ['editing', 'Boundary changed to 4'],
+                ['running', 'Running Python in the browser'],
+                ['off', 'Output stops at 4'],
+                ['fixed', 'Corrected loop reaches 5'],
+              ]}
+            />
+          </div>
+        </div>
+        <div className="paper inset" id="python">
+          <Demo name="python" />
+        </div>
         <Demo name="play" />
       </Chapter>
       <Chapter
-        id="python"
-        label="07   /   Browser-based Python"
-        title="What happens when I press Run?"
-        theme="forest"
+        id="keyboard"
+        theme="sage"
+        label="04 / Programming literacy"
+        title="Before the first line of code."
       >
         <p>
-          Pyodide runs Python in the browser. The editor captures the learner’s
-          code, the interpreter produces output and a separate check compares it
-          with the target. Different solutions can print the same result.
+          Finding a bracket can interrupt a whole thought. I separated command
+          recall, line structure and keyboard shortcuts so learners could
+          practice each at their own pace.
         </p>
-        <div className="flow">
-          Input → Python code → Pyodide → Printed output → Expected value →
-          Feedback
+        <div className="three">
+          {[
+            ['commands', 'Commands · type a Python keyword'],
+            ['code', 'Lines · preserve spaces and indentation'],
+            ['keys', 'Symbols & shortcuts · locate Shift'],
+          ].map(([id, label]) => (
+            <Shot key={id} id={id} label={label} />
+          ))}
         </div>
-        <Demo name="python" />
-      </Chapter>
-      <Chapter
-        id="keyboard"
-        label="08   /   Programming literacy"
-        title="Learning the language of programming."
-      >
-        <div className="duo">
+        <div className="duo inset">
+          <Reel
+            frames={[
+              ['start', 'Follow the highlighted character'],
+              ['wrong', 'A mismatch appears in red'],
+              ['typed', 'The command is complete'],
+            ]}
+          />
           <div>
-            <h3>01　Python commands</h3>
-            <p>Recognize and type the words behind common operations.</p>
-            <h3>02　Code lines and indentation</h3>
-            <p>
-              Combine quotes, brackets and parentheses with line breaks and
-              indentation.
-            </p>
-            <h3>03　Shortcuts and symbols</h3>
-            <p>
-              Locate symbols and practice shortcuts. The original tracked
-              accuracy, correct characters per minute, path progress and a
-              completion streak.
-            </p>
+            <Demo name="keys" />
           </div>
-          <Demo name="keys" />
         </div>
       </Chapter>
       <Chapter
         id="movie"
-        label="09   /   Featured experience     •     Movie recommendation lab"
-        title="Teaching students how software works as a system."
-        theme="peach"
+        label="05 / Movie recommendation lab"
+        title="Follow one choice across an application."
       >
-        <p>
-          A genre starts as a choice on a page and ends as a condition in
-          Python. I used seven stations to make each handoff visible. Both the
-          original lab and this new browser simulation model Flask locally.
-        </p>
+        <div className="duo">
+          <Shot id="entry" label="Lab entrance · blank demonstration" />
+          <p className="lead">
+            A learner chooses comedy. How does that one word travel from an HTML
+            field to a list of films?
+          </p>
+        </div>
         <Demo name="movie" />
       </Chapter>
       <Chapter
-        id="feedback"
-        label="10   /   Formative assessment"
-        title="Every attempt is an opportunity to learn."
+        id="assessment"
+        label="06 / Feedback & assessment"
+        title="What did the second try reveal?"
       >
-        <p>
-          Immediate feedback gave learners a way to find a mistake, make a
-          change and experience success without waiting for an instructor. Try a
-          wrong answer to see a new example of a revision hint.
-        </p>
+        <div className="duo">
+          <Reel
+            frames={[
+              ['miss', 'First choice · incorrect'],
+              ['revise', 'Revised answer before checking'],
+              ['hit', 'Correct · continue'],
+              ['lab2', 'Next station unlocked'],
+            ]}
+          />
+          <div>
+            <h3>Progress and points answer different questions.</h3>
+            <p>
+              A correct answer opens the next station. Only the first attempt
+              earns a point. Learners can keep working through a mistake without
+              erasing it from the history.
+            </p>
+            <Shot
+              id="review"
+              label="Example history · synthetic learner, seven stations"
+            />
+          </div>
+        </div>
         <Demo name="score" />
       </Chapter>
       <Chapter
-        id="report"
-        label="11   /   Progress and reporting"
-        title="The learner decides when to share."
-        theme="sage"
-      >
-        <div className="duo">
-          <div>
-            <p>
-              The editor saved code in local browser storage. The lab separately
-              saved progress and attempt history. Its review paired responses
-              with expected answers so learners could revisit the reasoning
-              behind a score.
-            </p>
-            <p>
-              Reporting opened a prefilled Google Form for the learner to review
-              and submit manually.
-            </p>
-          </div>
-          <div className="receipt">
-            <b>Fictional review　/　01</b>
-            <pre>
-              Choice → Local save → Review{'\n\n'}Expected POST{'\n'}Attempt 1
-              GET ×{'\n'}Attempt 2 POST ✓{'\n'}First try 0 / 1
-            </pre>
-            Prefill → Learner review → Manual submission
-            <br />
-            <small>Illustration only. No data leaves this demo.</small>
-          </div>
-        </div>
-      </Chapter>
-      <Chapter
         id="technology"
-        label="12   /   Technical development"
-        title="Building the technology behind the learning experience."
+        theme="sage"
+        label="07 / Development"
+        title="What happens behind the screen?"
       >
-        <p>
-          I built the interface with HTML, CSS and JavaScript. A challenge
-          definition could point to a practice question. A dispatcher read its
-          type and passed the data to the corresponding renderer. Multi-step
-          practice could present several questions in sequence.
-        </p>
-        <div className="duo">
-          <pre>
-            {
-              '// Illustrative definition\n{\n  type: "predictOutput",\n  expression: "2 ** 3",\n  options: [6, 8],\n  correctIndex: 1\n}'
-            }
-          </pre>
-          <div className="codingRoutes">
-            {[
-              'Question data → Renderer → Response → Rule → Feedback',
-              'Editor ↔ Local draft → Pyodide → Output check',
-              'Typing set → Input comparison → Live metrics',
-              'Lab ↔ Saved attempts → Review → Google Form',
-            ].map((t) => (
-              <div key={t}>{t}</div>
-            ))}
-          </div>
-        </div>
-        <p>
-          AI assisted development. In the practice questions, predefined checks
-          select the feedback. A language model has no role in evaluating the
-          response.
-        </p>
-        <h3>Two reading directions, one task</h3>
-        <div className="duo">
-          <p>
-            The original paired Hebrew instructions with left-to-right code. In
-            this example, the prompt and expression have separate directions so
-            punctuation stays in place. The portfolio demos also offer visible
-            focus, button-based ordering and text feedback.
-          </p>
-          <div className="receipt">
-            <p lang="he" dir="rtl">
-              מה יודפס על המסך?
-            </p>
-            <code dir="ltr">print("Ticket", 2 + 3)</code>
-          </div>
-        </div>
-      </Chapter>
-      <Chapter
-        id="improve"
-        label="13   /   Continuous improvement"
-        title="Practice shaped the next revision."
-        theme="yellow"
-      >
-        <div className="three">
-          {[
-            'Learn from student and instructor feedback during use.',
-            'Identify friction, refine the interface and clarify feedback.',
-            'Fix technical issues, add formats and exercises, then return to practice.',
-          ].map((t, i) => (
-            <div key={t}>
-              <svg
-                viewBox="0 0 320 164"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                fill="var(--paper)"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                {i === 0 ? (
-                  <g transform="rotate(-6 150 80)">
-                    <path d="M50 26h130v80H96l-25 18v-18H50Z" fill="#b9d0b4" />
-                    <path d="M70 49h80M70 66h60" />
-                    <path d="M132 59h130v68h-19v17l-24-17h-87Z" />
-                    <path d="M152 83h85M152 102h45" />
-                  </g>
-                ) : i === 1 ? (
-                  <g>
-                    <rect x="40" y="25" width="214" height="115" rx="7" />
-                    <path d="M40 48h214M62 69h120M62 84h70" />
-                    <rect
-                      x="62"
-                      y="101"
-                      width="72"
-                      height="21"
-                      fill="#b9d0b4"
-                    />
-                    <path d="M195 74h81v36h-58l-15 15v-15h-8Z" fill="#ffbc90" />
-                    <text
-                      x="210"
-                      y="99"
-                      fill="currentColor"
-                      stroke="none"
-                      fontFamily="monospace"
-                    >
-                      Hint
-                    </text>
-                  </g>
-                ) : (
-                  <g>
-                    <rect
-                      x="61"
-                      y="24"
-                      width="187"
-                      height="112"
-                      rx="8"
-                      fill="#243029"
-                    />
-                    <path
-                      d="M125 60l-24 20 24 20m58-40 24 20-24 20m-20-52-18 64"
-                      stroke="white"
-                      fill="none"
-                    />
-                    <circle cx="238" cy="110" r="33" fill="#b9d0b4" />
-                    <path d="m223 110 10 9 20-22" strokeWidth="5" fill="none" />
-                  </g>
-                )}
-                <path d="M280 48q26 0 26 26v9l-7-9m7 9 7-9" fill="none" />
-              </svg>
-              {t}
-            </div>
-          ))}
-        </div>
+        <Stack />
       </Chapter>
       <Chapter
         id="impact"
-        label="14   /   In use"
-        title="Observed Project Impact"
         theme="forest"
+        label="08 / Classroom use"
+        title="Practice shaped by feedback."
       >
-        <div className="codingRoutes">
+        <p>
+          I took the project from identifying needs through exercise design,
+          interface development, testing, rollout and ongoing maintenance.
+        </p>
+        <div className="three">
           {[
-            'Greater independence and less reliance on instructors',
-            'Improved typing and problem-solving skills',
-            'Positive feedback from students and instructors',
-          ].map((t) => (
-            <h3 key={t}>{t}</h3>
+            'Listen|Students and instructors described where practice stalled.',
+            'Revise|I added exercises and interaction types, clarified feedback and fixed usability issues.',
+            'Return to practice|I brought changes back to learners and used their responses to guide the next revision.',
+          ].map((s, i) => (
+            <div key={s}>
+              <Detail
+                id={['wrong', 'blocks', 'fixed'][i]}
+                x={[50, 89, 97][i]}
+                y={[65, 55, 58][i]}
+              />
+              <h3>
+                0{i + 1}　{s.split('|')[0]}
+              </h3>
+              {s.split('|')[1]}
+            </div>
           ))}
         </div>
-        <p>
-          These observations draw on my experience and verbal and written
-          feedback during use. Historical quantitative data and the original
-          feedback records are no longer available. The findings are
-          qualitative.
+        <h3>What I observed</h3>
+        <p className="lead">
+          In class, I saw learners work more independently and ask for less
+          help. I noticed progress in typing and problem solving. Students and
+          instructors shared positive feedback in conversation and in writing.
         </p>
+        <small>
+          These outcomes reflect observations and feedback gathered during the
+          project's use. Historical quantitative records are no longer
+          available, so the outcomes are presented qualitatively rather than as
+          measured performance improvements.
+        </small>
       </Chapter>
       <Chapter
         id="related"
-        label="15   /   Reflection"
+        label="09   /   Reflection"
         title="Start with the skill."
       >
         <p>
