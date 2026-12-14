@@ -18,28 +18,115 @@
 .module:nth-of-type(even) .capture { order:-1; }
 .capture { padding: 6%; }
 .capture img { box-shadow:0 8px 24px #2222; }
-.module details,.module fieldset { margin-top:20px; }
-.module summary { font-weight:700; cursor:pointer; }
-.module fieldset { border:1px solid var(--rule); padding:14px; }
-.module legend,.module label { font-size:.88rem; }
-.module label { display:inline-block; margin-right:12px; }
-.module input[type=text] { display:block; max-width:100%; width:32ch; padding:8px; font:inherit; }
-.module output { display:block; font-weight:bold; margin-top:10px; overflow-wrap:anywhere; }
-.curriculum .user-flow { grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); }
-.curriculum .user-flow li { overflow-wrap:anywhere; }
-.curriculum dl { display:grid; grid-template-columns:1fr 1fr; gap:10px 40px; margin:30px 0 64px; }
-.curriculum dl div { padding:16px 0; border-top:1px solid var(--rule); }
-.curriculum dt { font-weight:750; }
-.curriculum dd { color:var(--muted); margin:6px 0; }
-#teaching .user-flow { margin:26px 0 54px; }
-#teaching small { display:block; margin-top:26px; }
-@media(max-width:940px) {
- .curriculum nav { grid-template-columns:1fr 1fr; }
- .module,.curriculum dl,.curriculum .user-flow { grid-template-columns: minmax(0,1fr); }
- .module:nth-of-type(even) .capture { order:0; }
- .curriculum .user-flow svg { rotate:90deg; }
- .curriculum nav strong { margin-top:10px; }
- .cover-teen-software-development .cover-layer { width:52%; }
- .cover-teen-software-development .cover-layer-2 { left:24%; }
- .case-hero-teen-software-development .cover-composition { aspect-ratio:1.55; }
+.case-hero-teen-software-development .case-subtitle{max-width:74ch;font:500 clamp(17px,1.5vw,23px)/1.54 var(--body);letter-spacing:-.02em}
+.year-stats{display:grid;grid-template-columns:repeat(6,1fr);margin:36px 0;border-block:1px solid var(--rule)}
+.year-stats div{display:flex;flex-direction:column-reverse;padding:20px 0;justify-content:end}
+.year-stats dt,.curriculum small,.capture figcaption{color:var(--muted);font-size:.84rem}
+.year-stats dd{font:750 clamp(22px,2.45vw,40px) var(--heading);letter-spacing:-.05em}
+.curriculum{padding:0}
+.curriculum :is(.lab,.lesson,.module>a){grid-column:1/-1}
+.curriculum p+p{margin-top:14px}
+.curriculum .eco{padding-top:22px;border:0}
+.eco h2{max-width:27ch}
+.blueprint,.delivery,.resources,.challenge,.lesson ol,.network,.scoring,.classifier,.voice{display:grid;gap:24px}
+.blueprint,.lesson ol{grid-template-columns:repeat(3,minmax(0,1fr));margin:32px 0}
+.blueprint>div{padding:24px 0;border-block:1px solid var(--rule)}
+.blueprint svg,.delivery svg{color:var(--green);width:32px;height:32px}
+.blueprint h3,.resources h3,.lab h3{margin:12px 0;font-size:1.3rem;line-height:1.25}
+.resources{grid-template-columns:repeat(4,1fr);gap:2vw;padding-bottom:32px}
+.resources details{padding:12px 0;border-bottom:1px solid var(--rule);font-size:.92rem}
+.resources summary{font-weight:620}
+.resources p{padding-block:10px;color:var(--muted)}
+.delivery{background:var(--sage);padding:clamp(20px,3vw,46px);grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;font-size:.94rem}
+.delivery strong{display:block;font:750 clamp(20px,1.8vw,30px) var(--heading);letter-spacing:-.04em;margin:8px 0}
+.delivery>svg{rotate:-90deg}
+.delivery p+p{margin-top:0}
+.steps{display:flex;gap:4px;margin-top:auto;padding-top:18px}
+.steps i{height:9px;width:17%;border:1px solid #22251f88}
+.curriculum nav a{display:flex;flex-direction:column;align-items:stretch}
+.curriculum nav svg{margin-bottom:10px}
+.curriculum nav strong{margin-top:8px}
+.capture{padding:4%}
+.capture .image-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.capture figure:first-child{grid-column:1/-1}
+.capture figure:nth-child(2):last-child{grid-column:1/-1;width:70%}
+.capture figcaption{font-size:.78rem;color:var(--ink);padding-top:5px}
+.capture img{max-height:370px;object-fit:contain}
+.capture figure:not(:first-child) img{max-height:165px}
+.capture .lightbox img{max-height:75vh}
+.lab,.lesson{padding:clamp(18px,3vw,44px);background:#eeede5;min-width:0}
+.lab>*{min-width:0}
+.lab label{display:grid;gap:5px;font-weight:650;font-size:.9rem;margin-top:12px}
+.lab :is(input,select,button){font:inherit;padding:10px;border:1px solid #74786f;background:white;color:var(--ink);min-width:0;max-width:100%;border-radius:4px}
+.lab button{background:var(--ink);color:white;padding:10px 16px;font-size:.9rem;margin-top:10px}
+.lab button:hover,.lab button[aria-pressed=true]{background:var(--green);text-decoration:underline}
+.lab output,.lab code{display:block;overflow-wrap:anywhere;padding:12px 0;font-weight:650}
+.lesson>h3{font-size:clamp(24px,3vw,42px);letter-spacing:-.04em;line-height:1.13;margin-top:12px}
+.lesson ol{list-style:none;padding:0;counter-reset:step}
+.lesson li,.challenge p{border-top:1px solid #bcbcb2;padding-top:14px}
+.lesson li:before{counter-increment:step;content:'0' counter(step) ' / ';font-weight:700;color:var(--green)}
+.lesson b{display:block;margin-bottom:6px}
+.lesson li b{display:inline}
+.lesson li b:after{content:'';display:block;height:6px}
+.scoring,.challenge,.voice,.classifier{grid-template-columns:1fr 1fr;align-items:center}
+.challenge{align-items:start;margin-top:28px}
+.challenge p+p{margin-top:0}
+.scoring{background:#fffcf6;gap:6%}
+.rank{padding:10px 0}
+.rank meter{width:100%;accent-color:var(--green)}
+.rank:first-of-type+div strong{font-size:1.2rem}
+.books form{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.books label{flex:1 1 150px;min-width:0}
+.books code{padding:14px;background:#254735;color:white;margin:24px 0 8px}
+.books table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed;font-size:.9rem}
+.books th,.books td{padding:10px 5px;border-bottom:1px solid #bcbcb2;overflow-wrap:anywhere}
+.books th:first-child{width:12%}.books th:last-child{width:20%}
+.weather{background:#dfedf5}
+.network{grid-template-columns:1fr .9fr 1fr .9fr 1fr;margin:26px 0;align-items:center;font-size:.9rem}
+.network div{min-width:0}
+.network code{font-size:.8rem}
+.network svg{color:#295674}
+.weather button{margin-right:8px}
+.return-path{padding:15px;border:1px dashed #48708f}
+.voice{background:#101e30;color:#f6fbff}
+.voice .eyebrow,.voice svg{color:#89edf5}
+.voice audio{display:block;width:100%;margin:12px 0}
+.voice ol{padding-left:20px}
+.classifier{background:#eeeaf7}
+.classifier button{margin-right:6px}
+.word{display:flex;align-items:center;gap:9px}
+.word span{height:10px;background:#69558c}
+.tree,.tree ul{list-style:none;padding:0}
+.tree ul{margin-left:12px;padding-left:14px;border-left:1px solid #a598bf}
+.tree span{display:inline-block;padding:4px 9px;font-size:.9rem;margin-top:4px}
+.tree .hit{background:#413360;color:white;font-weight:bold}
+.curriculum #teaching{background:var(--ink);color:var(--paper);padding:clamp(24px,4vw,64px)}
+#teaching .eyebrow,#teaching small{color:var(--sage)}
+#teaching small{display:block;margin-top:22px}
+.case-body-teen-software-development{padding-bottom:36px}
+@media(max-width:980px){
+ .year-stats{grid-template-columns:repeat(3,1fr)}
+ .resources,.curriculum nav{grid-template-columns:1fr 1fr}
+ .curriculum .module,.network,.delivery{grid-template-columns:minmax(0,1fr)}
+ .network,.delivery{gap:12px}
+ .network div:nth-child(even){display:flex;gap:15px;align-items:center}
+ .network div:nth-child(even) svg{rotate:90deg;flex:none}
+ .delivery>svg{rotate:0deg}
+ .capture figure:nth-child(2):last-child{width:85%}
+}
+@media(max-width:700px){
+ .year-stats{grid-template-columns:1fr 1fr;margin:22px 0}
+ .year-stats div{padding:10px 0}
+ .curriculum nav{margin:20px 0}
+ .curriculum nav strong{font-size:1rem}
+ .curriculum nav a:last-child{grid-column:1/-1}
+ .blueprint,.lesson ol,.resources,.challenge,.scoring,.classifier,.voice{grid-template-columns:minmax(0,1fr);gap:16px}
+ .blueprint>div{padding:12px 0;border-bottom:0}
+ .module{gap:20px}
+ .lab input{font-size:16px}
+ .case-hero-teen-software-development .cover-composition{aspect-ratio:1.7}
+ .cover-teen-software-development .cover-layer{width:51%}
+ .cover-teen-software-development .cover-layer-2{left:24%}
+ .tree ul{margin-left:3px;padding-left:8px}
+ .tree span{font-size:.79rem}
 }
