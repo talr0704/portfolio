@@ -36,6 +36,15 @@ export function Explorer({ kind }: { kind: 'sources' | 'cycle' | 'support' }) {
   const [i, set] = useState(0)
   const items =
     kind === 'cycle' ? cycle : kind === 'sources' ? evidence : scenes
+  const response = [
+    'Troubleshooting documentation',
+    'Individual coaching or teaching rehearsal',
+    'Recorded demonstrations',
+    'Visual lesson plans',
+    'Educational infographics',
+    'Review alongside classroom observations',
+    'Instructor checklists',
+  ]
   const names =
     kind === 'cycle'
       ? ['Instructor activity', 'Purpose', 'Resources', 'Competency']
@@ -63,9 +72,31 @@ export function Explorer({ kind }: { kind: 'sources' | 'cycle' | 'support' }) {
             <span>
               0{j + 1} · {s}
             </span>
+            {kind === 'cycle' && <small>{items[j][1]}</small>}
+            {kind === 'sources' && (
+              <i>
+                {
+                  [
+                    'Missing step?',
+                    'Code or delivery?',
+                    'From talk to task',
+                    'Find the next cue',
+                    'Make it concrete',
+                    'Check context',
+                    'Shared preparation',
+                  ][j]
+                }
+              </i>
+            )}
           </button>
         ))}
       </div>
+      {kind === 'sources' && (
+        <small>
+          Illustrative evidence wall · reconstructed notes and possible
+          responses, with no original records or quotations.
+        </small>
+      )}
       {kind === 'support' && (
         <div className="coaching" key={i}>
           <Room n={i === 1 ? 1 : 0} />
@@ -74,19 +105,40 @@ export function Explorer({ kind }: { kind: 'sources' | 'cycle' | 'support' }) {
       )}
       <div aria-live="polite" className="interpret">
         <div key={i}>
-          <p className="eyebrow">
-            {kind === 'sources'
-              ? 'From evidence to a design choice'
-              : kind === 'cycle'
-                ? 'Continuing development'
-                : 'Personalized guidance'}
-          </p>
-          <h3>{items[i][0]}</h3>
-          {names.map((name, j) => (
-            <p key={name}>
-              <b>{name}</b> {items[i][j + 1]}
+          {kind !== 'support' && (
+            <div className="interpretArt">
+              {kind === 'cycle' ? (
+                <Room n={[0, 0, 1, 2, 2, 1][i]} />
+              ) : (
+                <Sample n={[6, 4, 2, 1, 3, 7, 7][i]} />
+              )}
+            </div>
+          )}
+          <div>
+            <p className="eyebrow">
+              {kind === 'sources'
+                ? 'From evidence to a design choice'
+                : kind === 'cycle'
+                  ? 'Continuing development'
+                  : 'Personalized guidance'}
             </p>
-          ))}
+            <h3>{items[i][0]}</h3>
+            {names.map((name, j) => (
+              <p key={name}>
+                <b>{name}</b> {items[i][j + 1]}
+              </p>
+            ))}
+            {kind === 'sources' && (
+              <p>
+                <b>Training response</b> {response[i]}
+              </p>
+            )}
+            {kind === 'cycle' && (
+              <button className="inklink" onClick={() => set((i + 1) % 6)}>
+                Next · {cycle[(i + 1) % 6][0]} →
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>
@@ -204,11 +256,20 @@ const views = [
     ],
   },
 ]
-function Annotated({ i, marked = true }: { i: number; marked?: boolean }) {
+function Annotated({
+  i,
+  marked = true,
+  active = -1,
+}: {
+  i: number
+  marked?: boolean
+  active?: number
+}) {
   const v = views[i]
   return (
     <span className={'evidenceImage shot' + i}>
       <img
+        loading="lazy"
         src={assetUrl('instructor-dino/' + v.file + '.png')}
         alt={v.alt}
         width={v.width}
@@ -228,15 +289,24 @@ function Annotated({ i, marked = true }: { i: number; marked?: boolean }) {
                 y1={y}
                 x2={a}
                 y2={b}
-                stroke="#263b30"
+                stroke={j === active ? '#a03d1d' : '#263b30'}
                 strokeWidth="1.4"
                 vectorEffect="non-scaling-stroke"
               />
             ))}
           </svg>
+          {active >= 0 && (
+            <span
+              className="locator"
+              style={{
+                left: v.marks[active][0] + '%',
+                top: v.marks[active][1] + '%',
+              }}
+            />
+          )}
           {v.marks.map(([, , a, b], j) => (
             <span
-              className="pin"
+              className={j === active ? 'pin selected' : 'pin'}
               data-index={j + 1}
               aria-hidden="true"
               key={j}
@@ -252,6 +322,7 @@ export function Platform() {
   const [i, set] = useState(0),
     [zoom, resize] = useState(false),
     [marked, mark] = useState(true)
+  const [step, focus] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null)
   const v = views[i]
   return (
@@ -260,43 +331,109 @@ export function Platform() {
         label="Instructor activity"
         labels={views.map((x) => x.name)}
         value={i}
-        onChange={set}
+        onChange={(j) => {
+          set(j)
+          focus(0)
+        }}
       />
-      <div className="mp-layout">
-        <div aria-live="polite">
-          <small>
-            0{i + 1} / {v.name}
-          </small>
-          <h3>{v.heading}</h3>
-          <ol>
-            {v.steps.map(([title, body], j) => (
-              <li
-                key={title}
-                className={j >= v.marks.length ? 'suggestion' : ''}
-              >
-                <strong>{title}</strong>
-                {body}
-              </li>
-            ))}
-          </ol>
-        </div>
+      <div className={'walk walk' + i} key={i}>
         <figure>
           <button
             className="mp-open"
             onClick={() => dialog.current?.showModal()}
             aria-label={'Expand ' + v.name + ' screenshot'}
           >
-            <Annotated i={i} />
-            <u>
-              Expand {v.name} screenshot <span aria-hidden="true">↗</span>
-            </u>
+            <Annotated i={i} active={Math.min(step, v.marks.length - 1)} />
+            <u>Expand {v.name} screenshot +</u>
           </button>
           <figcaption>{v.caption}</figcaption>
-          <p className="mp-goal">
-            <strong>Learning goal</strong>
+        </figure>
+        <div className="walkText">
+          <h3>{v.heading}</h3>
+          <p>
+            <b>Learning goal　</b>
             {v.purpose}
           </p>
-        </figure>
+          <div className="walkChoices">
+            {v.steps.map(([title], j) => (
+              <button
+                key={title}
+                aria-pressed={j === step}
+                onClick={() => focus(j)}
+              >
+                {j < v.marks.length ? j + 1 : '→'}　{title}
+              </button>
+            ))}
+          </div>
+          <div className="focusNote" aria-live="polite" key={step}>
+            <div>
+              <b>{v.steps[step][0]}</b>
+              <p>{v.steps[step][1]}</p>
+              {i === 2 && (
+                <p>
+                  <b>In learner language　</b>
+                  {
+                    [
+                      'The program asked the dinosaur for something it could not find.',
+                      'The message points us to line 36. Let’s see which name the code uses there.',
+                      'The program asked for height. Where did we give the dinosaur its height?',
+                      'We saved it as high. Python looks for exactly the name we wrote.',
+                      'Use one spelling throughout, then run again and see what changes.',
+                    ][step]
+                  }
+                </p>
+              )}
+            </div>
+            {i !== 0 && (
+              <div>
+                <small>Detail from the original screen</small>
+                <div
+                  className="lens"
+                  aria-hidden="true"
+                  style={{
+                    backgroundImage:
+                      'url(' +
+                      assetUrl('instructor-dino/' + v.file + '.png') +
+                      ')',
+                    backgroundSize:
+                      i === 2 && step === 0 ? '320% auto' : '225% auto',
+                    backgroundPosition: (i === 1
+                      ? ['0% 77%', '0% 33%', '0% 49%', '0% 56%', '62% 23%']
+                      : ['75% 85%', '100% 75%', '3% 78%', '0% 56%', '0% 56%'])[
+                      step
+                    ],
+                  }}
+                />
+                {i === 2 && (
+                  <code>
+                    {
+                      [
+                        'AttributeError · height · line 36',
+                        'שגיאת מאפיין (שורה 36)',
+                        '36　dino.height',
+                        '32　dino.high = 64',
+                        'Proposed　dino.height = 64',
+                      ][step]
+                    }
+                  </code>
+                )}
+              </div>
+            )}
+          </div>
+          <button
+            className="inklink"
+            disabled={!step}
+            onClick={() => focus(step - 1)}
+          >
+            ← Back
+          </button>
+          <button
+            className="inklink"
+            onClick={() => focus((step + 1) % v.steps.length)}
+          >
+            {step === v.steps.length - 1 ? 'Start again' : 'Next step →'}
+          </button>
+        </div>
       </div>
       <dialog
         ref={dialog}
@@ -388,6 +525,7 @@ export function Loop() {
               }}
             />
           </label>
+          <div className="editorTitle">Python　/　greetings.py</div>
           <pre>
             <code>
               <span className={!body ? 'line' : ''}>
@@ -395,7 +533,7 @@ export function Loop() {
               </span>
               {'\n'}
               <span className={body ? 'line' : ''}>
-                {' '}
+                {'    '}
                 print(<em>"Hello!"</em>)
               </span>
             </code>
@@ -435,7 +573,19 @@ export function Loop() {
               role="img"
             >
               {Array.from({ length: n }, (_, i) => (
-                <Biscuit key={i} filled={i < step} />
+                <div key={i} className={step === i + 1 ? 'serving' : ''}>
+                  <Biscuit variation={i} filled={i < step} />
+                  <small>i = {i}</small>
+                </div>
+              ))}
+            </div>
+          )}
+          {mode === 0 && (
+            <div className="indices">
+              {Array.from({ length: n }, (_, i) => (
+                <code key={i} className={step === i + 1 ? 'liveIndex' : ''}>
+                  i = {i}
+                </code>
               ))}
             </div>
           )}
@@ -443,15 +593,39 @@ export function Loop() {
             <b>Output</b>
           </p>
           <div className="prints" aria-live="polite">
+            {!step && <small>Run the loop to reveal each greeting.</small>}
             {Array.from({ length: step }, (_, i) => (
               <code key={i}>Hello!</code>
             ))}
           </div>
         </div>
       </div>
+      <div className="repeatMap">
+        <h3>What repeats?</h3>
+        <div key={step + '-' + n}>
+          <span>
+            <b>Action</b>One cookie per plate
+          </span>
+          <span>
+            <b>Count</b>
+            {n} plates
+          </span>
+          <span>
+            <b>Python</b>
+            <code>range({n})</code>
+          </span>
+          <span>
+            <b>Output</b>
+            {step} of {n} greetings
+          </span>
+        </div>
+      </div>
       {mode === 2 && (
         <div className="lesson-demo">
-          <Sample n={3} />
+          <div>
+            <Sample n={3} />
+            <small>Teaching example · three turns</small>
+          </div>
           <ol>
             {[
               'Set out ' + n + ' plates.',
@@ -510,6 +684,22 @@ const criteria = [
 ]
 export function Assessment() {
   const [scores, set] = useState([4, 2, 3, 4, 3])
+  const [index, inspect] = useState(1)
+  const observations = [
+    'Traces 0, 1, 2 and predicts three greetings.',
+    'Introduces “iteration” before showing what repeats.',
+    'Moves from the plates to the loop without pausing to connect them.',
+    'Places a cookie on each plate to model the repeated action.',
+    'Asks whether the learner understands but leaves the prediction to the end.',
+  ]
+  const focus = [
+    'Technical knowledge',
+    'Teaching performance',
+    'Teaching performance',
+    'Practical application',
+    'Teaching performance',
+  ]
+  const level = scores[index]
   return (
     <div className="rubric">
       <div>
@@ -521,6 +711,27 @@ export function Assessment() {
           Rate each behavior from 1 (needs guidance) to 5 (independent). Use the
           profile to plan another rehearsal.
         </p>
+        <div className="observation" key={index} aria-live="polite">
+          <small>Hypothetical observation · {focus[index]}</small>
+          <h3>{criteria[index]}</h3>
+          {index === 0 ? (
+            <pre>{'for i in range(3):\n    print("Hello!")'}</pre>
+          ) : index === 3 ? (
+            <Sample n={3} />
+          ) : (
+            <Room n={index === 4 ? 2 : 1} />
+          )}
+          <p>{observations[index]}</p>
+          <b>Professional feedback · {level}/5</b>
+          <p>
+            {level < 3
+              ? 'Rehearse with guidance. '
+              : level === 3
+                ? 'Try this again with one prompt. '
+                : 'Repeat independently with a new example. '}
+            {tips[index]}
+          </p>
+        </div>
         <output>
           <strong>{scores.reduce((x, y) => x + y)} / 25</strong>
           <b>Strengths</b>
@@ -534,12 +745,39 @@ export function Assessment() {
       </div>
       <div>
         {criteria.map((c, i) => (
-          <label key={c}>
+          <div
+            key={c}
+            className={index === i ? 'criterion observed' : 'criterion'}
+          >
+            <button
+              type="button"
+              aria-label={'Inspect ' + c}
+              aria-pressed={index === i}
+              onClick={(e) => {
+                e.preventDefault()
+                inspect(i)
+              }}
+            >
+              Inspect
+            </button>
             {c}
             <span>{scores[i]} / 5</span>
             <small>{tips[i]}</small>
+            {index === i && (
+              <p className="mobileFeedback">
+                {observations[i]}{' '}
+                <b>
+                  {level < 3
+                    ? 'Needs guidance'
+                    : level === 3
+                      ? 'With prompting'
+                      : 'Independent practice'}
+                </b>
+              </p>
+            )}
             <input
               aria-label={c}
+              onFocus={() => inspect(i)}
               type="range"
               min="1"
               max="5"
@@ -548,8 +786,17 @@ export function Assessment() {
                 set(scores.map((s, j) => (j === i ? +e.target.value : s)))
               }
             />
-          </label>
+          </div>
         ))}
+        <button
+          className="inklink"
+          onClick={() => {
+            set([4, 2, 3, 4, 3])
+            inspect(1)
+          }}
+        >
+          Reset profile
+        </button>
       </div>
     </div>
   )

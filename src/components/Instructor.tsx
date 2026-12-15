@@ -1,3 +1,4 @@
+import { Guide, Overview, Situations, Workspace } from './InstructorPath'
 import { Link } from 'react-router-dom'
 import { type Project, publishedProjects } from '../data/projects'
 import { skills } from '../data/instructor'
@@ -11,7 +12,6 @@ import {
   Network,
   Transformation,
   Revision,
-  Sample,
   Principle,
   Seminar,
   Outcome,
@@ -31,6 +31,7 @@ function Rows({ items }: { items: string[][] }) {
 export default function Instructor({ project }: { project: Project }) {
   return (
     <article className="enable shell">
+      <Guide />
       <section id="scope">
         <Link className="text-link" to="/work">
           ← All work
@@ -40,39 +41,14 @@ export default function Instructor({ project }: { project: Project }) {
             <p className="eyebrow">MindPlay · Learning &amp; Development</p>
             <h1>{project.title}</h1>
           </div>
-          <p>{project.description}</p>
+          <div className="intro">
+            <em>From knowing the code to knowing how to teach it.</em>
+            <p>{project.description}</p>
+            <a href="#demo">Try the teaching example ↓</a>
+          </div>
         </div>
         <Studio />
-        <dl className="metrics">
-          {[
-            ['21–30', 'Instructors trained'],
-            ['8', 'Resource types'],
-            ['7', 'Evidence sources'],
-            ['6', 'Assessment methods'],
-            ['Continuous', 'Training model'],
-            ['End-to-end', 'Ownership'],
-          ].map(([n, k]) => (
-            <div key={k}>
-              <dt>{k}</dt>
-              <dd>{n}</dd>
-            </div>
-          ))}
-        </dl>
-        <nav aria-label="Explore the case study">
-          {[
-            ['context', 'Challenge'],
-            ['analysis', 'Research'],
-            ['lifecycle', 'Program'],
-            ['platform', 'MindPlay Code'],
-            ['demo', 'Try a lesson'],
-            ['assessment', 'Assessment'],
-            ['impact', 'Impact'],
-          ].map(([id, label]) => (
-            <a key={id} href={'#' + id}>
-              {label}
-            </a>
-          ))}
-        </nav>
+        <Overview />
       </section>
       <section id="context">
         <p className="eyebrow">01 / The challenge</p>
@@ -106,38 +82,7 @@ export default function Instructor({ project }: { project: Project }) {
           I grouped the intended capabilities here by what an instructor needs
           to do. Each method gives a different kind of practice.
         </p>
-        <div className="routes">
-          {[
-            [
-              'Technical competence',
-              'Solve the task',
-              'Self-paced examples and coding exercises',
-              'Identify errors and fix them independently.',
-            ],
-            [
-              'Instructional competence',
-              'Explain the idea',
-              'Replay a demonstration and rehearse in a group',
-              'Use a familiar example, guide practice and check understanding.',
-            ],
-            [
-              'Professional readiness',
-              'Lead a class',
-              'Prepare individually, teach under supervision and receive feedback',
-              'Use the tools independently and recognize when more practice is needed.',
-            ],
-          ].map(([title, a, b, c], i) => (
-            <div key={title}>
-              <span aria-hidden="true">0{i + 1}</span>
-              <div>
-                <small>{title}</small>
-                <h3>{a}</h3>
-                <p>{b}.</p>
-                <b>{c}</b>
-              </div>
-            </div>
-          ))}
-        </div>
+        <Situations />
       </section>
       <section id="lifecycle">
         <h2>Support continued after the first class.</h2>
@@ -151,8 +96,9 @@ export default function Instructor({ project }: { project: Project }) {
         <p className="eyebrow">04 / Knowledge management</p>
         <h2>Eight resources for different moments of need</h2>
         <p>
-          Select a resource to enlarge it. I created these examples for the
-          portfolio to illustrate the materials I developed.
+          I developed resources instructors could use before, during and after
+          class. These portfolio reconstructions illustrate their purpose. The
+          original internal materials remain private.
         </p>
         <Desk />
       </section>
@@ -162,37 +108,7 @@ export default function Instructor({ project }: { project: Project }) {
           I used these tools for distinct learning activities. The connections
           here describe the instructor’s experience.
         </p>
-        <div className="duo">
-          <div className="workbench paper">
-            <div>
-              <Sample n={0} />
-              <Sample n={1} />
-              <Seminar />
-            </div>
-            <Sample n={4} />
-            <b>MindPlay Code · Practice before teaching</b>
-          </div>
-          <Rows
-            items={[
-              [
-                'Google Slides',
-                'Visual explanations for training and independent review.',
-              ],
-              [
-                'Google Docs',
-                'Written lesson guidance, templates and reference material for preparation.',
-              ],
-              [
-                'Zoom',
-                'Individual coaching, group sessions and feedback on teaching practice.',
-              ],
-              [
-                'MindPlay Code',
-                'The digital coding environment I developed for practice, classroom delivery and ongoing learning.',
-              ],
-            ]}
-          />
-        </div>
+        <Workspace />
       </section>
       <section id="platform">
         <p className="eyebrow">05 / MindPlay Code</p>
@@ -216,11 +132,12 @@ export default function Instructor({ project }: { project: Project }) {
       <section id="demo">
         <p className="eyebrow">06 / Try the learning experience</p>
         <h2>From Technical Knowledge to Teachable Content</h2>
-        <p>Original portfolio-specific instructional demonstration.</p>
         <p>
-          Explore one Python loop through code, a familiar visual model and a
-          teaching sequence. The simulation traces this fixed example locally.
+          I chose cookies and plates because the learner can see both the action
+          and the number of times it happens. That gives the instructor a way to
+          introduce repetition before naming the syntax.
         </p>
+        <p>This portfolio demonstration traces a fixed example locally.</p>
         <Loop />
       </section>
       <section id="assessment">
@@ -271,6 +188,16 @@ export default function Instructor({ project }: { project: Project }) {
       <section id="impact">
         <p className="eyebrow">08 / Observed and reported changes</p>
         <h2>Observed Project Impact</h2>
+        <div className="impactLead">
+          <strong>21–30 instructors</strong>
+          <p>
+            I connected preparation, coding practice and supervised teaching
+            with a library instructors could revisit. The aim was to give them a
+            consistent place to start and a way to keep developing after their
+            first class.
+          </p>
+        </div>
+        <h3>What I observed and heard</h3>
         <div className="outcomes">
           <Outcome />
           <Rows
@@ -324,6 +251,11 @@ export default function Instructor({ project }: { project: Project }) {
       </section>
       <section id="skills">
         <h2>What I owned, end to end</h2>
+        <p className="reflection">
+          My takeaway was to plan for the moment an instructor gets stuck in
+          class. A replayable example, a clear guide and feedback on a rehearsal
+          each answer a different question.
+        </p>
         <Rows items={skills} />
       </section>
       <section id="related">
@@ -345,7 +277,7 @@ export default function Instructor({ project }: { project: Project }) {
                     ? 'Curriculum development & instructional design'
                     : 'Learning technologies & software development'}
                 </p>
-                <h3>{p.title} ↗</h3>
+                <h3>{p.title} →</h3>
                 {i
                   ? 'Explore the projects instructors helped teenagers build.'
                   : 'See the workspace instructors used for rehearsal and debugging.'}

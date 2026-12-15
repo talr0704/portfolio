@@ -124,6 +124,13 @@ export function InstructorFigure({
       <path d="M-16 35L-13-2L6 5L5 32L22 44L-22 56Z" fill={skin} />
       <path d="M-12 1L7 11L5 25Q-9 22-12 1" fill="#bc7150" />
       <g className="breath">
+        {stand && (
+          <g className="caseDetail" display="none">
+            <path fill={coat} d="M22 43Q44 39 42 83L49 123L30 126L17 73Z" />
+            <path d="M33 125L47 122L51 144L44 155L38 150L36 140Z" fill={skin} />
+            <path d="M30 125L50 122" stroke={pale} strokeWidth="7" />
+          </g>
+        )}
         <path
           fill={coat}
           d="M-15 25Q-3 34 7 26L28 40Q38 48 35 64Q46 83 33 98L39 138Q10 149-43 137L-38 93Q-61 51-33 36Z"
@@ -159,6 +166,14 @@ export function InstructorFigure({
             <path
               d="M-15-3Q-10-28 12-18L63-15L60 16Q-16 28-15-3Z"
               fill={coat}
+            />
+            <path
+              className="caseDetail"
+              display="none"
+              d="M94-12L122-29M137-33l-7 4"
+              stroke="#a95e3e"
+              strokeLinecap="round"
+              fill="none"
             />
             <path d="M48-16l-3 31m6-14-2 14" stroke={pine} opacity=".3" />
             <path d="M56-16h10l-3 32h-10Z" fill={pale} />
@@ -211,7 +226,14 @@ function DeskTop() {
       <path fill="#916549" d="M54 232H85L68 301H54ZM324 232H345L356 301H342Z" />
       <path fill="#d9b48a" d="M48 201H344L379 231H25Z" />
       <path fill={wood} d="M25 231H379V242H25Z" />
-      <path d="M49 235h110m121 3h78" stroke="#916549" />
+      <path d="M49 235h110m121 3h78M57 243h24m245 0h17" stroke="#916549" />
+      <path
+        d="M46 205h167q20 0 32 4h87M38 219h45q28 0 43 5h220M30 230h343"
+        stroke="#f4d0a4"
+        fill="none"
+        opacity=".75"
+      />
+      <path d="M25 241H379" stroke="#795638" strokeWidth="2" />
     </g>
   )
 }
@@ -260,6 +282,14 @@ export function Monitor({ teach = false }: { teach?: boolean }) {
       <path d="M89 118H120L125 149H150V155H54V149H83Z" fill="#687466" />
       <rect width="203" height="132" rx="8" y="4" fill="#879286" />
       <rect width="203" height="132" rx="8" fill={ink} />
+      <path
+        d="M6 119V10Q6 5 12 5H192M80 150H134"
+        stroke="#d6e3cf"
+        opacity=".3"
+        fill="none"
+      />
+      <circle cx="190" cy="126" r="2" fill="#b4cd86" />
+      <path d="M41 11H93M99 11H130" stroke="#6a8277" strokeWidth="2" />
       <path
         stroke="#74897b"
         strokeDasharray="4 3"
@@ -366,6 +396,13 @@ export function Room({ n }: { n: number }) {
       {n === 0 ? (
         <>
           <Shelf />
+          <path fill="#fff4c4" d="M110 55a16 16 0 1 0 32 0a16 16 0 1 0-32 0" />
+          <path
+            fill="#658570"
+            d="M46 155Q16 140 13 109Q41 114 49 148Q39 110 61 98Q69 118 53 145Q68 121 80 127Q77 144 52 155"
+          />
+          <path fill="#b56849" d="M33 145H65L61 168H38Z" />
+          <path d="M31 146H67" stroke="#93492e" strokeWidth="5" />
           <Chair />
           <g transform="translate(208 72) scale(.84)">
             <Monitor />
@@ -396,7 +433,12 @@ export function Room({ n }: { n: number }) {
           <g transform="translate(150 35) scale(1.12)">
             <Monitor teach />
           </g>
-          <g transform="translate(60 84) scale(.93)">
+          <g transform="translate(63 67) scale(.85)">
+            <path
+              fill="#2b332f"
+              d="M-33 250H-11L4 259Q7 266-5 266H-35ZM36 250H56L72 259Q75 266 65 266H38Z"
+            />
+            <path d="M-34 264H3M38 264H71" stroke="#b17143" strokeWidth="4" />
             <InstructorFigure pose="teach" />
           </g>
           <g transform="translate(89 17) scale(.85 1)">
@@ -411,6 +453,15 @@ export function Room({ n }: { n: number }) {
       ) : (
         <>
           <path fill={wood} d="M90 64h228v6H90Z" />
+          <path fill="#624524" opacity=".2" d="M90 70H318L309 76H96Z" />
+          <path
+            fill="#fff8ee"
+            d="M163 14H211V64H163Z"
+            stroke="#926444"
+            strokeWidth="4"
+          />
+          <path fill="#9eb295" d="M168 58L184 32L199 50L206 44V58Z" />
+          <circle cx="197" cy="28" r="6" fill={gold} />
           <g transform="translate(115 55)">
             <Books />
           </g>
@@ -484,6 +535,35 @@ export function Studio() {
     <Motion>
       <div className={'faculty ' + (paused ? 'paused' : '')}>
         <div className="frieze">
+          <svg
+            className="longroom"
+            viewBox="0 0 1200 355"
+            aria-hidden="true"
+            preserveAspectRatio="none"
+          >
+            <path
+              fill="#e1e6d5"
+              d="M0 355V136Q0 68 90 68H356Q406 68 427 37Q449 0 513 0H690Q751 0 773 37Q794 68 844 68H1110Q1200 68 1200 136V355Z"
+            />
+            <path d="M0 309H1200V355H0Z" fill="#ead3b6" />
+            <path d="M0 309H1200M0 316H1200" stroke="#bf9c76" strokeWidth="3" />
+            {Array.from({ length: 15 }, (_, j) => (
+              <path
+                key={j}
+                stroke="#c69f73"
+                opacity=".5"
+                d={'M' + (20 + j * 80) + ' 317l' + (j - 7) * 5 + ' 38'}
+              />
+            ))}
+            {[347, 853].map((x) => (
+              <g key={x} transform={'translate(' + x + ' 0)'}>
+                <path d="M0 68V118" stroke={pine} strokeWidth="2" />
+                <circle cy="123" r="12" fill="#fff9db" />
+                <path fill="#b76845" d="M-30 122Q-27 100 0 99Q26 100 30 122Z" />
+                <path d="M-29 122H29" stroke={pine} strokeWidth="3" />
+              </g>
+            ))}
+          </svg>
           {stages.map(([s, t, r], i) => (
             <div key={s} className={active === i ? 'current' : ''}>
               <button
