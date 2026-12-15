@@ -1,0 +1,711 @@
+@font-face {
+  font-family: "Gveret Levin";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("./fonts/GveretLevin-Regular.woff2")
+    format("woff2");
+}
+
+/* The gouache invitation is only used by the guest routes. */
+.guest-site {
+  --ink: #294610;
+  --paper: #fbf3df;
+  --leaf: #385e2d;
+  --focus: #3f507c;
+  min-height: 100vh;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(
+    ellipse at 49% 65%,
+    #fff9ec,
+    transparent 80%
+  );
+}
+
+.guest-site :is(button, a, input, select, textarea):focus-visible,
+.guest-site .attendance-choice:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.guest-site .invitation-hero {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  padding: 3px 0 0;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 95%, transparent);
+  background:
+    linear-gradient(0deg, var(--paper), transparent 12%),
+    url("./art/spring-meadow.webp") center 47% / cover no-repeat,
+    #d5e49c;
+}
+
+.guest-site .invitation-hero h1 {
+  position: relative;
+  margin: 0 auto;
+  z-index: 3;
+  max-width: 80%;
+  font:
+    400 clamp(1.55rem, 5.5vw, 2.35rem) / 1 "Gveret Levin",
+    Rubik,
+    sans-serif;
+}
+
+.guest-site .invitation-hero h1 strong {
+  display: block;
+  margin-top: 6px;
+  color: #fffef7;
+  font-size: clamp(3.55rem, 12vw, 5.25rem);
+  font-weight: 400;
+  text-shadow: 0 2px 7px #29461065;
+}
+
+.guest-site .hero-doves-ribbon {
+  position: relative;
+  z-index: 3;
+  display: block;
+  width: min(76%, 335px);
+  height: auto;
+  margin: 0 auto;
+}
+
+.guest-site .hero-cloud {
+  position: absolute;
+  z-index: 2;
+  width: clamp(156px, 39vw, 460px);
+  height: auto;
+  pointer-events: none;
+  animation: hero-cloud-drift 23s ease-in-out infinite alternate;
+}
+
+.guest-site .hero-cloud-left {
+  left: max(6px, calc(50% - 625px));
+  bottom: -3%;
+  --cloud-travel: 7%;
+}
+
+.guest-site .hero-cloud-right {
+  right: max(-40px, calc(50% - 675px));
+  top: 5%;
+  --cloud-travel: -8%;
+  animation-duration: 29s;
+  animation-delay: -8s;
+}
+
+@media (max-width: 600px) {
+  .guest-site .hero-cloud-left {
+    left: -17%;
+    bottom: -2%;
+  }
+
+  .guest-site .hero-cloud-right {
+    right: -23%;
+    top: 14%;
+  }
+}
+
+@keyframes hero-cloud-drift {
+  from {
+    transform: translateX(calc(-1 * var(--cloud-travel)));
+  }
+
+  to {
+    transform: translate(var(--cloud-travel), -6%);
+  }
+}
+
+.guest-site .wedding-date {
+  position: relative;
+  z-index: 3;
+  display: inline-block;
+  margin-top: 0;
+  font:
+    400 clamp(1.35rem, 5vw, 2rem) / 1 "Gveret Levin",
+    Rubik,
+    sans-serif;
+}
+
+.guest-site .wedding-venue,
+.guest-site .wedding-time {
+  position: relative;
+  margin: 1px 0;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.guest-site .wedding-time {
+  font-size: 0.92rem;
+}
+
+.guest-site .gouache-couple img {
+  position: absolute;
+  display: block;
+}
+
+@keyframes gouache-ribbon {
+  from {
+    rotate: -2deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}
+
+.guest-site .gouache-couple {
+  position: relative;
+  width: min(100%, 465px);
+  aspect-ratio: 1.27;
+  margin: 4px auto 0;
+}
+
+@media (min-width: 700px) {
+  .guest-site .gouache-couple {
+    left: 27px;
+  }
+}
+
+.guest-site .couple-foreground {
+  position: absolute;
+  inset: 0;
+}
+
+/* The veil sits outside the fade so its moving edge is never masked. */
+.guest-site :is(.couple-foreground, .custom-couple) {
+  mask-image: linear-gradient(#000 90%, transparent);
+}
+
+.guest-site .couple-portrait {
+  position: absolute;
+  width: 91%;
+  left: 0;
+  bottom: -1.5%;
+}
+
+.guest-site .couple-portrait .couple-base {
+  position: relative;
+  width: 100%;
+}
+
+/* Both eyelid frames share the same crop in the original portrait coordinates. */
+.guest-site .couple-eyes {
+  left: 35.5556%;
+  top: 17.6991%;
+  width: 35.5556%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.guest-site .couple-eyes-open {
+  animation: gouache-eyes-open 5s step-end infinite;
+}
+
+.guest-site .couple-eyes-half {
+  animation: gouache-eyes-half 5s step-end infinite;
+}
+
+@keyframes gouache-eyes-open {
+  0%,
+  96.5% {
+    opacity: 1;
+  }
+  91% {
+    opacity: 0;
+  }
+}
+
+@keyframes gouache-eyes-half {
+  0%,
+  92.5%,
+  96.5% {
+    opacity: 0;
+  }
+  91%,
+  95% {
+    opacity: 1;
+  }
+}
+
+.guest-site .couple-veil {
+  width: 47%;
+  left: 49%;
+  top: 20%;
+  transform-origin: 4% 16%;
+  animation: gouache-veil 5s ease-in-out infinite alternate;
+}
+
+.guest-site .bouquet-ribbon {
+  width: 18%;
+  left: 77%;
+  bottom: -2%;
+  transform-origin: 3% 9%;
+  animation: gouache-ribbon 2.9s ease-in-out infinite alternate;
+}
+
+.guest-site .custom-couple img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes gouache-veil {
+  from {
+    rotate: -2deg;
+  }
+  to {
+    rotate: 2deg;
+  }
+}
+
+.guest-site .invitation-response {
+  max-width: 600px;
+  margin-inline: auto;
+  padding: 6px clamp(10px, 3%, 22px) 22px;
+  text-align: center;
+}
+
+.guest-site .rsvp-greeting {
+  margin: 0 0 19px;
+  font-size: clamp(1.3rem, 5vw, 1.65rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.guest-site .rsvp-fields {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-inline-size: 0;
+}
+
+.guest-site .attendance-choices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 1.25fr);
+  gap: 6px;
+}
+
+.guest-site .attendance-choice {
+  position: relative;
+  display: grid;
+  place-content: center;
+  align-items: center;
+  min-height: 47px;
+  padding: 7px clamp(6px, 2vw, 16px);
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--ink);
+  font-size: clamp(0.88rem, 4.1vw, 1.32rem);
+  line-height: 1.15;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.guest-site .attendance-choice::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 23px solid transparent;
+  border-image: var(--pill) 57 65 fill stretch;
+  pointer-events: none;
+}
+
+.guest-site .choice-yes {
+  --edge: #bd3c50;
+  --fill: #dc9da2;
+  --pill: url("./art/button-yes-idle.webp");
+  --pressed: url("./art/button-yes-pressed.webp");
+  --selected: url("./art/button-yes-selected.webp");
+  color: #820c29;
+}
+
+.guest-site .choice-maybe {
+  --edge: #a07a25;
+  --fill: #ffdf83;
+  --pill: url("./art/button-maybe-idle.webp");
+  --pressed: url("./art/button-maybe-pressed.webp");
+  --selected: url("./art/button-maybe-selected.webp");
+}
+
+.guest-site .choice-no {
+  --edge: #516335;
+  --fill: #fff4dd;
+  --pill: url("./art/button-no-idle.webp");
+  --pressed: url("./art/button-no-pressed.webp");
+  --selected: url("./art/button-no-selected.webp");
+}
+
+.guest-site .attendance-choice:has(:checked)::before {
+  border-image-source: var(--selected);
+}
+
+.guest-site .attendance-choice:active::before {
+  border-image-source: var(--pressed);
+}
+
+.guest-site .attendance-choice > :is(img, span) {
+  position: relative;
+}
+
+.guest-site .attendance-choice:has(:disabled) {
+  cursor: wait;
+  opacity: 0.62;
+}
+
+.guest-site .guest-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.guest-site .attendance-choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  z-index: 1;
+  cursor: inherit;
+}
+
+.guest-site .response-details {
+  margin-top: 14px;
+  padding: 16px 0 8px;
+  border-top: 1px solid #ded1ba;
+}
+
+.guest-site .response-details h2 {
+  font-size: clamp(1.45rem, 7vw, 1.9rem);
+  margin: 2px 0 10px;
+}
+
+.guest-site .response-details p {
+  margin: 4px 0 12px;
+}
+
+.guest-site .response-result {
+  padding: 14px 0 12px;
+}
+
+.guest-site .rsvp-greeting:has(+ .response-result-yes) {
+  margin-bottom: 12px;
+}
+
+.guest-site .response-result-yes {
+  padding-top: 0;
+}
+
+.guest-site .saved-heading {
+  margin: 4px 0 14px;
+  color: #171610;
+  font-size: clamp(1.5rem, 6vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.guest-site .response-result .edit-response {
+  margin-top: 14px;
+}
+
+.guest-site :is(.response-result-maybe, .response-result-no) .edit-response {
+  margin-top: clamp(48px, 15vw, 90px);
+}
+
+.guest-site .guest-action {
+  display: inline-grid;
+  place-items: center;
+  min-height: 47px;
+  padding: 8px 23px;
+  border: 1px solid var(--leaf);
+  border-radius: 30px;
+  color: var(--ink);
+  background: #f6f2dc;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.guest-site .guest-action:hover {
+  background: #e7ebcc;
+}
+.guest-site .submit-rsvp {
+  width: 100%;
+  background: var(--leaf);
+  color: #fff9eb;
+}
+.guest-site .submit-rsvp:hover {
+  background: #294d25;
+}
+.guest-site .guest-error {
+  color: #982937;
+}
+.guest-site .guest-loading {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+}
+
+.guest-site .saved-choice {
+  display: inline-block;
+  margin: 0;
+  padding: 4px 22px;
+  border-radius: 40px;
+  background: var(--fill);
+  border: 1px solid var(--edge);
+  font-weight: 500;
+}
+
+.guest-site :is(.resting-dove, .gouache-bloom, .saved-flower) {
+  display: block;
+  margin: 0 auto 12px;
+  width: min(70%, 235px);
+}
+
+.guest-site :is(.gouache-bloom, .saved-flower) {
+  width: clamp(92px, 29vw, 120px);
+  aspect-ratio: 336 / 308;
+}
+
+.guest-site .gouache-bloom {
+  position: relative;
+}
+
+.guest-site .bloom-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  animation: gouache-bloom 135ms steps(1, end) both;
+}
+
+.guest-site .bloom-frame-2 {
+  animation-delay: 135ms;
+}
+.guest-site .bloom-frame-3 {
+  animation-delay: 270ms;
+}
+.guest-site .bloom-frame-4 {
+  animation-delay: 405ms;
+}
+.guest-site .bloom-frame-5 {
+  animation-name: gouache-bloom-open;
+  animation-delay: 540ms;
+}
+
+@keyframes gouache-bloom {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes gouache-bloom-open {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.guest-site .invitation-logistics,
+.guest-site .invitation-footer {
+  text-align: center;
+  padding: 12px 12px 20px;
+  font-size: 0.88rem;
+  background: transparent;
+}
+
+.guest-site .invitation-logistics p {
+  margin: 0 0 5px;
+}
+.guest-site .invitation-footer small {
+  display: block;
+  margin-bottom: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guest-site *,
+  .guest-site *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .guest-site .bloom-frame-5 {
+    opacity: 1;
+  }
+}
+
+.guest-site .tentative-details {
+  text-align: start;
+  margin-top: 14px;
+}
+
+.guest-site .tentative-details summary {
+  cursor: pointer;
+  padding: 6px 0;
+}
+
+.guest-site .tentative-details summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.guest-site
+  :is(.wedding-venue, .wedding-time, .event-parking, .saved-participants) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.guest-site .event-detail-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.guest-site :is(.wedding-venue, .wedding-time) .event-detail-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.guest-site .saved-participants {
+  margin: 16px 0 0;
+}
+
+.guest-site .saved-participants .event-detail-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.guest-site .guest-icon-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.guest-site .invitation-logistics {
+  width: min(calc(100% - 22px), 720px);
+  margin: 0 auto;
+  padding: 12px 0 24px;
+  border-top: 1px solid #dbd1ae;
+}
+
+.guest-site .invitation-logistics h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 0 0 10px;
+  font-size: clamp(1.35rem, 6vw, 2.2rem);
+  font-weight: 700;
+}
+
+.guest-site .ceremony-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(5px, 2vw, 18px);
+}
+
+.guest-site .event-chuppah {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.guest-site .event-directions {
+  min-width: 0;
+}
+
+.guest-site .event-directions p {
+  margin: 5px 0;
+  justify-content: flex-start;
+  text-align: start;
+  font-size: clamp(0.76rem, 3.35vw, 1.2rem);
+  line-height: 1.32;
+}
+
+.guest-site .event-parking .event-detail-icon {
+  width: 18px;
+  height: 18px;
+}
+
+.guest-site .event-action {
+  display: flex;
+  width: 100%;
+  min-height: 42px;
+  padding: 5px 6px;
+  margin-top: 7px;
+  font-size: clamp(0.76rem, 2.9vw, 0.88rem);
+  line-height: 1.2;
+}
+
+.guest-site .waze-action {
+  background: radial-gradient(ellipse at 40% 20%, #4d6619, #344b0c);
+  border-color: #1d421d;
+  color: var(--paper);
+}
+
+.guest-site .waze-action:hover {
+  background: #264a25;
+}
+
+.guest-site .gift-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 8px;
+  container-type: inline-size;
+}
+
+.guest-site .gift-action {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  min-height: 48px;
+  margin-top: 0;
+  padding-inline: 12px;
+  gap: 6px;
+  background: radial-gradient(ellipse at 35% 20%, #faf4df, #f2ecd5);
+  border-color: #697640;
+}
+
+.guest-site .gift-action:only-child {
+  grid-column: 1 / -1;
+}
+
+.guest-site .gift-action:hover {
+  background: #ebe5c8;
+}
+
+.guest-site .gift-service {
+  display: block;
+}
+
+@container (width < 230px) {
+  .guest-site .gift-action {
+    grid-template-columns: 14px minmax(0, 1fr);
+    padding-inline: 3px;
+    gap: 3px;
+    font-size: clamp(0.625rem, 7cqi, 0.76rem);
+  }
+
+  .guest-site .gift-action .event-detail-icon {
+    width: 14px;
+    height: 14px;
+  }
+}

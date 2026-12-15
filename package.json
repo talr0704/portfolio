@@ -4,12 +4,13 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "predev": "npm run build:tart",
+    "predev": "npm run build:tart && npm run build:rsvp",
     "dev": "vite",
-    "prebuild": "npm run build:tart",
+    "prebuild": "npm run build:tart && npm run build:rsvp",
     "build": "tsc --noEmit && vite build && node scripts/seo.mjs",
     "build:tart": "esbuild src/experiments/lemon-tart-bite.js --bundle --minify --legal-comments=inline --format=iife --outfile=public/experiments/lemon-tart-bite.js",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:rsvp": "esbuild wedding/index.jsx --bundle --jsx=automatic --minify --outfile=public/rsvp/demo.js"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.0",

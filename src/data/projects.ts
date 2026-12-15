@@ -108,18 +108,12 @@ const weddingCouple: ImageAsset = {
 }
 const practiceHome = { src: 'practice-examples/home.png', width: 1221, height: 848, alt: 'Original coding practice platform with six learning paths' }
 const weddingDesktop = {
-  ...projectImages.wedding[13],
+  src: "rsvp/shots/desktop.webp", width: 1764, height: 1134, alt: "Illustrated desktop wedding invitation",
   caption: 'Original desktop invitation with a sample guest.',
 }
 const weddingMobile = {
-  ...projectImages.wedding[17],
+  src: "rsvp/shots/mobile.webp", width: 546, height: 1148, alt: "Mobile wedding invitation with fictional guest details",
   caption: 'Original mobile invitation with a sample guest.',
-}
-const weddingDashboard = {
-  src: 'images/wedding-demo/host-dashboard.png',
-  alt: 'Host dashboard with response totals, filters and fictional guest entries',
-  width: 1280, height: 920,
-  caption: 'Host dashboard with fictional guests and no contact information.',
 }
 
 export const projects: Project[] = [
@@ -404,11 +398,6 @@ export const projects: Project[] = [
     state: 'Private invitation and host tools',
     deliverables: 'Responsive guest invitation, RSVP interface and host dashboard',
     heroImages: [weddingDesktop, weddingMobile],
-    sections: [
-      { title: 'Invitation first, logistics in reach', layout: 'feature', text: 'The guest experience brings event information, directions and the RSVP into one mobile-friendly flow. The form supports yes, no and maybe, along with guest counts when the invitation allows them.', flow: ['Open invitation', 'Review details', 'Choose attendance', 'Confirm response'], images: [weddingMobile, { src: 'images/wedding-demo/attendance-form.png', alt: 'Mobile RSVP form with attendance choices, party counts and optional notes', width: 452, height: 605, caption: 'Mobile attendance form from the local demo.' }], imageLayout: 'comparison' },
-      { title: 'An illustrated identity', layout: 'full', text: 'The green landscape, painted clouds and small icons tie the invitation design to its digital version. The couple animation went through an expression study with gaze and smile changes. That version was reverted in favor of the original blink, keeping the movement brief on a page where guests need to read details and respond.', images: [projectImages.wedding[4], projectImages.wedding[3], projectImages.wedding[7]], imageLayout: 'bento', animation: 'wedding-blink' },
-      { title: 'The host’s view', layout: 'technical', text: 'The dashboard separates invitation status from confirmed headcounts, so a tentative reply doesn’t inflate the total. As host tools expanded to include bulk actions, the table was revised so the rows scroll within it. The guest form and host tools use separate access controls.', images: [weddingDashboard, projectImages.wedding[8], projectImages.wedding[11]] },
-    ],
   },
   {
     id: 'instructor-onboarding', slug: 'instructor-onboarding', order: 0, featured: true,
