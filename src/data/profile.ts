@@ -19,7 +19,6 @@ export const profile = {
   frontend: 'I build and ship responsive interfaces in React, TypeScript and JavaScript. My work includes integrating Firebase and REST APIs, testing real workflows, and using AI-assisted development tools to implement and refine products.',
   education: 'B.A. in Instructional Design & Learning Technologies, Holon Institute of Technology (HIT), 2024.',
   tools: ['Figma', 'JavaScript', 'TypeScript', 'React', 'Python', 'Firebase', 'HTML', 'CSS'],
-  gitHub: 'https://github.com/talr0704',
   email: "tal.rozen01@gmail.com",
   linkedIn: "https://www.linkedin.com/in/tal-rozen-",
   resume: "documents/Tal-Rozen-CV.pdf",

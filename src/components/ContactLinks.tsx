@@ -1,4 +1,4 @@
-import { ArrowDownToLine, Github, Linkedin, Mail, Phone } from 'lucide-react'
+import { ArrowDownToLine, Linkedin, Mail, Phone } from 'lucide-react'
 import { profile } from '../data/profile'
 
 export function CvLink({ className = 'text-link', compact = false }: { className?: string; compact?: boolean }) {
@@ -14,6 +14,5 @@ export function ContactLinks({ footer = false }: { footer?: boolean }) {
     {profile.linkedIn && <a className={className} href={profile.linkedIn} target="_blank" rel="noopener noreferrer"><Linkedin size={17} aria-hidden /> LinkedIn</a>}
     {profile.phone && <a className={className} href={`tel:${profile.phone.replace(/[^+\d]/g, '')}`}><Phone size={17} aria-hidden />{profile.phone}</a>}
     <CvLink />
-    {!footer && <a className={className} href={profile.gitHub} target="_blank" rel="noopener noreferrer"><Github size={17} aria-hidden /> GitHub</a>}
   </div>
 }
