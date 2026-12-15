@@ -1,5 +1,6 @@
+import { Seminar } from './InstructorArt'
 import { useRef, useState, type CSSProperties } from 'react'
-import { Presentation, Video, ClipboardCheck, CodeXml, Database, Globe, ListChecks, RotateCcw, ArrowRight, ArrowUpRight, X } from 'lucide-react'
+import { CodeXml, Database, Globe, ListChecks, RotateCcw, ArrowRight, ArrowUpRight, X } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { m } from 'framer-motion'
 import { type ImageAsset, type Project, learningFilter, projectFilters, publishedProjects } from '../data/projects'
@@ -20,9 +21,8 @@ function ProjectArt({ project, eager, coverOverride }: { project: Project; eager
     </div>
   }
   if (project.cover) return <div className="project-art image-art"><Image asset={project.cover} eager={eager} /></div>
-  const steps = project.slug === 'instructor-onboarding'
-    ? [[Video, 'Observe'], [Presentation, 'Teach'], [ClipboardCheck, 'Assess']] as const
-    : project.slug === 'teen-software-development'
+  if (project.slug === 'instructor-onboarding') return <div className="project-art image-art instructor-cover"><Seminar /></div>
+  const steps = project.slug === 'teen-software-development'
       ? [[CodeXml, 'Python'], [Globe, 'Web'], [Database, 'Data']] as const
       : [[CodeXml, 'Try'], [ListChecks, 'Check'], [RotateCcw, 'Retry']] as const
   return <div className="project-art type-art" aria-hidden="true">

@@ -181,6 +181,7 @@ main:focus { outline: none; }
 .project-card:not(.project-featured) .image-art { min-height: 0; aspect-ratio: 1.45; padding: 5%; }
 .project-card:not(.project-featured) .image-art img { max-height: 100%; }
 .project-featured .image-art { padding: clamp(16px, 5vw, 62px); }
+.instructor-cover > svg { width: min(100%, 700px); height: auto; }
 .project-card .project-disciplines { margin-top: 8px; font-size: .83rem; }
 .project-card-copy .text-link + .text-link { margin-left: 13px; }
 .case-hero-images .image-gallery:has(figure:only-of-type) { grid-template-columns: 1fr; }

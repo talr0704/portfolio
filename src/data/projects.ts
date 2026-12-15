@@ -412,10 +412,9 @@ export const projects: Project[] = [
   {
     id: 'instructor-onboarding', slug: 'instructor-onboarding', order: 0, featured: true,
     title: 'Building a Technical Instructor Enablement Program',
-    type: 'Professional · MindPlay', status: 'published', accent: '#dce9f6',
+    type: 'Professional · MindPlay', status: 'published', accent: '#e6ebde',
     disciplines: [learningFilter], categories: ['Learning & Development', 'Instructional Design', 'Technical Training'],
     description: 'I independently designed, delivered and managed continuous training for 21–30 computer science students teaching programming to children, from onboarding through classroom practice and ongoing support.',
-    cover: {src:'instructor-path.svg',width:840,height:350,alt:'Instructors observe a demonstration, practice teaching, assess readiness and revisit skills with feedback.'},
   },
   {
     id: 'teen-software-development', slug: 'teen-software-development', order: 1.1,
