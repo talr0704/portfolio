@@ -106,6 +106,7 @@ export const popaCharacter: ImageAsset = {
 const weddingCouple: ImageAsset = {
   src: 'assets/projects/wedding-rsvp/couple.webp', alt: 'The gouache illustration of the couple', width: 900, height: 791,
 }
+const practiceHome = { src: 'practice-examples/home.png', width: 1221, height: 848, alt: 'Original coding practice platform with six learning paths' }
 const weddingDesktop = {
   ...projectImages.wedding[13],
   caption: 'Original desktop invitation with a sample guest.',
@@ -439,7 +440,11 @@ export const projects: Project[] = [
     role: 'Learning Experience Designer & Developer — End-to-End Ownership',
     technologies: ['HTML', 'CSS', 'JavaScript', 'Pyodide', 'Browser storage', 'Google Forms'],
     metadata: { Audience: 'Young programming learners, ages 8–16' },
-    cover: {src:'practice-lab.svg',width:600,height:510,alt:'A conceptual Python editor, seedling output, keyboard, SQL query and request station.'},
+    cover: practiceHome,
+    coverLayers: [
+      practiceHome,
+      { src: 'practice-examples/fixed.png', width: 848, height: 578, alt: 'Python loop and its output from 1 to 5' },
+    ],
   },
   {
     id: 'mindplay-visual-design',

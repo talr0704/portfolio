@@ -530,3 +530,10 @@ video.case-media { aspect-ratio: auto; max-height: 650px; background: #201d18; }
 .sample-map { font: 750 clamp(1.35rem, 2vw, 2rem)/1.5 var(--heading); background: #e0e6f6; padding: 10%; }
 .samples article:last-child .sample-map { background: #ffe4bd; }
 .samples .text-link { margin-top: 14px; }
+
+.cover-interactive-coding-exercises .cover-layer {
+  border-radius: 2% / 3%;
+  box-shadow: 0 6px 18px #173b3830;
+}
+.cover-interactive-coding-exercises .cover-layer-1 { width: 67%; left: 5%; top: 8%; }
+.cover-interactive-coding-exercises .cover-layer-2 { width: 53%; right: 5%; bottom: 8%; }
