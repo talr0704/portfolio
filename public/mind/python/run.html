@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'self' 'unsafe-eval'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+  />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Python output</title>
+  <style>
+    body {
+      margin: 0;
+      background: #fffcf1;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+    }
+    #turtle {
+      position: relative;
+      width: min(100vw, 100vh);
+      height: min(100vw, 100vh);
+      touch-action: manipulation;
+    }
+    #turtle:empty,
+    pre:empty {
+      display: none;
+    }
+    pre {
+      box-sizing: border-box;
+      width: 100%;
+      position: absolute;
+      top: 0;
+      margin: 0;
+      padding: 16px;
+      font: 16px/1.5 monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      background: #fffcf1;
+      color: #191633;
+      max-height: 100vh;
+      overflow: auto;
+    }
+    pre.error {
+      color: #912835;
+      background: #ffe8df;
+    }
+    #turtle canvas {
+      width: 100% !important;
+      height: 100% !important;
+    }
+  </style>
+  <div id="turtle"></div>
+  <pre aria-live="polite"></pre>
+  <script src="skulpt.min.js"></script>
+  <script src="skulpt-stdlib.js"></script>
+  <script src="run.js"></script>
+</html>

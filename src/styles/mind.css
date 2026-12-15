@@ -695,3 +695,39 @@ body:has(.mpFull) {
     object-fit: cover;
   }
 }
+.mp .mpSamples {
+  row-gap: 24px;
+}
+.mp .mpSamples button small {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #64645c;
+  margin-bottom: 5px;
+}
+.mp .mpSamples img {
+  aspect-ratio: 1.33;
+  object-fit: contain;
+  background: #fffcf1;
+}
+.mp .mpTools button:nth-child(3) {
+  margin-left: 0;
+}
+.mp .mpTools button:nth-child(4) {
+  margin-left: auto;
+}
+@media (max-width: 620px) {
+  .mp .mpSamples {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .mp .mpTools button:nth-child(4) {
+    margin-left: 0;
+  }
+  .mp .mpTools button:first-child {
+    grid-column: span 2;
+  }
+  .mp .mpSamples button small {
+    font-size: 10px;
+  }
+}

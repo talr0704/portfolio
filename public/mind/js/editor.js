@@ -15,7 +15,7 @@ if (!item) {
   location.replace("dashboard.html");
   throw Error("No local project");
 }
-const projectType = "html",
+const projectType = item.type,
   title = el("project-title"),
   output = el("html-preview"),
   save = el("save-btn");
@@ -523,6 +523,16 @@ function renderImages() {
 }
 const policy = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; worker-src 'none'"><meta name="referrer" content="no-referrer">`;
 function runCode() {
+  if (projectType === "python") {
+    const entry = Object.hasOwn(files, "main.py") ? "main.py" : activeFile;
+    output.title = "Python output";
+    output.onload = () => {
+      output.onload = null;
+      output.contentWindow.postMessage({ entry, files }, "*");
+    };
+    output.src = "python/run.html";
+    return;
+  }
   output.srcdoc =
     policy +
     buildHtmlPreview(
@@ -542,6 +552,28 @@ editor.setOption("extraKeys", {
   "Shift-Tab": false,
 });
 window.changeExample = () => {
+  if (projectType === "python") {
+    switchToCode();
+    const name = Object.keys(files)[0];
+    switchFile(name);
+    const before = editor.getValue();
+    const next = before
+      .replace(
+        /angle = (91|121)\b/,
+        (_, n) => "angle = " + (n === "91" ? 121 : 91),
+      )
+      .replace(
+        /fur = "(#38304a|#884ac0)"/,
+        (_, c) => 'fur = "' + (c === "#38304a" ? "#884ac0" : "#38304a") + '"',
+      )
+      .replace(
+        /radius = (32|18)\b/,
+        (_, n) => "radius = " + (n === "32" ? 18 : 32),
+      );
+    editor.setValue(next);
+    runCode();
+    return;
+  }
   const code = files["style.css"];
   if (!code) return;
   switchToCode();

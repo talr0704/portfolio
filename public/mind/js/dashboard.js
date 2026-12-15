@@ -1,6 +1,6 @@
 import { state, createProject, duplicateProject } from "./store.js";
 const STARTER_CODE = {
-  python: ``,
+  python: { "main.py": 'print("Hello, MindPlay!")\n' },
   html: {
     "index.html": `<!DOCTYPE html>
 <html>
@@ -76,7 +76,7 @@ function openNewProjectModal(type = "python") {
 
 document
   .getElementById("new-project-btn")
-  .addEventListener("click", () => openNewProjectModal("html"));
+  .addEventListener("click", () => openNewProjectModal("python"));
 document
   .getElementById("new-html-project-btn")
   .addEventListener("click", () => openNewProjectModal("html"));
@@ -925,7 +925,7 @@ function esc(s) {
 }
 
 document.getElementById("user-name").textContent = "Demo";
-document.getElementById("new-project-btn").hidden = true;
+document.getElementById("new-project-btn").textContent = "פרויקט Python";
 const listProjects = () => state.projects.slice(),
   listFolders = () => state.folders.slice();
 const deleteProject = (_, id) =>

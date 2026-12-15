@@ -102,7 +102,7 @@ const map: Panel[] = [
   [
     "Create",
     "Choose a starting point",
-    "Start a Python or web project, or bring in a ZIP. The local demo starts with the web path.",
+    "Start a Python or web project, or bring in a ZIP. The demo supports both languages with a local file library.",
     design(5),
   ],
   [
@@ -361,28 +361,51 @@ function Motion() {
     </section>
   );
 }
-const samples = ["Orbit club", "Pixel garden", "Ocean radio"];
+const samples = [
+  "Orbit club",
+  "Pixel garden",
+  "Ocean radio",
+  "Neon spiral",
+  "Pixel cat",
+  "Catch the sun",
+];
+const pythonTips = [
+  [
+    "Change angle from 91 to 121 in main.py and press Run to reshape the spiral.",
+    "Change angle",
+  ],
+  [
+    "Change the fur color in main.py, then run the nested loops again.",
+    "Recolor the cat",
+  ],
+  [
+    "Tap the sun to score. Change radius from 32 to 18 and press Run for a smaller target.",
+    "Change difficulty",
+  ],
+];
 type WorkspaceView = Window & { changeExample?: () => void };
 function Studio() {
   const frame = useRef<HTMLIFrameElement>(null);
   const [key, reset] = useState(0),
-    [view, set] = useState(0),
+    [view, set] = useState(3),
     [full, expand] = useState(false);
   function open(i: number) {
     const w = frame.current?.contentWindow;
     if (w)
       w.location.replace(
-        base + (i === 3 ? "dashboard.html" : "editor.html?id=p" + i),
+        base + (i === -2 ? "dashboard.html" : "editor.html?id=p" + i),
       );
   }
   function sync() {
     const url = new URL(frame.current!.contentWindow!.location.href);
     set(
       url.pathname.endsWith("dashboard.html")
-        ? 3
+        ? -2
         : url.searchParams.has("remix")
-          ? 4
-          : ["p0", "p1", "p2"].indexOf(url.searchParams.get("id") || ""),
+          ? -3
+          : samples
+              .map((_, i) => "p" + i)
+              .indexOf(url.searchParams.get("id") || ""),
     );
   }
   useEffect(() => {
@@ -405,11 +428,14 @@ function Studio() {
       </div>
       <div className={"mpConsole" + (full ? " mpFull" : "")}>
         <div className="mpTools">
-          <button onClick={() => open(3)} aria-pressed={view === 3}>
+          <button onClick={() => open(-2)} aria-pressed={view === -2}>
             My projects
           </button>
-          <button aria-pressed={view !== 3} onClick={() => open(0)}>
-            Open editor
+          <button aria-pressed={view >= 3} onClick={() => open(3)}>
+            Python editor
+          </button>
+          <button aria-pressed={view >= 0 && view < 3} onClick={() => open(0)}>
+            Web editor
           </button>
           <button onClick={() => reset((k) => k + 1)}>
             <RotateCcw size={15} /> Reset all
@@ -419,7 +445,23 @@ function Studio() {
           </button>
         </div>
         <div className="mpPrompt" aria-live="polite">
-          {view === 0 ? (
+          {view >= 3 ? (
+            <>
+              <span>
+                <b>Python · {samples[view]}</b> — {pythonTips[view - 3][0]}
+              </span>
+              <button
+                onClick={() =>
+                  (
+                    frame.current?.contentWindow as WorkspaceView
+                  )?.changeExample?.()
+                }
+              >
+                <Play size={14} />
+                {pythonTips[view - 3][1]}
+              </button>
+            </>
+          ) : view === 0 ? (
             <>
               <span>
                 Open <b>style.css</b>, replace <code>#312259</code> with{" "}
@@ -435,9 +477,9 @@ function Studio() {
                 <Play size={14} /> Try the color change
               </button>
             </>
-          ) : view === 3 ? (
-            "Search for Orbit, open a folder or select פרויקט html to create a project. Use שכפל to duplicate a card."
-          ) : view === 4 ? (
+          ) : view === -2 ? (
+            "Choose Python or HTML to start a project, or open an existing one. Use שכפל to duplicate a card."
+          ) : view === -3 ? (
             "You’re editing a local snapshot. Select שמור עותק to add a separate remix to My Projects."
           ) : (
             "Edit a file and press Run. Use שמור to save here, or שתף to preview the remix flow."
@@ -447,21 +489,21 @@ function Studio() {
           key={key}
           ref={frame}
           onLoad={sync}
-          title="Interactive MindPlay HTML editor and project dashboard"
-          src={base + "editor.html?id=p0"}
+          title="Interactive MindPlay Python and web editor and project dashboard"
+          src={base + "editor.html?id=p3"}
         />
         <small>
-          Portfolio sandbox · Web projects only. Save lasts until reset or
-          leaving this page. Switching projects discards unsaved edits. Share
-          opens a local copy.
+          Portfolio sandbox · Python (Skulpt and Turtle) and web projects. Save
+          lasts until reset or leaving this page. Switching projects discards
+          unsaved edits. Share opens a local copy.
         </small>
       </div>
       <details className="mpGuide">
         <summary>Try a project from creation to remix</summary>
         <ol>
           <li>
-            <b>Create</b> · In My projects, choose <bdi>פרויקט html</bdi>. Give
-            the project a name, then edit the starter page.
+            <b>Create</b> · In My projects, choose Python or HTML. Give the
+            project a name, then edit the starter page.
           </li>
           <li>
             <b>Save</b> · Press <bdi>שמור</bdi> and return to My projects.
@@ -476,16 +518,17 @@ function Studio() {
         </ol>
       </details>
       <div className="mpHead mpGap">
-        <h3>Three experiments in one editor</h3>
+        <h3>Six experiments in one editor</h3>
         <p>
-          These examples were made for the portfolio. Open one to change a
-          label, draw with a grid of buttons or experiment with random heights.
+          Explore loops, coordinates and events in Python, or edit a web project
+          with HTML, CSS and JavaScript. These examples were made for the
+          portfolio.
         </p>
       </div>
       <div className="mpSamples">
-        {samples.map((v, i) => (
+        {[3, 4, 5, 0, 1, 2].map((i) => (
           <button
-            key={v}
+            key={i}
             onClick={() => {
               open(i);
               frame.current?.parentElement?.scrollIntoView({ block: "start" });
@@ -493,7 +536,10 @@ function Studio() {
           >
             <img loading="lazy" src={shot("out" + i)} alt="" />
             <b>
-              {v}
+              <span>
+                <small>{i >= 3 ? "Python · Turtle" : "HTML · CSS · JS"}</small>
+                {samples[i]}
+              </span>
               <ArrowUpRight size={19} />
             </b>
           </button>

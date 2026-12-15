@@ -1,3 +1,4 @@
+import { pythonProjects } from "./examples.js";
 // State is attached to the embedding frame only. Replacing the frame resets the lab.
 const host = window.frameElement || window;
 export const state = (host.mindDemo ??= {
@@ -11,7 +12,7 @@ export function createProject(_, data) {
   const project = {
     ...structuredClone(data),
     id: crypto.randomUUID(),
-    type: "html",
+    type: data.type || "html",
     createdAt: Date.now(),
   };
   state.projects.unshift(project);
@@ -27,8 +28,6 @@ if (!state.started) {
     ["Orbit club", "#312259", "Orbit club", "72", "Ready to launch?"],
     ["Solar flare", "#882f40", "Solar flare", "105", "Send a signal"],
     ["Ocean radio", "#084258", "Ocean radio", "50", "Tune in"],
-    ["Night shift", "#162439", "Night shift", "84", "Wake up"],
-    ["Coral studio", "#8c385c", "Coral studio", "95", "Say hello"],
   ];
   for (const [i, [title, color, label, size, action]] of samples.entries()) {
     const code = {
@@ -98,6 +97,7 @@ button.onclick = () => {
 }
 if (!state.extras) {
   state.extras = true;
+  state.projects.push(...structuredClone(pythonProjects));
   const tiles = state.projects[1];
   tiles.title = "Pixel garden";
   tiles.images = [];
