@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <link rel="stylesheet" href="robot/robot-character.css" />
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+    }
+    #mount {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      margin: -250px 0 0 -195px;
+      transform: scale(var(--zoom, 1));
+    }
+    .robot-part {
+      transition:
+        opacity 0.3s,
+        translate 0.45s;
+    }
+    .split [data-part="head"] {
+      translate: 0 -90px !important;
+    }
+    .split [data-part="leftHand"] {
+      translate: -110px -20px !important;
+    }
+    .split [data-part="rightHand"] {
+      translate: 110px -20px !important;
+    }
+    .split [data-part="leftLeg"] {
+      translate: -55px 100px !important;
+    }
+    .split [data-part="rightLeg"] {
+      translate: 55px 100px !important;
+    }
+    #desk {
+      height: 100vh;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .robot-part {
+        transition: none;
+      }
+    }
+  </style>
+  <div id="mount"></div>
+  <div id="desk"></div>
+  <script src="robot/gsap.min.js"></script>
+  <script type="module">
+    import { createRobot } from "./robot/robot-character.js";
+    const mount = document.querySelector("#mount"),
+      desk = document.querySelector("#desk");
+    const r = await createRobot(mount, {
+      assetBaseUrl: "./robot/assets/",
+      autoplay: false,
+    });
+    let animation, mode;
+    function fit() {
+      mount.style.setProperty(
+        "--zoom",
+        Math.min(innerWidth / 250, innerHeight / 290) *
+          (mode === "split" ? 0.7 : 1),
+      );
+    }
+    addEventListener("resize", fit);
+    window.act = async function (name, part = "all", facing = "right") {
+      mode = name;
+      r.stop();
+      r.setFacing(facing);
+      mount.hidden = name === "desk";
+      mount.style.display = mount.hidden ? "none" : "block";
+      desk.hidden = !mount.hidden;
+      animation?.stop();
+      mount.classList.toggle("split", name === "split");
+      for (const img of mount.querySelectorAll("[data-part]"))
+        img.style.opacity =
+          part === "all" || img.dataset.part.toLowerCase().includes(part)
+            ? "1"
+            : ".09";
+      fit();
+      if (name === "desk") {
+        if (!animation) {
+          await new Promise((resolve) => {
+            const script = document.createElement("script");
+            script.src = "robot/lottie.js";
+            script.onload = resolve;
+            document.head.append(script);
+          });
+          animation = lottie.loadAnimation({
+            container: desk,
+            renderer: "svg",
+            loop: true,
+            autoplay: false,
+            path: "robot/animbot.json",
+          });
+        }
+        if (
+          mode === name &&
+          !matchMedia("(prefers-reduced-motion:reduce)").matches
+        )
+          animation.play();
+      } else if (!["split", "stop"].includes(name)) r.play(name);
+    };
+    window.act(
+      matchMedia("(prefers-reduced-motion:reduce)").matches ? "stop" : "idle",
+    );
+  </script>
+</html>

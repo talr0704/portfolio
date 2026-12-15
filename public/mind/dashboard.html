@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindPlay</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .zip-drop-zone {
+      display: flex; align-items: center; justify-content: center;
+      border: 2px dashed #ccc; border-radius: 12px;
+      padding: 1rem; cursor: pointer; text-align: center;
+      font-family: 'Rubik', sans-serif; font-size: .88rem; color: #777;
+      transition: border-color .15s, background .15s;
+      min-height: 64px;
+    }
+    .zip-drop-zone:hover, .zip-drop-zone.dragover {
+      border-color: #FFCF34; background: rgba(255,207,52,.08); color: #333;
+    }
+    .btn-download-zip {
+      background: #FFF3C8; border: 1px solid #7E7E7E; color: #111111;
+      font-family: 'Rubik', sans-serif; font-size: 0.9rem; font-weight: 600;
+      padding: 0.55rem 1.4rem; border-radius: 35px; cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-download-zip:hover  { background: #ffe9a0; }
+    .btn-download-zip:disabled { opacity: 0.6; cursor: default; }
+    .dashboard-page { padding-bottom: 72px; }
+    .dashboard-main { position: relative; z-index: 1; }
+    .dashboard-actions-top {
+      display: flex; gap: .9rem; align-items: center; justify-content: center;
+      flex-wrap: wrap; direction: rtl;
+    }
+    .btn-dashboard-pill {
+      background: #FFF3C8; border: 1px solid #7E7E7E; color: #111111;
+      font-family: 'Rubik', sans-serif; font-size: .9rem; font-weight: 700;
+      padding: .5rem 1.15rem; border-radius: 999px; cursor: pointer;
+      min-width: 132px; box-shadow: 0 2px 5px rgba(0,0,0,.14);
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-dashboard-pill:hover { background: #ffe9a0; transform: translateY(-1px); }
+    .btn-dashboard-pill-main { background: #FFD63C; }
+    .btn-dashboard-pill-main:hover { background: #f5c800; }
+    .dashboard-download-footer {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      display: flex; justify-content: center; align-items: center;
+      padding: .75rem 1rem; background: #FFF9E5;
+      border-top: 1px solid rgba(0,0,0,.06);
+    }
+    .btn-download-footer {
+      background: #FFEAA6; border: 1px solid #9A8A55; color: #111111;
+      font-family: 'Rubik', sans-serif; font-size: .82rem; font-weight: 600;
+      padding: .32rem 1.35rem; border-radius: 999px; cursor: pointer;
+      min-width: 195px; box-shadow: 0 1px 3px rgba(0,0,0,.12);
+      transition: background .15s;
+    }
+    .btn-download-footer:hover { background: #ffe08a; }
+    .btn-download-footer:disabled { opacity: .6; cursor: default; }
+    /* ── Duplicate button — same style as הורד ─────────── */
+    .btn-duplicate {
+      background: #FFF3CB;
+      color: #555555;
+      font-weight: 500;
+      font-size: 0.8rem;
+    }
+    .btn-duplicate:hover { background: #ffe89a; }
+    .btn-duplicate:disabled { opacity: 0.5; cursor: not-allowed; }
+    /* ── Toast notification ──────────────────────────────── */
+    #dashboard-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(120%);
+      background: #111111;
+      color: #ffffff;
+      font-family: 'Rubik', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      z-index: 9999;
+      pointer-events: none;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      opacity: 0;
+      white-space: nowrap;
+    }
+    #dashboard-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    #dashboard-toast.toast-error {
+      background: #dc2626;
+    }
+
+    .folder-toolbar { display: none; }
+    .dashboard-header { direction: rtl; }
+    .dashboard-header > div:first-child { text-align: right; }
+    .dashboard-header-folder .dashboard-title { direction: rtl; }
+    .dashboard-home-title {
+      border: none; background: transparent; color: inherit; font: inherit; font-weight: inherit;
+      padding: 0; cursor: pointer;
+    }
+    .dashboard-header-folder .dashboard-home-title { text-decoration: underline; text-underline-offset: 4px; }
+    .dashboard-home-title:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .project-folder-label { color: #7a6a30; font-weight: 600; }
+    .folder-card-icon {
+      width: 52px; height: 52px; flex-shrink: 0; border-radius: 10px;
+      border: 1px solid rgba(0,0,0,0.12); background: #fff8dc;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .folder-card-icon img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
+    .folder-card-icon-fallback { font-size: 2rem; line-height: 1; }
+    .btn-folder-open {
+      background: #FFD94C; color: #111111; font-weight: 700;
+    }
+    .btn-folder-open:hover { background: #f5c800; }
+    .btn-folder-download, .btn-folder-delete {
+      background: #FFF3CB; color: #555555; font-weight: 500; font-size: 0.8rem;
+    }
+    .btn-folder-download:hover { background: #ffe89a; }
+    .btn-folder-delete { color: #888888; }
+    .btn-folder-delete:hover { background: rgba(239,68,68,.12); color: #ef4444; }
+    .btn-folder-download:disabled, .btn-folder-delete:disabled { opacity: .5; cursor: not-allowed; }
+    .dashboard-subtitle { display: none; }
+    .dashboard-inline-actions {
+      display: flex; align-items: center; justify-content: flex-start; gap: .45rem;
+      direction: rtl; margin-top: .35rem; font-family: 'Rubik', sans-serif;
+      color: #555555; font-size: .95rem; font-weight: 500;
+    }
+    .dashboard-inline-action {
+      display: inline-flex; align-items: center; gap: .3rem; border: none; background: transparent;
+      color: inherit; font: inherit; padding: 0; cursor: pointer;
+    }
+    .dashboard-inline-action:hover { color: #111111; }
+    .dashboard-inline-sep { color: #b8aa75; }
+    .dashboard-sort-icon { width: 14px; height: 14px; object-fit: contain; transition: transform .15s ease; }
+    .dashboard-sort-icon.sort-oldest { transform: rotate(180deg); }
+    .dashboard-sort-icon.sort-newest { transform: rotate(0deg); }
+    .dashboard-action-checkbox {
+      width: 14px; height: 14px; border: 2px solid #b8b8a8; border-radius: 3px;
+      display: inline-block; background: #fffdf3;
+    }
+    .dashboard-action-checkbox.checked { background: #111111; border-color: #111111; }
+    .dashboard-bulk-move {
+      display: inline-flex; align-items: center; border: none; background: transparent;
+      color: #6b5b2b; font: inherit; font-weight: 600; padding: 0; cursor: pointer;
+    }
+    .dashboard-bulk-move:hover { color: #111111; }
+    .dashboard-bulk-move[hidden] { display: none; }
+    .project-search-wrap { display: flex; direction: rtl; }
+    .project-search-field {
+      position: relative; width: 142px;
+      transition: width .2s ease;
+    }
+    .project-search-field:focus-within,
+    .project-search-field.has-value { width: 178px; }
+    .project-search-icon {
+      position: absolute; top: 50%; right: 1rem; transform: translateY(-50%);
+      width: 16px; height: 16px; color: #5f5f5f; pointer-events: none;
+    }
+    .project-search-input {
+      width: 100%; height: 36px; padding: .45rem 2.55rem .45rem .8rem;
+      border: 1px solid #a5a5a5; border-radius: 999px;
+      background: #FFFBEC; color: #111111;
+      font-family: 'Rubik', sans-serif; font-size: .82rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, .12);
+      outline: none; transition: border-color .15s, box-shadow .15s;
+    }
+    .project-search-input:focus {
+      border-color: #d2a900;
+      box-shadow: 0 0 0 3px rgba(255, 207, 52, .25), 0 2px 4px rgba(0, 0, 0, .12);
+    }
+    .project-search-input::placeholder { color: #777265; opacity: 1; }
+    .project-search-status {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .project-card.is-selectable { cursor: pointer; }
+    .project-select-checkbox {
+      appearance: none; -webkit-appearance: none;
+      position: absolute; top: .75rem; right: .75rem; z-index: 2;
+      width: 32px; height: 32px; border: 2px solid #111111; border-radius: 5px;
+      background: rgba(255, 248, 211, .96); cursor: pointer;
+      display: grid; place-items: center; margin: 0;
+    }
+    .project-select-checkbox:checked::after {
+      content: "✓";
+      color: #111111;
+      font-family: 'Rubik', sans-serif;
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1;
+      transform: translateY(-2px);
+    }
+    .project-card.is-selected {
+      outline: 5px solid #FFC400;
+      outline-offset: -5px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .22);
+    }
+    .project-card[draggable="true"] { cursor: grab; }
+    .project-card[draggable="true"]:active { cursor: grabbing; }
+    .project-card.is-dragging {
+      opacity: .55;
+      transform: scale(.98);
+    }
+    .folder-card.is-drop-target {
+      outline: 4px dashed #FFC400;
+      outline-offset: 4px;
+      background: #FFF7D6;
+      box-shadow: 0 10px 24px rgba(255, 196, 0, .26);
+    }
+    .folder-card.is-drop-target .folder-card-icon { background: #FFEAA6; }
+
+
+    body.move-folder-modal-open { overflow: hidden; }
+    .move-folder-backdrop {
+      position: fixed; inset: 0; z-index: 3000;
+      display: none; align-items: center; justify-content: center;
+      padding: 2rem;
+      background: rgba(255, 252, 241, .38);
+      backdrop-filter: blur(7px);
+      -webkit-backdrop-filter: blur(7px);
+      opacity: 0; pointer-events: none;
+      transition: opacity .22s ease;
+    }
+    .move-folder-backdrop.is-open { display: flex; opacity: 1; pointer-events: auto; }
+    .move-folder-modal {
+      position: relative;
+      width: min(410px, calc(100vw - 1.5rem));
+      min-height: 226px;
+      padding: 1.5rem 2.3rem 2rem;
+      border-radius: 20px;
+      border: 5px solid #FFE99A;
+      background: #FFFCF1;
+      box-shadow: 0 4px rgba(116, 103, 56, .16), 0 10px 20px rgba(0, 0, 0, .22);
+      direction: rtl;
+      font-family: 'Rubik', sans-serif;
+      transform: scale(.94);
+      animation: moveFolderPop .24s cubic-bezier(.2, .9, .25, 1.15) forwards;
+      overflow: visible;
+    }
+    @keyframes moveFolderPop {
+      from { opacity: 0; transform: scale(.92) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .move-folder-close {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      border: none;
+      background: transparent;
+      color: #FFD2E1;
+      font-family: 'Rubik', sans-serif;
+      font-size: 1rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      padding: .1rem .25rem;
+      text-shadow: 0 1px 0 rgba(255,255,255,.9);
+      transition: transform .15s ease, color .15s ease;
+    }
+    .move-folder-close:hover { color: #F5C400; transform: scale(1.08); }
+    .move-folder-title {
+      margin: 0 0 2rem;
+      text-align: center; color: #000000;
+      font-size: clamp(1.2rem, 2.5vw, 1.3rem);
+      line-height: 1.28; font-weight: 800; letter-spacing: -.015em;
+    }
+    .move-folder-picker {
+      display: flex; align-items: center; justify-content: center; gap: .75rem;
+      direction: ltr;
+    }
+    .move-folder-viewport {
+      width: min(330px, calc(100vw - 6rem));
+      overflow: hidden;
+    }
+    .move-folder-list {
+      display: flex; gap: .85rem; align-items: stretch;
+      flex-wrap: nowrap; direction: ltr;
+      overflow-x: auto; scroll-behavior: smooth;
+      scrollbar-width: none; padding: .38rem .35rem .48rem;
+    }
+    .move-folder-list::-webkit-scrollbar { display: none; }
+    .move-folder-card {
+      flex: 0 0 70px;
+      width: 70px;
+      height: 78px;
+      min-width: 70px;
+      max-width: 70px;
+      min-height: 78px;
+      max-height: 78px;
+      box-sizing: border-box;
+      position: relative;
+      direction: rtl;
+      border: 2px solid #FDDD63; border-radius: 6px;
+      background: #FFF3C8; color: #000000;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: .22rem; padding: .3rem .22rem .34rem;
+      font-family: 'Rubik', sans-serif; font-weight: 700; font-size: .66rem;
+      cursor: pointer; box-shadow: none;
+      transition: transform .16s ease, background .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+    .move-folder-card:hover, .move-folder-card:focus-visible {
+      background: #FFE89B; border-color: #FFD02E;
+      transform: scale(1.045) translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,.14); outline: none; z-index: 2;
+    }
+    .move-folder-card img { width: 46px; height: 46px; object-fit: contain; display: block; }
+    .move-folder-name {
+      display: block; width: 64px; max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      text-align: center; line-height: 1.1;
+    }
+    .move-folder-arrow {
+      flex: 0 0 auto; width: 0; height: 0; padding: 0; border: none; background: transparent;
+      cursor: pointer; filter: drop-shadow(0 1px 0 rgba(255,255,255,.75));
+      position: relative; z-index: 3; pointer-events: auto;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    .move-folder-arrow:hover { transform: scale(1.12); }
+    .move-folder-arrow:disabled { opacity: .35; cursor: default; transform: none; }
+    .move-folder-arrow-left {
+      border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-right: 11px solid #FFD02E;
+    }
+    .move-folder-arrow-right {
+      border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 11px solid #FFD02E;
+    }
+    .move-folder-arrow[hidden] { display: none; }
+
+
+    body.create-folder-modal-open { overflow: hidden; }
+    .create-folder-backdrop {
+      position: fixed; inset: 0; z-index: 3100;
+      display: none; align-items: center; justify-content: center;
+      padding: 1rem;
+      background: rgba(255, 252, 241, .28);
+      direction: rtl;
+      font-family: 'Rubik', sans-serif;
+    }
+    .create-folder-backdrop.is-open { display: flex; }
+    .create-folder-modal {
+      width: min(503px, calc(100vw - 1.5rem));
+      min-height: 270px;
+      box-sizing: border-box;
+      padding: 2.05rem 5.05rem 1.9rem;
+      border: 8px solid #FFE68A;
+      border-radius: 30px;
+      background: #FFFCF1;
+      box-shadow: 0 6px 0 rgba(116, 103, 56, .18), 0 11px 18px rgba(0, 0, 0, .22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: createFolderPop .22s cubic-bezier(.2, .9, .25, 1.1) forwards;
+    }
+    @keyframes createFolderPop {
+      from { opacity: 0; transform: scale(.94) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .create-folder-title {
+      margin: 0 0 2.25rem;
+      color: #000000;
+      font-size: clamp(1.5rem, 3vw, 1.75rem);
+      line-height: 1.1;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: -.02em;
+    }
+    .create-folder-input {
+      width: 100%;
+      height: 47px;
+      box-sizing: border-box;
+      border: 3px solid #FFE68A;
+      border-radius: 8px;
+      background: #FFF6D8;
+      color: #111111;
+      font: 700 1.1rem 'Rubik', sans-serif;
+      text-align: right;
+      direction: rtl;
+      padding: .35rem 1rem;
+      outline: none;
+      box-shadow: none;
+    }
+    .create-folder-input:focus { border-color: #FFD64A; background: #FFF3C8; }
+    .create-folder-actions {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 2.05rem;
+      margin-top: 2.5rem;
+      direction: rtl;
+    }
+    .create-folder-button {
+      min-width: 119px;
+      height: 53px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(0,0,0,.18);
+      cursor: pointer;
+      font-family: 'Rubik', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      transition: transform .15s ease, filter .15s ease, background .15s ease;
+    }
+    .create-folder-button:hover { transform: translateY(-1px); filter: brightness(.98); }
+    .create-folder-cancel { background: #FFF3C4; border-color: #D2C8A2; color: #000000; }
+    .create-folder-save { background: #FFDB4D; border-color: #DBBC49; color: #000000; }
+    .create-folder-save:disabled { opacity: .55; cursor: default; transform: none; }
+    @media (max-width: 760px) {
+      .create-folder-modal { min-height: 0; padding: 2rem 1.5rem 2rem; border-width: 8px; border-radius: 32px; }
+      .create-folder-title { margin-bottom: 2rem; font-size: clamp(1.7rem, 8vw, 2.1rem); }
+      .create-folder-input { height: 56px; font-size: 1.2rem; }
+      .create-folder-actions { gap: 1rem; margin-top: 2.4rem; }
+      .create-folder-button { min-width: 128px; height: 62px; font-size: 1.3rem; }
+    }
+
+    @media (max-width: 760px) {
+      .move-folder-backdrop { padding: 1rem; }
+      .move-folder-modal { width: min(410px, calc(100vw - 1.5rem)); min-height: 0; padding: 1.5rem 2.3rem 2rem; border-width: 5px; }
+      .move-folder-title { margin-bottom: 1.45rem; font-size: clamp(1.12rem, 6vw, 1.4rem); }
+      .move-folder-picker { gap: .5rem; }
+      .move-folder-viewport { width: min(330px, calc(100vw - 5rem)); }
+      .move-folder-list { gap: .65rem; }
+      .move-folder-card { flex-basis: 64px; width: 64px; height: 74px; min-width: 64px; max-width: 64px; min-height: 74px; max-height: 74px; border-width: 2px; font-size: .62rem; }
+      .move-folder-card img { width: 42px; height: 42px; }
+      .move-folder-name { width: 58px; max-width: 58px; }
+    }
+  </style>
+<link rel="stylesheet" href="css/demo.css"></head>
+<body class="dashboard-page">
+
+  <header class="topbar">
+    <span class="topbar-logo" style="cursor:default;">
+      <span class="logo-text-sm"><span class="brand-yellow">M</span>ind<span class="brand-yellow">P</span>lay <span class="logo-code-sm">code</span></span>
+    </span>
+    <div class="topbar-user">
+      <a href="admin.html" id="admin-link" class="btn-signout-sm"
+         style="display:none; background:#FFD85C; border-color:#111111; text-decoration:none;">
+        ניהול
+      </a>
+      <img id="user-avatar" src="" alt="" class="topbar-avatar" style="display:none;" />
+      <span id="user-name">...</span>
+      <div class="topbar-sep-bar"></div>
+      <button class="btn-signout-sm" id="sign-out-btn">התנתק</button>
+    </div>
+  </header>
+
+  <main class="dashboard-main">
+    <div class="dashboard-header">
+      <div>
+        <h1 class="dashboard-title" id="dashboard-title">הפרויקטים שלי</h1>
+        <p class="dashboard-subtitle" id="project-count">טוען...</p>
+        <div class="dashboard-inline-actions" id="dashboard-inline-actions" aria-label="פעולות תצוגה">
+          <button class="dashboard-inline-action" id="sort-projects-btn" type="button">
+            <img src="images/sort.png" alt="" class="dashboard-sort-icon sort-newest" aria-hidden="true" />
+            <span id="sort-projects-label">מיון</span>
+          </button>
+          <span class="dashboard-inline-sep" aria-hidden="true">|</span>
+          <button class="dashboard-inline-action" id="select-projects-btn" type="button" aria-pressed="false">
+            <span class="dashboard-action-checkbox" id="selection-action-checkbox" aria-hidden="true"></span>
+            <span>בחירה</span>
+          </button>
+          <button class="dashboard-bulk-move" id="bulk-move-btn" type="button" hidden>העבר</button>
+        </div>
+      </div>
+      <div class="dashboard-actions-top" dir="rtl">
+        <div class="project-search-wrap" role="search">
+          <div class="project-search-field" id="project-search-field">
+            <svg class="project-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+            <label class="project-search-status" for="project-search">חיפוש פרויקט לפי שם</label>
+            <input type="search" id="project-search" class="project-search-input"
+                   placeholder="חיפוש פרויקט" autocomplete="off" dir="rtl"
+                   aria-describedby="project-search-status" />
+            <span class="project-search-status" id="project-search-status" aria-live="polite"></span>
+          </div>
+        </div>
+        <button class="btn-dashboard-pill btn-dashboard-pill-main" id="new-project-btn">פרויקט חדש +</button>
+        <button class="btn-dashboard-pill" id="top-new-folder-btn">תיקייה חדשה</button>
+        <button class="btn-dashboard-pill" id="new-html-project-btn">פרויקט html</button>
+      </div>
+    </div>
+
+    <div class="folder-toolbar" id="folder-toolbar" style="display:none;"></div>
+
+    <div id="projects-grid" class="projects-grid">
+      <div class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Loading your projects...</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="dashboard-download-footer" dir="rtl">
+    <button class="btn-download-footer" id="download-btn">הורד את כל הפרויקטים</button>
+  </footer>
+
+
+  <div id="move-folder-modal" class="move-folder-backdrop" style="display:none;" aria-hidden="true">
+    <div class="move-folder-modal" role="dialog" aria-modal="true" aria-labelledby="move-folder-title">
+      <button class="move-folder-close" id="move-folder-close" type="button" aria-label="סגור">X</button>
+      <h2 class="move-folder-title" id="move-folder-title">לחצו על התיקייה אליה תרצו להעביר<br>את הפרויקטים שנבחרו</h2>
+      <div class="move-folder-picker" aria-label="בחירת תיקייה">
+        <button class="move-folder-arrow move-folder-arrow-left" id="move-folder-prev" type="button" aria-label="תיקיות קודמות" hidden></button>
+        <div class="move-folder-viewport">
+          <div class="move-folder-list" id="move-folder-list"></div>
+        </div>
+        <button class="move-folder-arrow move-folder-arrow-right" id="move-folder-next" type="button" aria-label="תיקיות נוספות" hidden></button>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div id="create-folder-modal" class="create-folder-backdrop" style="display:none;" aria-hidden="true">
+    <div class="create-folder-modal" role="dialog" aria-modal="true" aria-labelledby="create-folder-title">
+      <h2 class="create-folder-title" id="create-folder-title">שם התיקייה החדשה</h2>
+      <input class="create-folder-input" id="create-folder-input" type="text" maxlength="40" autocomplete="off" aria-label="שם התיקייה החדשה" />
+      <div class="create-folder-actions">
+        <button class="create-folder-button create-folder-cancel" id="create-folder-cancel" type="button">ביטול</button>
+        <button class="create-folder-button create-folder-save" id="create-folder-save" type="button">שמור</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New Project Modal -->
+  <div id="new-project-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal new-project-card" dir="rtl">
+      <h2 class="modal-title new-project-title">פרויקט חדש</h2>
+
+      <!-- Source toggle -->
+      <div class="type-selector new-project-source-toggle" style="margin-bottom:1.25rem;">
+        <button class="type-btn active" id="src-empty-btn">פרויקט חדש</button>
+        <button class="type-btn"        id="src-zip-btn">העלה תיקיית זיפ</button>
+      </div>
+
+      <div class="form-group">
+        <label for="project-title-input">שם הפרויקט</label>
+        <input type="text" id="project-title-input" placeholder="הפרויקט שלי" maxlength="40" />
+      </div>
+
+      <!-- ZIP section (hidden by default) -->
+      <div id="zip-section" style="display:none; margin-bottom:1.25rem;">
+        <label class="zip-drop-zone" id="zip-drop-zone" for="zip-file-input">
+          <span id="zip-drop-label">גרור תיקיית זיפ לכאן או לחץ בשביל להעלות</span>
+          <input type="file" id="zip-file-input" accept=".zip" style="display:none;" />
+        </label>
+        <div id="zip-preview" style="display:none; margin-top:.75rem; font-size:.82rem; color:#555; direction:rtl; text-align:right; line-height:1.8;">
+          <div id="zip-code-list"></div>
+          <div id="zip-img-list"></div>
+        </div>
+      </div>
+
+      <p id="zip-upload-status" class="zip-upload-status" aria-live="polite" hidden></p>
+
+      <div class="modal-actions modal-actions-equal">
+        <button class="btn-cancel btn-half" id="cancel-modal">ביטול</button>
+        <button class="btn-create btn-half" id="create-project-btn">שמור</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ZIP Image Rename Modal -->
+  <div id="zip-image-rename-modal" class="modal-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="zip-image-rename-title" aria-describedby="zip-image-rename-help">
+    <div class="modal image-rename-box zip-image-rename-box" dir="rtl">
+      <h2 class="modal-title image-rename-title" id="zip-image-rename-title">שינוי שמות תמונות</h2>
+      <p class="image-rename-help" id="zip-image-rename-help">
+        חלק משמות התמונות ארוכים מדי, לא תקינים או כפולים. בחר/י שם קצר באנגלית לכל תמונה כדי שאפשר יהיה להשתמש בה בקוד.
+      </p>
+      <div id="zip-image-rename-list" class="zip-image-rename-list"></div>
+      <div class="modal-actions image-rename-actions">
+        <button class="btn-cancel" id="zip-image-rename-cancel" type="button">ביטול</button>
+        <button class="btn-create" id="zip-image-rename-save" type="button">שמור</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div id="delete-modal" class="modal-backdrop" style="display:none;">
+    <div class="modal modal-sm delete-modal-box">
+      <h2 class="modal-title delete-modal-title" id="delete-modal-title">מחיקת פרויקט</h2>
+      <p class="modal-body-text delete-modal-text"><span id="delete-modal-subject">הפרויקט</span> <strong>“<span id="delete-project-name"></span>”</strong> יימחק לצמיתות.</p>
+      <div class="modal-actions delete-modal-actions">
+        <button class="btn-delete-cancel" id="cancel-delete">ביטול</button>
+        <button class="btn-delete-confirm" id="confirm-delete">מחק</button>
+      </div>
+    </div>
+  </div>
+
+<script type="module" src="./js/dashboard.js"></script></body></html>

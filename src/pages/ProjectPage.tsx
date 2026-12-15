@@ -1,3 +1,4 @@
+import MindPlay from "./MindPlay"
 import Wedding from "./Wedding"
 import Coding from '../components/Coding'
 import type { CSSProperties } from 'react'
@@ -73,7 +74,7 @@ export default function ProjectPage() {
   const sections = project.sections ?? []
   const chapters = sections.flatMap(section => section.chapter ? [section.chapter] : [])
   return <Page title={`${project.title} — Tal Rozen`} description={project.description}>
-    {project.slug === 'wedding-experience' ? <><Wedding/><div className="shell case-end"><NextProject current={project}/></div></> : project.slug === 'interactive-coding-exercises' ? <Coding/> : project.slug === 'instructor-onboarding' ? <Instructor project={project}/> : <>
+    {project.slug === 'mindplay-code' ? <><MindPlay/><div className="shell case-end"><NextProject current={project}/></div></> : project.slug === 'wedding-experience' ? <><Wedding/><div className="shell case-end"><NextProject current={project}/></div></> : project.slug === 'interactive-coding-exercises' ? <Coding/> : project.slug === 'instructor-onboarding' ? <Instructor project={project}/> : <>
     <ProjectHero project={project} />
     <div className={`shell case-body case-body-${project.slug}`} style={{ '--project-accent': project.accent } as CSSProperties}>
       {project.overview && <CaseStudySection section={{ title: 'Overview', text: project.overview }} />}

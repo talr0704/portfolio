@@ -1,0 +1,697 @@
+.mp {
+  --butter: #fff3c8;
+  --sun: #ffd63e;
+  --dark: #191924;
+  & h1,
+  & h2,
+  & h3 {
+    letter-spacing: -0.055em;
+  }
+  & h1 {
+    font-size: clamp(2.65rem, 6.7vw, 6.5rem);
+  }
+  & h2 {
+    font-size: clamp(2.25rem, 4.2vw, 4rem);
+    max-width: 20ch;
+  }
+  & h3 {
+    font-size: clamp(1.65rem, 2.5vw, 2.45rem);
+  }
+  & p {
+    color: #4b5049;
+    max-width: 64ch;
+    line-height: 1.65;
+  }
+  & p + p,
+  & h3 + p,
+  & h2 + p {
+    margin-top: 18px;
+  }
+  & section,
+  & header {
+    padding: clamp(48px, 5.5vw, 85px) 0;
+    scroll-margin-top: 50px;
+    border-bottom: 1px solid var(--rule);
+  }
+  & header {
+    padding-bottom: 28px;
+  }
+  & .mpHead,
+  & .mpPair,
+  & .mpChallenge,
+  & .mpColumns,
+  & .mpMotion,
+  & .mpTrace,
+  & .mpArchive {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(24px, 5vw, 76px);
+  }
+  & .mpHead {
+    margin-bottom: 32px;
+  }
+  & header .mpHead {
+    grid-template-columns: 1.45fr 1fr;
+    gap: 3%;
+    margin-bottom: 36px;
+    font-size: clamp(1rem, 1.26vw, 1.2rem);
+  }
+  & .mpTag {
+    font: 700 12px/1.45 var(--body);
+    text-transform: uppercase;
+    letter-spacing: 0.11em;
+    margin-bottom: 16px;
+    color: #5b604f;
+  }
+  & button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 15px;
+    background: none;
+    border: 1px solid #c7c8bb;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 4px;
+  }
+  & button:hover {
+    border-color: currentColor;
+  }
+  & button[aria-pressed="true"],
+  & .mpCTA {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+  }
+  & .mpCTA {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 18px;
+    font-size: 15px;
+    margin-top: 20px;
+    font-weight: 650;
+    border-radius: 4px;
+  }
+  & .mpCTA:hover {
+    background: var(--sun);
+    color: var(--ink);
+  }
+  & .mpHero {
+    position: relative;
+    aspect-ratio: 2.04;
+    background: #fbe180;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  & .mpHero img {
+    position: absolute;
+    width: 78%;
+    left: 5%;
+    top: 6%;
+    border: 4px solid #fffdf7;
+    border-radius: 9px;
+    box-shadow: 0 15px 36px #6f450f33;
+  }
+  & .mpHero img:nth-child(2) {
+    width: 32%;
+    top: auto;
+    bottom: 6%;
+    left: auto;
+    right: 3%;
+  }
+  & .mpBot {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    pointer-events: none;
+    display: block;
+  }
+  & .mpHero .mpBot {
+    position: absolute;
+    right: 0;
+    top: 3%;
+    width: 22%;
+    height: 52%;
+  }
+  & .mpFacts,
+  & .mpSamples {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3%;
+    margin-top: 25px;
+  }
+  & .mpFacts {
+    font-size: 14px;
+    color: #55584d;
+  }
+  & .mpFacts b {
+    display: block;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  & nav {
+    position: sticky;
+    top: 0;
+    background: var(--paper);
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  & nav a {
+    padding: 15px 0;
+    border-bottom: 3px solid transparent;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  & nav a[aria-current],
+  & nav a:hover {
+    border-color: #d2a000;
+  }
+  & nav select {
+    display: none;
+  }
+  & .mpChallenge {
+    grid-template-columns: 1.45fr 1fr;
+    margin-bottom: var(--section);
+    gap: 2%;
+  }
+  & .mpChallenge h2 {
+    max-width: 26ch;
+    font-size: clamp(1.9rem, 3.65vw, 3.4rem);
+  }
+  & .mpDesk {
+    aspect-ratio: 1;
+    background: var(--butter);
+    border-radius: 50%;
+    overflow: hidden;
+  }
+  & .mpChoices,
+  & .mpTools,
+  & .mpPrompt {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 22px 0;
+  }
+  & .mpPair {
+    grid-template-columns: 1fr 1.95fr;
+  }
+  & .mpScreen {
+    display: block;
+    position: relative;
+    min-width: 0;
+    background: #f3ead2;
+    overflow: hidden;
+  }
+  & .mpScreen img {
+    width: 100%;
+    height: auto;
+    animation: mpShow 0.35s ease-out;
+  }
+  & .mpScreen span {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 10px;
+    background: #212028;
+    color: white;
+    font-size: 12px;
+    border-radius: 3px;
+  }
+  & .mpRoute .mpChoices {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 24px;
+    counter-reset: step;
+  }
+  & .mpRoute button {
+    display: grid;
+    position: relative;
+    text-align: left;
+    justify-content: start;
+    gap: 4px;
+  }
+  & .mpRoute button:before {
+    counter-increment: step;
+    content: "0" counter(step);
+    font: 600 12px monospace;
+  }
+  & .mpRoute button:not(:last-child):after {
+    content: "";
+    width: 24px;
+    height: 2px;
+    background: #b5b6ac;
+    position: absolute;
+    left: calc(100% + 1px);
+    top: 50%;
+  }
+  & .mpRoute button[aria-pressed="true"]:after {
+    background: #da9300;
+    transform-origin: left;
+    animation: mpLine 0.45s ease;
+  }
+  & .mpGap {
+    margin-top: clamp(50px, 6vw, 90px);
+  }
+  & .mpConsole,
+  & .mpEngine {
+    background: var(--dark);
+    color: white;
+    padding: clamp(14px, 2.1vw, 32px);
+    scroll-margin-top: 62px;
+  }
+  & .mpTools {
+    margin: 0;
+  }
+  & .mpTools button,
+  & .mpEngine button {
+    border-color: #ffffff52;
+  }
+  & .mpTools button:hover,
+  & .mpEngine button:hover {
+    border-color: var(--sun);
+  }
+  & .mpTools button:first-child,
+  & .mpEngine button[aria-pressed="true"],
+  & .mpPrompt button {
+    background: var(--sun);
+    color: #161619;
+    border-color: transparent;
+  }
+  & .mpTools button:nth-child(3) {
+    margin-left: auto;
+  }
+  & .mpPrompt {
+    justify-content: space-between;
+    font-size: 14px;
+    color: #eceaf5;
+    min-height: 42px;
+  }
+  & .mpPrompt code {
+    color: #ffd963;
+  }
+  & .mpConsole iframe {
+    display: block;
+    border: none;
+    width: 100%;
+    height: clamp(540px, 52vw, 710px);
+    background: #fef7e2;
+  }
+  & small {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  & .mpConsole small {
+    display: block;
+    margin-top: 16px;
+    color: #d0cfda;
+  }
+  & .mpFull {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  & .mpFull iframe {
+    flex: 1;
+    min-height: 400px;
+  }
+  & .mpSamples button {
+    display: block;
+    border: 0;
+    text-align: left;
+    padding: 0;
+    font-size: 18px;
+    border-bottom: 1px solid var(--rule);
+    border-radius: 0;
+  }
+  & .mpSamples img {
+    width: 100%;
+    aspect-ratio: 1.45;
+    object-fit: cover;
+  }
+  & .mpSamples b,
+  & .mpRelated a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+  }
+  & .mpSamples button:hover b,
+  & .mpRelated a:hover {
+    text-decoration: underline;
+  }
+  & .mpTokens {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  & .mpTokens > div {
+    padding: 36px 18px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #12130d;
+  }
+  & .mpTokens small {
+    display: block;
+    font-family: monospace;
+    margin-top: 4px;
+  }
+  & details {
+    margin-top: 28px;
+    border-top: 1px solid var(--rule);
+  }
+  & summary {
+    padding: 18px 0;
+    font-weight: 600;
+  }
+  & .mpArchive {
+    gap: 18px;
+  }
+  & .mpMotion {
+    grid-template-columns: 1.1fr 1fr;
+    background: #fff3c8;
+    padding: 4%;
+    gap: 4%;
+  }
+  & .mpMotion button {
+    border-color: #948047;
+  }
+  & .mpStage {
+    height: clamp(360px, 40vw, 540px);
+  }
+  & .mpMotion .mpText {
+    border: 0;
+    text-decoration: underline;
+    padding: 4px 0;
+  }
+  & .mpEngine {
+    padding: 4%;
+  }
+  & .mpEngine .mpChoices {
+    margin-top: 0;
+  }
+  & .mpEngine ol {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    list-style: none;
+    padding: 0;
+    gap: 2px;
+    margin: 44px 0;
+  }
+  & .mpEngine li {
+    font: 600 clamp(16px, 1.6vw, 24px) / 1.25 var(--heading);
+    border-top: 2px solid #ffd63e;
+    padding: 18px 12px 6px 0;
+    animation: mpShow 0.45s backwards;
+  }
+  & .mpEngine li:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+  & .mpEngine li:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  & .mpEngine li:nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  & .mpEngine small {
+    color: #ffd63e;
+    display: block;
+    margin-bottom: 10px;
+  }
+  & .mpTrace p {
+    color: #eeecf4;
+  }
+  & pre {
+    font: 14px/1.65 monospace;
+    background: #29293a;
+    color: #d0fae9;
+    padding: 20px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  & .mpColumns {
+    align-items: start;
+  }
+  & .mpColumns small {
+    display: block;
+    margin-top: 16px;
+  }
+  & .mpRelated a {
+    border-top: 1px solid var(--rule);
+    font: 700 clamp(18px, 2.1vw, 28px) / 1.3 var(--heading);
+    padding: 22px 0;
+  }
+  & .mpRelated svg {
+    flex: none;
+  }
+  & :is(.mpHead, .mpPair, .mpMotion, .mpColumns, .mpTrace, .mpChallenge) > * {
+    min-width: 0;
+  }
+}
+body:has(.mpFull) {
+  overflow: hidden;
+}
+@keyframes mpShow {
+  from {
+    opacity: 0.25;
+    transform: translateY(6px);
+  }
+}
+@keyframes mpLine {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (max-width: 900px) {
+  .mp {
+    & nav a {
+      display: none;
+    }
+    & nav select {
+      display: block;
+      width: 100%;
+      font: 600 15px var(--body);
+      background: none;
+      border: 0;
+      height: 50px;
+      color: var(--ink);
+    }
+    & .mpHead,
+    & header .mpHead,
+    & .mpPair,
+    & .mpMotion,
+    & .mpColumns,
+    & .mpTrace {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    & .mpRoute .mpChoices {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px 24px;
+    }
+    & .mpRoute button:nth-child(3):after {
+      display: none;
+    }
+    & .mpConsole iframe {
+      height: 760px;
+    }
+    & .mpHero img {
+      border-width: 2px;
+    }
+  }
+}
+@media (max-width: 620px) {
+  .mp {
+    & .mpFacts,
+    & .mpChallenge,
+    & .mpArchive {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    & .mpDesk {
+      width: 80%;
+      margin: auto;
+    }
+    & .mpHero {
+      aspect-ratio: 1.27;
+    }
+    & .mpHero img:first-child {
+      width: 94%;
+      left: 3%;
+      top: 5%;
+    }
+    & .mpHero img:nth-child(2) {
+      width: 49%;
+      bottom: 4%;
+    }
+    & .mpHero .mpBot {
+      width: 32%;
+      height: 48%;
+      left: 6%;
+      top: auto;
+      bottom: 0;
+    }
+    & .mpTokens,
+    & .mpEngine ol {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    & .mpSamples {
+      gap: 8px;
+    }
+    & .mpSamples button {
+      font-size: 13px;
+    }
+    & .mpSamples b {
+      align-items: start;
+      gap: 2px;
+    }
+    & .mpSamples img {
+      aspect-ratio: 1;
+      object-fit: contain;
+    }
+    & .mpSamples svg {
+      display: none;
+    }
+    & .mpRoute .mpChoices {
+      gap: 8px;
+    }
+    & .mpRoute button:after {
+      display: none;
+    }
+    & button {
+      font-size: 13px;
+      padding: 10px;
+    }
+    & .mpTools {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    & .mpTools button:nth-child(3) {
+      margin: 0;
+    }
+    & .mpConsole:not(.mpFull) {
+      margin-inline: -12px;
+      padding: 9px;
+    }
+    & .mpConsole .mpPrompt {
+      margin: 12px 0;
+    }
+    & .mpFull iframe {
+      min-height: 590px;
+    }
+    & .mpStage {
+      height: 300px;
+    }
+    & .mpEngine ol {
+      gap: 15px;
+    }
+    & .mpRoute button {
+      padding: 9px 4px;
+      font-size: 12px;
+      text-align: center;
+      justify-content: center;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp *,
+  .mp *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.mp .mpDesk {
+  position: relative;
+  overflow: visible;
+}
+.mp .mpDesk svg {
+  position: absolute;
+  inset: -2%;
+  width: 104%;
+  pointer-events: none;
+}
+.mp .mpDesk iframe {
+  position: relative;
+}
+.mp .mpTools button:first-child[aria-pressed="false"] {
+  background: transparent;
+  color: white;
+  border-color: #ffffff52;
+}
+.mp .mpTools button[aria-pressed="true"] {
+  background: var(--sun);
+  color: var(--dark);
+}
+.mp .mpGuide li {
+  padding: 8px 0;
+}
+.mp .mpWalk {
+  border-top: 1px solid #ffffff38;
+  padding-top: 20px;
+}
+.mp .mpWalk .mpChoices button {
+  border: 0;
+  color: #ddd;
+  font-size: 13px;
+  padding: 6px 10px;
+}
+.mp .mpWalk .mpChoices button[aria-pressed="true"] {
+  color: var(--dark);
+}
+.mp .mpAnnotated {
+  position: relative;
+}
+.mp .mpAnnotated span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #242234;
+  color: white;
+  border: 2px solid white;
+  box-shadow: 0 0 0 6px #ffbe39ae;
+  transition:
+    left 0.3s,
+    top 0.3s;
+}
+.mp .mpTrace pre {
+  margin-bottom: 0;
+}
+.mp .mpHero img:nth-child(2) {
+  width: 29%;
+  right: 2%;
+  bottom: 3%;
+}
+.mp .mpHero .mpBot {
+  right: 1%;
+  width: 18%;
+}
+@media (max-width: 620px) {
+  .mp .mpHero img:nth-child(2) {
+    width: 46%;
+    bottom: 4%;
+  }
+  .mp .mpHero .mpBot {
+    width: 32%;
+  }
+  .mp .mpSamples img {
+    aspect-ratio: 1.25;
+    object-fit: cover;
+  }
+}

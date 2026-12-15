@@ -1,0 +1,120 @@
+@font-face {
+  font-family: "Instrument Sans";
+  src: url(../fonts/instrument-sans-latin-500-normal.woff2);
+}
+@font-face {
+  font-family: "Cascadia Code";
+  src: url(../fonts/cascadia-code-latin-500-normal.woff2);
+}
+@font-face {
+  font-family: Rubik;
+  src: url(../../rsvp/fonts/rubik-hebrew-500-normal.woff2);
+}
+#topbar-signout-btn,
+.topbar-sep,
+#sign-out-btn,
+#view-btn,
+#download-btn,
+.images-view-actions,
+#new-project-btn,
+.new-project-source-toggle,
+#resize-handle,
+#src-zip-btn,
+#src-empty-btn,
+[hidden] {
+  display: none !important;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #1f65c8;
+  outline-offset: 1px;
+}
+#images-view-grid {
+  font: 14px "Instrument Sans";
+  text-align: center;
+}
+#html-preview {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+@media (max-width: 880px) {
+  .editor-page .editor-layout {
+    flex-direction: column;
+    padding: 5px;
+    gap: 6px;
+  }
+  .editor-page .editor-topbar .topbar-row-1 {
+    display: none;
+  }
+  .editor-page .topbar-row-2,
+  .dashboard-header,
+  .dashboard-actions {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 6px;
+    padding: 6px;
+  }
+  .editor-page .topbar-breadcrumb,
+  .editor-page .topbar-actions {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .editor-page .project-title-input {
+    width: 135px;
+  }
+  .editor-page .file-tabs {
+    flex-wrap: wrap;
+    overflow: visible;
+    white-space: normal;
+    height: auto;
+  }
+  .editor-page .file-tab-icons {
+    margin-left: auto;
+  }
+  .editor-page .code-panel,
+  .editor-page .output-panel {
+    min-height: 0;
+  }
+  .dashboard-main {
+    padding: 10px;
+  }
+  .dashboard-page .projects-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
+}
+@media (max-width: 510px) {
+  .editor-page .topbar-row-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+  .editor-page .topbar-breadcrumb {
+    width: 100%;
+    justify-content: start;
+  }
+  .editor-page .topbar-actions {
+    justify-content: end;
+    width: 100%;
+  }
+  .editor-page .topbar-actions button {
+    padding-inline: 10px;
+  }
+  .editor-page .file-tabs {
+    padding: 3px;
+  }
+  .editor-page .code-file-tab {
+    font-size: 12px;
+  }
+  .editor-page .project-title-input {
+    max-width: 42vw;
+  }
+  .editor-page .remix-banner {
+    padding: 4px;
+    font-size: 13px;
+  }
+  .dashboard-page .modal,
+  .dashboard-page .create-folder-dialog {
+    max-width: 94vw;
+  }
+}

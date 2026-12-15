@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindPlay</title>
+  
+  <link rel="stylesheet" href="css/codemirror.css"><link rel="stylesheet" href="css/dracula.css"><link rel="stylesheet" href="css/style.css?v=vivid-command-palette-restored-output-background" />
+  <style>
+    .cm-s-default.CodeMirror {
+      background: #ffffff;
+    }
+  </style>
+<link rel="stylesheet" href="css/demo.css"></head>
+<body class="editor-page">
+
+  <!-- Top bar (2 rows) -->
+    <div class="remix-banner" id="remix-banner" style="background:#FFB2BC;">
+    מצב עריכה חופשית – שינויים לא יישמרו. בשביל לשמור לחצו על <strong>שמור עותק</strong>
+  </div>
+<header class="editor-topbar">
+
+    <!-- Row 1: Logo · User info -->
+    <div class="topbar-row-1">
+      <div class="topbar-r1-left"></div>
+      <div class="topbar-r1-center">
+        <a href="dashboard.html" class="topbar-logo-sm" dir="ltr" style="text-decoration:none;color:inherit;">
+          <span class="brand-yellow">M</span>ind<span class="brand-yellow">P</span>lay<span class="brand-code-sm">code</span>
+        </a>
+      </div>
+      <div class="topbar-r1-right">
+        <span id="topbar-avatar" class="topbar-avatar">?</span>
+        <span id="topbar-email"  class="topbar-email"></span>
+        <span class="topbar-sep">|</span>
+        <button class="btn-signout-top" id="topbar-signout-btn" type="button" aria-label="sign out">
+          <img src="images/logout.png" alt="" class="topbar-icon" />
+          <span>sign out</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Row 2: Breadcrumb · Actions -->
+    <div class="topbar-row-2">
+      <div class="topbar-breadcrumb">
+        <a href="dashboard.html" class="breadcrumb-link">My Projects</a>
+        <span class="breadcrumb-sep">/</span>
+        <input type="text" id="project-title" class="project-title-input" value="Loading..." maxlength="40" />
+      </div>
+      <div class="topbar-actions">
+        <span id="save-status" class="save-status"></span>
+        <button class="btn-theme"  id="theme-toggle-btn" type="button" aria-label="toggle theme">
+          <img id="theme-icon" src="images/moon.png" alt="toggle theme" class="topbar-icon" />
+        </button>
+        <button class="btn-action" id="share-btn" type="button">שתף</button>
+        <button class="btn-action" id="view-btn"  type="button">פרסם</button>
+        <button class="btn-save"   id="save-btn"  type="button">שמור</button>
+      </div>
+    </div>
+
+  </header>
+
+  <!-- Hidden file inputs -->
+  <input type="file" id="image-file-input" accept="image/png,image/jpeg,image/gif,image/webp,image/svg+xml,image/bmp" style="display:none;" />
+  <input type="file" id="code-file-input"  accept=".py,.html,.css,.js,.txt,.json,.md,.csv" style="display:none;" />
+
+  <!-- Editor layout -->
+  <div class="editor-layout">
+
+    <!-- Left: code panel -->
+    <div class="code-panel" id="code-panel">
+      <div class="file-tabs" id="file-tabs"></div>
+
+      <!-- Code editor (default view) -->
+      <div class="cm-wrapper" id="cm-wrapper">
+        <textarea id="code-textarea"></textarea>
+      </div>
+
+      <!-- Images view (shown when image library button is active) -->
+      <div id="images-view" style="display:none;">
+        <div class="images-view-toolbar">
+          <span id="images-view-count" class="images-view-count">0 תמונות</span>
+          <div class="images-view-actions">
+            <label class="btn-img-upload" for="image-file-input" title="העלה תמונה">
+              <img src="images/upload.png" alt="upload" class="btn-icon" /> העלה
+            </label>
+            <button class="btn-img-delete-all" id="delete-all-images-btn" title="מחק את כל התמונות">
+              <img src="images/bin.png" alt="delete" class="btn-icon" /> מחק הכל
+            </button>
+          </div>
+        </div>
+        <div id="images-view-grid" class="images-view-grid"></div>
+      </div>
+    </div>
+
+    <!-- Resize handle -->
+    <div class="resize-handle" id="resize-handle"></div>
+
+    <!-- Right: output panel -->
+    <div class="output-panel" id="output-panel">
+
+      <!-- Fixed top toolbar: font controls + Run -->
+      <div class="output-topbar">
+        <div class="output-font-btns">
+          <button class="btn-font-sm" id="font-dec-btn" type="button" title="Decrease font size"><span class="btn-font-symbol">−</span></button>
+          <button class="btn-font-lg" id="font-inc-btn" type="button" title="Increase font size"><span class="btn-font-symbol">+</span></button>
+        </div>
+      </div>
+
+      <!-- Output body: canvas on TOP, console on BOTTOM -->
+      <div class="output-body">
+
+        <!-- Before first run: placeholder fills the body -->
+        <div id="output-placeholder" class="output-placeholder">
+          <span>לחץ <strong>▶ Run</strong> כדי לראות תוצאה</span>
+        </div>
+
+        <!-- HTML preview: fills entire body for HTML projects -->
+        <div id="html-output-section" class="output-html-section" style="display:none;">
+          <iframe id="html-preview" class="html-preview" sandbox="allow-scripts" title="Local HTML output" referrerpolicy="no-referrer"></iframe>
+          <div class="html-refresh-bar">
+            <button class="btn-clear" id="refresh-preview-btn">↺ רענן</button>
+          </div>
+        </div>
+
+        <!-- VISUAL AREA (TOP): turtle canvas when running turtle -->
+        <div id="turtle-output-section" class="output-canvas-area" style="display:none;">
+          <div id="turtle-canvas"></div>
+        </div>
+
+        <!-- Drag handle between canvas and console -->
+        <div id="turtle-resize-handle" class="turtle-v-resize" style="display:none;"></div>
+
+        <!-- CONSOLE AREA (BOTTOM): always at bottom, expands to fill when no canvas -->
+        <div id="python-output-section" class="output-console-area" style="display:none;">
+          <div class="console-header">
+            <span class="console-label">פלט:</span>
+            <button class="btn-clear" id="clear-btn">נקה</button>
+          </div>
+          <!-- input() prompts are appended inline inside #output-area so print/input order is preserved. -->
+          <div id="output-area" class="output-area"></div>
+        </div>
+
+      </div><!-- .output-body -->
+    </div>
+  </div><!-- .editor-layout -->
+
+  <!-- Share toast -->
+  <div id="share-toast" class="share-toast" aria-live="polite"></div>
+
+  <!-- Custom confirm modal (replaces browser confirm()) -->
+  <div id="confirm-modal" class="confirm-backdrop" style="display:none;" role="dialog" aria-modal="true">
+    <div class="confirm-box">
+      <p id="confirm-msg" class="confirm-msg"></p>
+      <div class="confirm-actions">
+        <button id="confirm-ok"     class="btn-confirm-ok">מחק</button>
+        <button id="confirm-cancel" class="btn-confirm-cancel">ביטול</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rename file modal -->
+  <div id="rename-modal" class="confirm-backdrop" style="display:none;" role="dialog" aria-modal="true">
+    <div class="confirm-box">
+      <p class="confirm-msg">שינוי שם קובץ</p>
+      <input type="text" id="rename-input" class="rename-modal-input" maxlength="80" dir="ltr" autocomplete="off" />
+      <div class="confirm-actions">
+        <button id="rename-ok"     class="btn-confirm-ok" style="background:var(--accent);color:#111;">שמור</button>
+        <button id="rename-cancel" class="btn-confirm-cancel">ביטול</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image rename modal -->
+  <div id="image-rename-modal" class="confirm-backdrop image-rename-backdrop" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="image-rename-title" aria-describedby="image-rename-help image-rename-error">
+    <div class="confirm-box image-rename-box" dir="rtl">
+      <button id="image-rename-close" class="image-rename-close" type="button" aria-label="סגור">×</button>
+      <h2 id="image-rename-title" class="image-rename-title">בחרו שם קצר לתמונה</h2>
+      <p id="image-rename-help" class="image-rename-help">שם התמונה ארוך או מכיל תווים שלא ניתן להשתמש בהם בקוד.<br>בחרו שם קצר באנגלית.</p>
+      <p id="image-rename-original" class="image-rename-file"></p>
+      <label class="image-rename-label" for="image-rename-input">שם התמונה בקוד</label>
+      <input type="text" id="image-rename-input" class="image-rename-input" maxlength="40" dir="ltr" autocomplete="off" placeholder="לדוגמה: player" />
+      <p id="image-rename-error" class="image-rename-error" aria-live="polite"></p>
+      <p id="image-rename-preview" class="image-rename-preview" dir="ltr"></p>
+      <div class="confirm-actions image-rename-actions">
+        <button id="image-rename-save" class="btn-confirm-ok" type="button" disabled>שמירה והעלאה</button>
+        <button id="image-rename-cancel" class="btn-confirm-cancel" type="button">ביטול</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab pencil context menu -->
+  <div id="tab-menu" class="tab-context-menu" style="display:none;" role="menu">
+    <button id="tab-menu-rename" class="tab-menu-item">✏ שנה שם</button>
+    <button id="tab-menu-delete" class="tab-menu-item tab-menu-item-delete">🗑 מחק</button>
+  </div>
+
+  <!-- Skulpt -->
+<script src="js/cm.js"></script><script type="module" src="./js/editor.js"></script></body></html>

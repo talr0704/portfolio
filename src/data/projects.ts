@@ -125,7 +125,7 @@ export const projects: Project[] = [
     type: 'Professional · MindPlay',
     disciplines: ['Brand & Web Design', 'Visual Identity', 'UI/UX & Product Design', 'Illustration & Game Art', 'Motion & Animation', 'Creative Development', learningFilter],
     role: 'End-to-end product design, learning experience, illustration and development',
-    technologies: ['React', 'JavaScript', 'HTML/CSS', 'Firebase'],
+    technologies: ["JavaScript", "HTML/CSS", "CodeMirror", "Skulpt", "Firebase"],
     title: 'MindPlay Code',
     description: 'A playful coding platform that helps young learners write, run and organize their own projects.',
     subtitle: 'Making coding accessible, playful and intuitive.',
