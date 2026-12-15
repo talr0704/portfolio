@@ -3,8 +3,7 @@
   font-style: normal;
   font-display: swap;
   font-weight: 400;
-  src: url("./fonts/GveretLevin-Regular.woff2")
-    format("woff2");
+  src: url("./fonts/GveretLevin-Regular.woff2") format("woff2");
 }
 
 /* The gouache invitation is only used by the guest routes. */
@@ -617,95 +616,114 @@
 
 .guest-site .ceremony-scene {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: 1fr minmax(305px, 1fr);
+  gap: 24px;
   align-items: center;
-  gap: clamp(5px, 2vw, 18px);
 }
-
 .guest-site .event-chuppah {
-  display: block;
   width: 100%;
   height: auto;
+  display: block;
+  margin: auto;
 }
-
 .guest-site .event-directions {
-  min-width: 0;
+  width: 100%;
+  max-width: 374px;
+  margin: auto;
 }
-
 .guest-site .event-directions p {
-  margin: 5px 0;
-  justify-content: flex-start;
+  margin: 0 0 10px;
+  justify-content: start;
   text-align: start;
-  font-size: clamp(0.76rem, 3.35vw, 1.2rem);
-  line-height: 1.32;
+  font-size: clamp(1rem, 2.45vw, 1.12rem);
+  line-height: 1.45;
+  gap: 12px;
+  text-wrap: balance;
 }
-
-.guest-site .event-parking .event-detail-icon {
-  width: 18px;
-  height: 18px;
+.guest-site .event-directions p .event-detail-icon {
+  width: 21px;
+  height: 21px;
 }
-
 .guest-site .event-action {
   display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 6px;
   width: 100%;
-  min-height: 42px;
-  padding: 5px 6px;
-  margin-top: 7px;
-  font-size: clamp(0.76rem, 2.9vw, 0.88rem);
-  line-height: 1.2;
+  font-size: 16px;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition:
+    transform 0.16s,
+    background-color 0.16s;
 }
-
 .guest-site .waze-action {
-  background: radial-gradient(ellipse at 40% 20%, #4d6619, #344b0c);
-  border-color: #1d421d;
-  color: var(--paper);
+  margin-top: 18px;
+  background: #385e2d;
+  color: #fffdf5;
 }
-
 .guest-site .waze-action:hover {
-  background: #264a25;
+  background: #25471f;
 }
-
 .guest-site .gift-actions {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
-  margin-top: 8px;
-  container-type: inline-size;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 10px;
 }
-
 .guest-site .gift-action {
-  display: grid;
-  grid-template-columns: 24px minmax(0, 1fr);
-  min-height: 48px;
-  margin-top: 0;
-  padding-inline: 12px;
-  gap: 6px;
-  background: radial-gradient(ellipse at 35% 20%, #faf4df, #f2ecd5);
   border-color: #697640;
+  font-size: 15px;
 }
-
-.guest-site .gift-action:only-child {
-  grid-column: 1 / -1;
-}
-
 .guest-site .gift-action:hover {
-  background: #ebe5c8;
+  background: #ede5c6;
 }
-
-.guest-site .gift-service {
-  display: block;
+.guest-site .event-action:active {
+  transform: scale(0.97);
 }
-
-@container (width < 230px) {
-  .guest-site .gift-action {
-    grid-template-columns: 14px minmax(0, 1fr);
-    padding-inline: 3px;
-    gap: 3px;
-    font-size: clamp(0.625rem, 7cqi, 0.76rem);
+.guest-site .event-preview {
+  border: 1px solid #aeaf89;
+  border-radius: 16px;
+  background: #fff9ec;
+  color: var(--ink);
+  text-align: center;
+  padding: 22px;
+  width: min(330px, 90%);
+  box-shadow: 0 10px 45px #27320e29;
+}
+.guest-site .event-preview::backdrop {
+  background: #202d1666;
+}
+.guest-site .event-preview img {
+  width: 42px;
+  height: 42px;
+}
+.guest-site .event-preview h3 {
+  margin: 12px 0;
+  font-size: 21px;
+}
+.guest-site .event-preview p {
+  line-height: 1.55;
+  margin-bottom: 20px;
+}
+@media (max-width: 600px) {
+  .guest-site .ceremony-scene {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding-inline: 6px;
   }
-
-  .guest-site .gift-action .event-detail-icon {
-    width: 14px;
-    height: 14px;
+  .guest-site .event-chuppah {
+    max-width: 250px;
+  }
+}
+@media (max-width: 338px) {
+  .guest-site .gift-actions {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guest-site .event-action {
+    transition: none;
   }
 }

@@ -1,3 +1,4 @@
+import Packaging from "./Packaging";
 import { useState, useEffect, useRef } from "react";
 import "../styles/wedding.css";
 
@@ -161,10 +162,7 @@ function Gallery({ host = false }: { host?: boolean }) {
 }
 function Artwork() {
   const [layer, set] = useState(0),
-    [motion, play] = useState(0),
-    [angle, turn] = useState(-22),
-    [box, swap] = useState(0);
-  const net = root + (box ? "sunset.webp" : "net.png");
+    [motion, play] = useState(0);
   const scene = useRef<HTMLIFrameElement>(null),
     portrait = useRef<HTMLIFrameElement>(null);
   function isolate(n: number) {
@@ -290,53 +288,7 @@ function Artwork() {
             model to see how each panel crops the same painted landscape.
           </p>
         </div>
-        <Tabs
-          items={["Spring meadow", "Sunset study"]}
-          label="Carton artwork"
-          value={box}
-          select={swap}
-        />
-        <div className="wrSplit wrPackaging">
-          <figure>
-            <img
-              src={net}
-              alt="Original flat carton with four illustrated panels and folding tabs"
-              loading="lazy"
-            />
-            <figcaption>Original dieline</figcaption>
-          </figure>
-          <figure>
-            <div className="wrStage">
-              <div
-                style={{
-                  transform: "rotateX(-10deg) rotateY(" + angle + "deg)",
-                }}
-              >
-                {[2, 3, 0, 1].map((n, i) => (
-                  <span
-                    key={n}
-                    style={{
-                      backgroundImage: "url(" + net + ")",
-                      backgroundPositionX: [9, 39, 69, 99][n] + "%",
-                      transform: "rotateY(" + i * 90 + "deg) translateZ(65px)",
-                    }}
-                  />
-                ))}
-              </div>
-            </div>
-            <label>
-              3D concept · Rotate{" "}
-              <input
-                aria-label="Rotate box"
-                type="range"
-                min="-180"
-                max="180"
-                value={angle}
-                onChange={(e) => turn(+e.target.value)}
-              />
-            </label>
-          </figure>
-        </div>
+        <Packaging />
       </section>
     </>
   );
@@ -564,6 +516,17 @@ export default function Wedding() {
               }
             >
               Jump to RSVP ↓
+            </button>{" "}
+            <button
+              className="wrLink"
+              style={{ marginInlineStart: 20 }}
+              onClick={() =>
+                guest.current?.contentDocument
+                  ?.querySelector(".invitation-logistics")
+                  ?.scrollIntoView({ block: "center" })
+              }
+            >
+              Event details ↓
             </button>
             <iframe
               key={version}
@@ -578,7 +541,8 @@ export default function Wedding() {
         </div>
         <small>
           Interactive Hebrew demo · Use fictional details only. Changes stay in
-          this tab. Maps, gifts and external messaging are disabled.
+          this tab. Directions and gifts open local previews. No messages are
+          sent.
         </small>
         <Gallery />
         <div className="wrHead">

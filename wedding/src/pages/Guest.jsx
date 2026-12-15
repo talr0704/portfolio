@@ -345,42 +345,7 @@ function Invitation({ token }) {
                 <Art name="event-parking" className="event-detail-icon" />
                 <span>{event.parking}</span>
               </p>
-              <a
-                className="guest-action guest-icon-action event-action waze-action"
-                aria-disabled="true"
-                title="לא פעיל בהדגמה"
-              >
-                <Art name="event-waze" className="event-detail-icon" />
-                ניווט לגן
-              </a>
-              <div className="gift-actions">
-                <a
-                  className="guest-action guest-icon-action event-action gift-action"
-                  aria-disabled="true"
-                  title="לא פעיל בהדגמה"
-                >
-                  <Art name="bit-gift" className="event-detail-icon" />
-                  <span>
-                    שליחת מתנה{" "}
-                    <span className="gift-service">
-                      ב־<bdi>bit</bdi>
-                    </span>
-                  </span>
-                </a>
-                <a
-                  className="guest-action guest-icon-action event-action gift-action"
-                  aria-disabled="true"
-                  title="לא פעיל בהדגמה"
-                >
-                  <Art name="bit-gift" className="event-detail-icon" />
-                  <span>
-                    שליחת מתנה{" "}
-                    <span className="gift-service">
-                      ב־<bdi>PayBox</bdi>
-                    </span>
-                  </span>
-                </a>
-              </div>
+              <EventActions />
             </div>
           </div>
         </section>
@@ -428,5 +393,66 @@ function ArrivalFields({ inv, form, setForm }) {
         </Field>
       ))}
     </div>
+  );
+}
+
+function EventActions() {
+  const [service, select] = useState("");
+  const dialog = useRef(null);
+  function preview(name) {
+    select(name);
+    dialog.current.showModal();
+  }
+  return (
+    <>
+      <button
+        type="button"
+        className="guest-action event-action waze-action"
+        onClick={() => preview("Waze")}
+      >
+        <Art name="event-waze" className="event-detail-icon" /> ניווט לגן
+      </button>
+      <div className="gift-actions">
+        {["bit", "PayBox"].map((name) => (
+          <button
+            type="button"
+            key={name}
+            className="guest-action event-action gift-action"
+            onClick={() => preview(name)}
+          >
+            <Art name="bit-gift" className="event-detail-icon" />
+            <span>
+              מתנה ב־<bdi dir="ltr">{name}</bdi>
+            </span>
+          </button>
+        ))}
+      </div>
+      <dialog
+        ref={dialog}
+        className="event-preview"
+        aria-labelledby="preview-title"
+        aria-describedby="preview-text"
+      >
+        <Art
+          name={service === "Waze" ? "event-waze" : "bit-gift"}
+          className="event-detail-icon"
+        />
+        <h3 id="preview-title">
+          {service === "Waze" ? "ניווט" : "שליחת מתנה"} ב־<bdi>{service}</bdi>
+        </h3>
+        <p id="preview-text">
+          {service === "Waze"
+            ? "בהזמנה המקורית הכפתור פותח מסלול למקום האירוע. בהדגמה הזו לא נפתח מסלול."
+            : "בהזמנה המקורית הכפתור פותח את אפליקציית התשלום. זו הדגמה בלבד, ללא העברת כסף."}
+        </p>
+        <button
+          type="button"
+          className="guest-action"
+          onClick={() => dialog.current.close()}
+        >
+          חזרה להזמנה
+        </button>
+      </dialog>
+    </>
   );
 }

@@ -306,47 +306,6 @@
   & .wrSplit + .wrHead {
     margin-top: 80px;
   }
-  & .wrPackaging {
-    background: white;
-    text-align: center;
-    padding: 32px;
-  }
-  & .wrPackaging img {
-    margin: auto;
-  }
-  & .wrPackaging input {
-    accent-color: var(--forest);
-    vertical-align: middle;
-  }
-  & .wrStage {
-    perspective: 760px;
-    height: 270px;
-    display: grid;
-    place-items: center;
-  }
-  & .wrStage div {
-    position: relative;
-    transform-style: preserve-3d;
-    width: 130px;
-    height: 198px;
-  }
-  & .wrStage span,
-  & .wrStage div:before {
-    position: absolute;
-    inset: 0;
-    background-size: 430% auto;
-    background-position-y: 39%;
-    backface-visibility: hidden;
-  }
-  & .wrStage div:before {
-    content: "";
-    height: 130px;
-    background: #aad971;
-    transform: rotateX(90deg) translateZ(65px);
-  }
-  & .wrStage span:nth-child(even) {
-    filter: brightness(0.87);
-  }
   & .wrHost {
     height: min(830px, 82vh);
     border: 1px solid var(--rule);
@@ -476,9 +435,7 @@
     & .wrStrip {
       grid-template-columns: repeat(3, 1fr);
     }
-    & .wrPackaging {
-      padding: 16px;
-    }
+
     & .wrWide a {
       padding: 10px 10px 30px;
     }

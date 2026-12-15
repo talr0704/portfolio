@@ -1,0 +1,177 @@
+.wr .pack {
+  & .packOptions,
+  & .packTools {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  & button {
+    padding: 10px 14px;
+    border: 1px solid #bcc4b4;
+    border-radius: 24px;
+    line-height: 1.4;
+  }
+  & button:hover {
+    border-color: #354d30;
+  }
+  & button[aria-pressed="true"] {
+    background: #354d30;
+    color: white;
+  }
+  & .packBoard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 30%);
+    gap: 4%;
+    align-items: center;
+    margin-top: 24px;
+  }
+  & aside {
+    display: grid;
+    gap: 20px;
+  }
+  & aside h3 {
+    font-size: clamp(28px, 3vw, 42px);
+  }
+  & aside .packOptions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  & aside .packOptions:last-child {
+    border-top: 1px solid var(--rule);
+    padding-top: 20px;
+    grid-template-columns: auto auto;
+  }
+  & aside button {
+    padding-inline: 6px;
+  }
+  & .packTools button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    gap: 8px;
+  }
+  & svg {
+    width: 18px;
+    height: 18px;
+  }
+  & .packView {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    height: clamp(460px, 45vw, 650px);
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+    background: radial-gradient(ellipse at 40% 24%, #fcf9f3, #eae6df);
+  }
+  & .packTouch {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    perspective: 1600px;
+    outline-offset: -4px;
+  }
+  & .packTouch:active {
+    cursor: grabbing;
+  }
+  & .packTouch:before {
+    content: "";
+    position: absolute;
+    top: calc(50% + var(--floor, 0px));
+    left: 50%;
+    width: var(--spread, 60%);
+    height: 14%;
+    background: radial-gradient(ellipse closest-side, #47333059, transparent);
+    filter: blur(9px);
+    transform: translate(-48%, -66%) rotate(-3deg);
+  }
+  & .packFit,
+  & .packSolid {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-style: preserve-3d;
+    pointer-events: none;
+  }
+  & .packFit {
+    transform: scale3d(var(--fit), var(--fit), var(--fit));
+  }
+  & .packSolid > div {
+    position: absolute;
+    left: -198.5px;
+    top: 0;
+    translate: 0 -50%;
+    width: 397px;
+    backface-visibility: hidden;
+    background: #e8d9bd;
+  }
+  & .packSolid canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  & .packSolid > div:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(39 27 20 / var(--shade));
+    box-shadow:
+      inset 1.5px 1.5px 1px #fff9eaa6,
+      inset -1px -2px 1px #40291355,
+      inset 0 0 8px #45291821;
+  }
+  & .packView:not([data-mode="0"]) .packTouch {
+    display: none;
+  }
+  & .packView > canvas {
+    max-height: 92%;
+    max-width: 90%;
+    width: auto;
+    box-shadow: 1px 10px 24px #49392929;
+  }
+  & .packView > a {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 4%;
+    min-height: 0;
+  }
+  & .packView img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+  }
+}
+@media (max-width: 850px) {
+  .wr .pack {
+    & .packBoard {
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+    & .packView {
+      height: clamp(310px, 101vw, 510px);
+    }
+    & .packView[data-mode="2"] {
+      height: auto;
+      aspect-ratio: 1.3;
+    }
+    & aside {
+      gap: 12px;
+    }
+    & button {
+      font-size: 13px;
+      padding: 10px;
+    }
+    & .packTools {
+      justify-content: center;
+    }
+  }
+}
