@@ -8,30 +8,21 @@ const modes = ["Assembled box", "Explore the artwork", "Dieline"];
 const start = { yaw: -32, pitch: -15, zoom: 1 };
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const rad = Math.PI / 180;
-// Registration marks in the two supplied flat exports, measured in pixels.
+// Registration marks in the supplied flat export, measured in pixels.
 // Each column runs between folds, excluding the narrow glue tab.
-const prints = [
-  {
-    src: "carton.png",
-    x: [99, 496, 881, 1285, 1676],
-    y: [362, 874],
-    ends: [109, 236, 1005, 1100],
-  },
-  {
-    src: "net.png",
-    x: [31, 134, 241, 348, 455],
-    y: [97, 222],
-    ends: [17, 58, 262, 300],
-  },
-];
+const carton = {
+  src: "carton.png",
+  x: [99, 496, 881, 1285, 1676],
+  y: [362, 874],
+  ends: [109, 236, 1005, 1100],
+};
 function draw(
   canvas: HTMLCanvasElement,
   source: HTMLImageElement,
-  variant: number,
   face: number,
 ) {
   const ctx = canvas.getContext("2d")!;
-  const { x, y, ends } = prints[variant];
+  const { x, y, ends } = carton;
   const w = (canvas.width = 396),
     h = (canvas.height = face < 4 ? 510 : 396);
   ctx.fillStyle = "#faf3db";
@@ -106,8 +97,7 @@ function draw(
 }
 type Point = { x: number; y: number };
 export default function Packaging() {
-  const [variant, change] = useState(0),
-    [mode, switchMode] = useState(0),
+  const [mode, switchMode] = useState(0),
     [face, select] = useState(-1);
   const area = useRef<HTMLDivElement>(null),
     solid = useRef<HTMLDivElement>(null),
@@ -119,7 +109,7 @@ export default function Packaging() {
   const [print, setPrint] = useState<HTMLImageElement>();
   const [nearby, setNearby] = useState(false);
   const speed = useRef({ x: 0, y: 0, time: 0 });
-  const src = path + prints[variant].src;
+  const src = path + carton.src;
   const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   function render() {
     const el = solid.current;
@@ -207,12 +197,12 @@ export default function Packaging() {
     if (print?.getAttribute("src") !== src) return;
     solid.current
       ?.querySelectorAll("canvas")
-      .forEach((c, i) => draw(c, print, variant, i));
-  }, [print, src, variant]);
+      .forEach((c, i) => draw(c, print, i));
+  }, [print, src]);
   useEffect(() => {
     if (flat.current && print?.getAttribute("src") === src)
-      draw(flat.current, print, variant, Math.max(0, face));
-  }, [print, src, variant, face, mode]);
+      draw(flat.current, print, Math.max(0, face));
+  }, [print, src, face, mode]);
   function stop() {
     cancelAnimationFrame(frame.current);
   }
@@ -432,12 +422,6 @@ export default function Packaging() {
             <a className="wrLink" href={src} target="_blank" rel="noreferrer">
               Full resolution ↗
             </a>
-          )}
-          {options(
-            ["Sunset", "Spring meadow"],
-            variant,
-            change,
-            "Print variation",
           )}
         </aside>
       </div>

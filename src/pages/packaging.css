@@ -36,11 +36,6 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
   }
-  & aside .packOptions:last-child {
-    border-top: 1px solid var(--rule);
-    padding-top: 20px;
-    grid-template-columns: auto auto;
-  }
   & aside button {
     padding-inline: 6px;
   }
