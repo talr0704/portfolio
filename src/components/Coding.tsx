@@ -1,8 +1,9 @@
 import { Shot, Reel, Detail } from './Evidence'
-import { lazy, Suspense, useState, type ReactNode } from 'react'
+import { useEffect, Suspense, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import '../styles/coding.css'
-const Studio = lazy(() => import('./Studio'))
+import Studio, { Playground } from './Studio'
+import { Contrast, Scene } from './StudyArt'
 const formats = [
   [
     'Single choice',
@@ -175,71 +176,26 @@ function Decisions() {
   const [, goal, act, check, id, y] = needs[n]
   return (
     <>
-      <div className="duo">
+      <div className="decisions">
         <div>
-          <h3>Copy the example</h3>
-          <pre>
-            {
-              'points = 0\nwhile points < 5:\n    points += 1\n    print(points)'
-            }
-          </pre>
-          Five lines of output can hide a guess.
+          {needs.map(([name], i) => (
+            <button key={name} aria-pressed={n === i} onClick={() => set(i)}>
+              {name} <span>→</span>
+            </button>
+          ))}
         </div>
-        <div>
-          <h3>Change the stopping point</h3>
-          <pre>{'while points < 4:    # What changes?'}</pre>Predict → edit →
-          run → explain why 5 disappeared.
-        </div>
-      </div>
-      <h3>Which difficulty is getting in the way?</h3>
-      {needs.map(([name], i) => (
-        <button key={name} aria-pressed={n === i} onClick={() => set(i)}>
-          {name}
-        </button>
-      ))}
-      <div className="duo inset">
-        <div aria-live="polite">
-          <span className="eyebrow">0{n + 1} / Learning objective</span>
+        <div key={n} className="appear" aria-live="polite">
+          <b>0{n + 1} / Learning objective</b>
           <h3>{goal}</h3>
-          <div className="trace">
-            {[
-              'Tracing',
-              'Decomposition',
-              'Key location',
-              'Scope',
-              'Dependencies',
-              'Data mapping',
-              'Self-correction',
-              'Transfer',
-              'Recall',
-            ]
-              .slice(n, n + 1)
-              .concat([
-                String(act),
-                [
-                  'Python editor',
-                  'Boundary test',
-                  'Guided keyboard',
-                  'Line controls',
-                  'Ordering',
-                  'Code gaps',
-                  'Station retry',
-                  'Project menu',
-                  'Timed typing',
-                ][n],
-              ])
-              .map((x) => (
-                <span key={x}>{x}</span>
-              ))}
+          <div className="thread">
+            <p>{act}.</p>
+            <p>{check}.</p>
           </div>
           <Detail
             id={String(id)}
             x={[4, 95, 45, 90, 62, 20, 55, 80, 50][n]}
             y={Number(y)}
           />
-          <p>
-            <b>Feedback</b>　{check}.
-          </p>
         </div>
         <Shot id={String(id)} label={String(act)} />
       </div>
@@ -278,6 +234,8 @@ function Tour() {
         <Shot
           id="home"
           label="The original Hebrew menu reads right to left"
+          active={n}
+          choose={set}
           marks={[
             [78, 42],
             [55, 42],
@@ -416,6 +374,7 @@ function Stack() {
   const [name, id, body, snippet] = tech[n]
   return (
     <>
+      <h3 className="inset">How the original platform worked</h3>
       <div className="duo">
         <div>
           {tech.map(([s], i) => (
@@ -437,102 +396,235 @@ function Stack() {
     </>
   )
 }
+const chapters = [
+  ['top', 'Overview'],
+  ['challenge', 'Challenge'],
+  ['approach', 'Approach'],
+  ['experiences', 'Experiences'],
+  ['play', 'Interactive demo'],
+  ['original-examples', 'Product'],
+  ['movie', 'Technology'],
+  ['assessment', 'Assessment'],
+  ['impact', 'Reflection'],
+]
+function Index() {
+  const [current, set] = useState('top')
+  useEffect(() => {
+    const nodes = chapters.map(([id]) => document.getElementById(id)!)
+    function update() {
+      set(
+        nodes.reduce(
+          (prev, node) =>
+            node.getBoundingClientRect().top <= 110 ? node.id : prev,
+          'top',
+        ),
+      )
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
+  return (
+    <nav className="studyNav" aria-label="Case study">
+      <div className="shell">
+        {chapters.map(([id, name]) => (
+          <a
+            key={id}
+            href={'#' + id}
+            aria-current={current === id ? 'location' : undefined}
+          >
+            {name}
+          </a>
+        ))}
+        <select
+          aria-label="Jump to section"
+          value={current}
+          onChange={(e) => (location.hash = e.target.value)}
+        >
+          {chapters.map(([id, name]) => (
+            <option key={id} value={id}>
+              {name}
+            </option>
+          ))}
+        </select>
+      </div>
+    </nav>
+  )
+}
+const logic = [
+  [
+    'Choose',
+    'onClick={() => set(a)}',
+    'A click records the predicted number. Asking first makes the learner commit to a result.',
+  ],
+  [
+    'Read',
+    "const [answer, set] = useState('')",
+    'The selected button supplies a string. Keeping the selection visible gives the learner a chance to reconsider.',
+  ],
+  [
+    'Validate',
+    "answer === '6'",
+    'Check compares the choice with the expected answer. Multiplication happens first.',
+  ],
+  [
+    'Explain',
+    "ok ? 'Correct! ' : 'Try again. '",
+    'The message explains which operation to perform first, even after an incorrect choice.',
+  ],
+  [
+    'Revise',
+    'onClick={() => check(false)}',
+    'Choosing another number clears the old verdict. The learner can test a new prediction immediately.',
+  ],
+]
+function Logic() {
+  const [n, set] = useState(0)
+  return (
+    <div className="logic">
+      <h3>Inside the prediction demo</h3>
+      {logic.map(([x], i) => (
+        <button key={x} aria-pressed={i === n} onClick={() => set(i)}>
+          {i + 1} {x}
+        </button>
+      ))}
+      <div className="duo inset" key={n}>
+        <div className="sample appear">
+          <pre>pairs = 2{'\n'}print(2 + pairs * 2)</pre>
+          <span className={n < 2 ? 'lit' : ''}>8</span>
+          <span className={n === 4 ? 'lit' : ''}>6</span>
+          <span>4</span>
+          <b className={n === 2 ? 'lit' : ''}>Check answer</b>
+          <p className={n === 3 ? 'lit' : ''}>
+            {n === 3
+              ? 'Try again. Python multiplies before adding. Double 2, then add 2.'
+              : n === 4
+                ? '6 selected · ready to check'
+                : '8 selected'}
+          </p>
+        </div>
+        <div aria-live="polite">
+          <b>Studio.tsx / {logic[n][0]}</b>
+          <pre>{logic[n][1]}</pre>
+          {logic[n][2]}
+        </div>
+      </div>
+    </div>
+  )
+}
 export default function Coding() {
+  const [launch, openDemo] = useState({ index: -1 })
   return (
     <article id="top" className="coding">
+      <Index />
       <header className="shell">
         <div>
           <Link to="/work">← All work</Link>
-          <span className="eyebrow">Professional / MindPlay</span>
-          <h1>Interactive Coding Learning Experiences</h1>
-          <div className="lead">
-            From copying code to thinking like a programmer.
-          </div>
+          <span className="eyebrow">
+            MindPlay / Interactive Coding Learning Experiences
+          </span>
+          <h1>
+            From copying code to <em>thinking like a programmer.</em>
+          </h1>
           <p>
-            I designed and developed a self-paced platform where young
-            programmers could test a prediction, repair a mistake and try again
-            while the question was still fresh.
+            I designed and built a self-paced programming platform for learners
+            aged 8–16. I wanted them to predict what a line would do, test an
+            idea and recover from a mistake without waiting for an instructor.
           </p>
           <a className="primary" href="#play">
-            Try the exercises ↓
-          </a>{' '}
-          <a href="#original-examples">Product tour ↓</a>
+            Try the interactive demo ↓
+          </a>
+          　<a href="#original-examples">Product tour ↓</a>
         </div>
         <div className="cover">
           <Shot hero id="home" label="Original platform · six entry points" />
-          <img
-            src={import.meta.env.BASE_URL + 'practice-examples/fixed.png'}
-            alt="Python loop printing 1 through 5"
-          />
-          <img
-            src={import.meta.env.BASE_URL + 'practice-examples/keys.png'}
-            alt="Keyboard with highlighted Shift and number keys"
-          />
+          <Shot hero id="fixed" label="Python loop printing 1 through 5" />
+          <Shot hero id="keys" label="Shift and number keys" />
         </div>
       </header>
-      <div className="shell stats">
-        {[
-          '≈50–100|students',
-          '8–16|ages',
-          '56|coding challenges',
-          '10|question formats',
-          '7|lab stations',
-          '3|typing paths',
-        ].map((x) => (
-          <div key={x}>
-            <strong>{x.split('|')[0]}</strong>
-            {x.split('|')[1]}
-          </div>
-        ))}
-      </div>
       <div className="shell meta">
         <div>
-          <b>Role</b>Learning Experience Designer & Developer
+          <b>My role</b>Learning Experience Designer &amp; Developer
           <br />
-          End-to-End Ownership
+          End-to-end ownership
         </div>
         <div>
-          <b>Disciplines</b>Instructional Design, Interaction Design, Learning
-          Technologies, UI/UX Design, Frontend Development
+          <b>Scope</b>≈50–100 learners · ages 8–16
+          <br />
+          56 challenges · 10 question formats
+          <br />7 lab stations · 3 typing paths
         </div>
         <div>
-          <b>Technology</b>HTML, CSS, JavaScript, Pyodide, Google Forms
+          <b>Responsibilities</b>Instructional design, UX/UI, frontend
+          development, testing and rollout
         </div>
         <div>
-          <b>Audience</b>Young programming learners, ages 8–16. Tasks varied by
-          level.
+          <b>Technology</b>HTML, CSS, JavaScript, Pyodide, browser storage and
+          Google Forms
         </div>
       </div>
-
       <Chapter
         id="challenge"
         theme="sage"
-        label="01 / Instructional design"
+        label="01 / The learning challenge"
+        title="One classroom, different stopping points."
+      >
+        <div className="three classroom">
+          {[
+            'Reading the logic',
+            'Writing the code',
+            'Working at a different pace',
+          ].map((t, i) => (
+            <div key={t}>
+              <Scene active={i === 2} variant={i} />
+              <h3>{t}</h3>
+              {
+                [
+                  'A copied solution could run perfectly while the learner still struggled to explain the output or follow a value across files.',
+                  'Starting from a blank editor meant juggling English keys, syntax and indentation while trying to solve the problem.',
+                  'Some learners waited for help or lacked a way to practice at home. Others finished early and needed a new challenge.',
+                ][i]
+              }
+            </div>
+          ))}
+        </div>
+      </Chapter>
+      <Chapter
+        id="approach"
+        label="02 / My design approach"
         title="What happens if I change one line?"
       >
+        <Contrast />
+        <h3>From a learning barrier to an interaction</h3>
         <Decisions />
       </Chapter>
       <Chapter
-        id="original-examples"
-        label="02 / Product tour"
+        id="experiences"
+        theme="forest"
+        label="03 / Learning formats"
         title="Six ways into practice."
       >
-        <Tour />
+        <Playground launch={launch} />
       </Chapter>
       <Chapter
-        id="play"
-        theme="forest"
-        label="03 / Interaction studio"
-        title="Try the work of a learner."
+        id="original-examples"
+        label="04 / Inside the product"
+        title="Start where the learner is."
       >
-        <p>
-          Open any image for the original Hebrew interface. The English
-          exercises alongside it are working adaptations for this portfolio.
-        </p>
+        <Tour />
+        <h3 id="python">Where did the last number go?</h3>
         <div className="duo">
           <Shot
             id="loop"
             label="Python · count up to five"
+            notes={[
+              'Read the goal before editing.',
+              'Change one boundary in the starter code.',
+              'Keep the target visible for comparison.',
+              'Run the code to test the prediction.',
+              'Compare the last number with 5.',
+              'Use the verdict to decide what to change.',
+            ]}
             marks={[
               [90, 27],
               [87, 56],
@@ -543,10 +635,10 @@ export default function Coding() {
             ]}
           />
           <div>
-            <h3>Where did the last number go?</h3>
             <p>
-              ① Read the task. ② Edit the loop. ③ Check the target. ④ Run. ⑤
-              Read the output. ⑥ Use the verdict to revise.
+              Follow the same loop from its first run to the corrected output.
+              Changing a single boundary makes the missing iteration easy to
+              spot.
             </p>
             <Reel
               frames={[
@@ -559,10 +651,7 @@ export default function Coding() {
             />
           </div>
         </div>
-        <div className="paper inset" id="python">
-          <Demo name="python" />
-        </div>
-        <Demo name="play" />
+        <button onClick={() => openDemo({ index: 0 })}>Run Python ↑</button>
       </Chapter>
       <Chapter
         id="keyboard"
@@ -593,7 +682,14 @@ export default function Coding() {
             ]}
           />
           <div>
-            <Demo name="keys" />
+            <h3>One key at a time</h3>
+            <p>
+              The cursor shows where to look. A mismatch stays visible until the
+              learner repairs it.
+            </p>
+            <button onClick={() => openDemo({ index: 5 })}>
+              Try the symbol keyboard ↑
+            </button>
           </div>
         </div>
       </Chapter>
@@ -612,9 +708,18 @@ export default function Coding() {
         <Demo name="movie" />
       </Chapter>
       <Chapter
+        id="technology"
+        theme="sage"
+        label="06 / Development"
+        title="What happens behind the screen?"
+      >
+        <Logic />
+        <Stack />
+      </Chapter>
+      <Chapter
         id="assessment"
-        label="06 / Feedback & assessment"
-        title="What did the second try reveal?"
+        label="07 / Feedback & assessment"
+        title="What the score leaves out."
       >
         <div className="duo">
           <Reel
@@ -638,25 +743,20 @@ export default function Coding() {
             />
           </div>
         </div>
-        <Demo name="score" />
-      </Chapter>
-      <Chapter
-        id="technology"
-        theme="sage"
-        label="07 / Development"
-        title="What happens behind the screen?"
-      >
-        <Stack />
+        <div className="inset">
+          <Demo name="score" />
+        </div>
       </Chapter>
       <Chapter
         id="impact"
         theme="forest"
         label="08 / Classroom use"
-        title="Practice shaped by feedback."
+        title="What I saw in the classroom."
       >
         <p>
-          I took the project from identifying needs through exercise design,
-          interface development, testing, rollout and ongoing maintenance.
+          Approximately 50–100 learners aged 8–16 used the platform. I took the
+          project from identifying needs through exercise design, interface
+          development, testing, rollout and ongoing maintenance.
         </p>
         <div className="three">
           {[
@@ -699,6 +799,11 @@ export default function Coding() {
           The key design decision was what to ask the learner to do. That choice
           shaped the interface I built, the answer I could evaluate and the
           guidance I could offer on the next attempt.
+        </p>
+        <p>
+          Next, I would ask learners to explain a corrected answer in their own
+          words. That would give an instructor something to examine alongside
+          the attempt history.
         </p>
         <h3>
           I design learning experiences across technology, content, interaction,

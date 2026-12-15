@@ -1,4 +1,5 @@
-import { Shot, Detail } from './Evidence'
+import { Student } from './StudyArt'
+import { Shot } from './Evidence'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 const names = [
   'Predict output',
@@ -57,7 +58,10 @@ function Exercise({ index: i, reset }: { index: number; reset: () => void }) {
       <div onClick={() => check(false)}>
         {i === 0 && (
           <>
-            <pre>{'pairs = 2\nprint(2 + pairs * 2)'}</pre>
+            <pre>
+              pairs = 2{'\n'}print(2 +{' '}
+              <span className={checked ? 'lit' : ''}>pairs * 2</span>)
+            </pre>
             {['8', '6', '4'].map((a) => (
               <button
                 key={a}
@@ -71,8 +75,13 @@ function Exercise({ index: i, reset }: { index: number; reset: () => void }) {
         )}
         {i === 1 &&
           lines.map((l, j) => (
-            <div className="line" key={l}>
-              <code>{'    '.repeat(levels[j]) + l}</code>
+            <div
+              className={
+                'line ' + (checked && levels[j] !== Number(j === 2) ? 'no' : '')
+              }
+              key={l}
+            >
+              <code style={{ paddingLeft: levels[j] * 4 + 'ch' }}>{l}</code>
               {[-1, 1].map((d) => (
                 <button
                   key={d}
@@ -176,7 +185,7 @@ function Exercise({ index: i, reset }: { index: number; reset: () => void }) {
       <button onClick={reset}>Reset</button>
       <div role="status">
         {checked && (
-          <p className={ok ? 'yes' : 'no'}>
+          <div className={ok ? 'yes' : 'no'}>
             {ok ? 'Correct! ' : 'Try again. '}
             {reason}
             {ok && i === 3 && (
@@ -186,85 +195,196 @@ function Exercise({ index: i, reset }: { index: number; reset: () => void }) {
                 ))}
               </div>
             )}
-          </p>
+          </div>
         )}
       </div>
     </div>
   )
 }
-function Playground() {
+const notes = [
+  [
+    'A runnable example can conceal a guess.',
+    'Choose an output before running anything. Comparing 8 with 6 exposes how multiplication changes the result.',
+    'The explanation walks through the operations in order.',
+  ],
+  [
+    'Spaces are easy to overlook when copying Python.',
+    'Move the print statement with the line controls. Keeping the words fixed isolates the scope of the condition.',
+    'The check compares every level and identifies the line that belongs inside the block.',
+  ],
+  [
+    'Remembering punctuation can get in the way of learning SQL grammar.',
+    'Assemble a sorted list of titles from fragments. The original uses CREATE TABLE. This adaptation uses SELECT.',
+    'Local validation explains the role of each clause without executing a query.',
+  ],
+  [
+    'The browser hides the sequence behind a click.',
+    'Move four events into order. Each step needs the result of the preceding one.',
+    'The check explains why the server needs a genre before it can filter.',
+  ],
+  [
+    'A field name and its selected value look interchangeable.',
+    'Choose the HTML name that matches the Python lookup. The live payload makes the connection across files visible.',
+    'A missing key is flagged as soon as the choice changes.',
+  ],
+  [
+    'Typing English commands can interrupt a programming thought.',
+    'Reproduce a short keyword, then try punctuation with the Shift guide. Isolating keystrokes leaves room for repetition.',
+    'Each character gets a cue. Corrections count toward accuracy and typing speed.',
+  ],
+]
+const mini = [
+  ['pairs = 2', '2 + pairs * 2', '○ 8    ● 6    ○ 4'],
+  ['seats = 3', 'if seats > 0:', 'print("Open")'],
+  ['films  │ title ↑', '01     │ Moon', 'SELECT  …  FROM'],
+  ['02  Read genre', '01  Submit form', '03  Filter films'],
+  ['request.form["genre"]', '<select name="…">', 'genre → comedy'],
+  ['p r i n t', 'Q W E R T Y U I O P', 'A S D F G H J K L'],
+]
+export function Playground({ launch }: { launch: { index: number } }) {
   const [i, pick] = useState(0),
     [key, reset] = useState(0)
+  const [mode, setMode] = useState(0)
+  function select(j: number) {
+    pick(j)
+    setMode(0)
+  }
+  const target = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (launch.index >= 0) {
+      pick(launch.index)
+      setMode(1)
+      target.current?.focus({ preventScroll: true })
+      target.current?.scrollIntoView()
+    }
+  }, [launch])
   return (
-    <div className="workshop inset">
-      <div>
-        {names.map((n, j) => (
-          <button key={n} aria-pressed={j === i} onClick={() => pick(j)}>
-            {'ABCDEF'[j]}　{n}
+    <>
+      <div className="gallery">
+        {names.map((name, j) => (
+          <button
+            key={name}
+            onClick={() => {
+              select(j)
+              target.current?.focus({ preventScroll: true })
+              target.current?.scrollIntoView()
+            }}
+          >
+            <span className="mini" aria-hidden="true">
+              {mini[j].map((x, k) => (
+                <code key={k}>
+                  {j === 5 && k
+                    ? x.split(' ').map((c) => <kbd key={c}>{c}</kbd>)
+                    : x}
+                </code>
+              ))}
+            </span>
+            <b>
+              0{j + 1}　{name} ↘
+            </b>
+            {
+              [
+                'Trace an expression',
+                'Recognize scope',
+                'Read query structure',
+                'Connect cause and effect',
+                'Map a field to its value',
+                'Build keyboard fluency',
+              ][j]
+            }
           </button>
         ))}
       </div>
-      <div className="duo inset">
-        <div>
-          <Shot
-            id={['loop', 'blocks', 'sql', 'post', 'form', 'commands'][i]}
-            label={names[i] + ' · original exercise'}
-            marks={
-              [
-                [
-                  [86, 57],
-                  [25, 89],
-                ],
-                [
-                  [84, 53],
-                  [75, 77],
-                ],
-                [
-                  [40, 38],
-                  [63, 61],
-                ],
-                [
-                  [85, 45],
-                  [72, 72],
-                ],
-                [
-                  [25, 32],
-                  [58, 55],
-                ],
-                [
-                  [55, 57],
-                  [68, 77],
-                ],
-              ][i]
-            }
-          />
-          <p>
-            {
-              [
-                '① Trace the loop. ② Compare the output. Try predicting a shorter expression.',
-                '① Arrows move individual lines. ② A shifted line changes which branch runs.',
-                '① The original uses a CREATE TABLE task. ② Fragments remove typing demands. Try SELECT here.',
-                '① Follow the request. ② Move events to show what depends on a previous step.',
-                '① Find the missing field. ② Distinguish the key from its value.',
-                '① Read the target. ② Type it into the field.',
-              ][i]
-            }
-          </p>
-          <Detail
-            id={['loop', 'blocks', 'sql', 'post', 'form', 'commands'][i]}
-            y={[56, 55, 39, 59, 32, 59][i]}
-            x={[12, 89, 26, 64, 16, 52][i]}
-          />
+      <div id="play" ref={target} tabIndex={-1} className="inset">
+        <h2>Inside one decision.</h2>
+        <p>
+          Try an English adaptation alongside the original Hebrew interface.
+          Select any screenshot to inspect it.
+        </p>
+        <div className="selectors">
+          {names.map((n, j) => (
+            <button key={n} aria-pressed={i === j} onClick={() => select(j)}>
+              {n}
+            </button>
+          ))}
         </div>
-        <div className="paper">
-          <Exercise
-            index={i}
-            key={i + '-' + key}
-            reset={() => reset(key + 1)}
-          />
+        <div className="bench">
+          <div className="paper appear" key={i}>
+            <div className="meter">
+              <b>
+                0{i + 1} / 06　{names[i]}
+              </b>
+              <progress max="6" value={i + 1} aria-label="Exercise position" />
+            </div>
+            {(i === 0 || i === 5) && (
+              <div>
+                {(i
+                  ? ['Command', 'Symbol keyboard']
+                  : ['Prediction', 'Run Python']
+                ).map((x, k) => (
+                  <button
+                    key={x}
+                    aria-pressed={mode === k}
+                    onClick={() => setMode(k)}
+                  >
+                    {x}
+                  </button>
+                ))}
+              </div>
+            )}
+            {mode ? (
+              i ? (
+                <Typing keyboard />
+              ) : (
+                <Python />
+              )
+            ) : (
+              <Exercise index={i} key={key} reset={() => reset(key + 1)} />
+            )}
+            <div className="pager">
+              <button
+                disabled={!i}
+                onClick={() => {
+                  select(i - 1)
+                  target.current?.scrollIntoView()
+                }}
+              >
+                ← Previous
+              </button>
+              <button
+                disabled={i === 5}
+                onClick={() => {
+                  select(i + 1)
+                  target.current?.scrollIntoView()
+                }}
+              >
+                Next →
+              </button>
+            </div>
+          </div>
+          <aside>
+            <b>Learning challenge</b>
+            <p>{notes[i][0]}</p>
+            <b>Design decision</b>
+            <p>
+              {mode && !i
+                ? 'Edit one expression to print 12. Running real Python lets learners compare different solutions to the same target.'
+                : notes[i][1]}
+            </p>
+            <b>Feedback</b>
+            <p>
+              {mode && !i
+                ? 'The editor shows the printed value or error and compares the output with 12.'
+                : notes[i][2]}
+            </p>
+            <Shot
+              id={['loop', 'blocks', 'sql', 'post', 'form', 'commands'][i]}
+              label={names[i] + ' · original exercise'}
+            />
+          </aside>
         </div>
       </div>
-    </div>
+    </>
   )
 }
 function Typing({ keyboard = false }: { keyboard?: boolean }) {
@@ -591,6 +711,28 @@ function Movie() {
         >
           {auto ? 'Pause' : i === 6 ? 'Replay' : 'Play request'}
         </button>
+        <div className="stages">
+          {[
+            'Field',
+            'POST',
+            'Route',
+            'Lookup',
+            'Filter',
+            'Template',
+            'Result',
+          ].map((x, j) => (
+            <button
+              key={x}
+              aria-pressed={i === j}
+              onClick={() => {
+                play(false)
+                step(j)
+              }}
+            >
+              {j + 1} {x}
+            </button>
+          ))}
+        </div>
         <svg
           viewBox="0 0 700 145"
           fill="#f8f7f2"
@@ -600,6 +742,14 @@ function Movie() {
           role="img"
         >
           <path d="M85 46H600V110H85V46" strokeDasharray="7 6" fill="none" />
+          <path
+            key={i}
+            className="transfer"
+            d={i < 4 ? 'M143 46H285' : i === 4 ? 'M416 46H550' : 'M599 110H85'}
+            stroke="#ae4e30"
+            strokeWidth="5"
+            strokeDasharray="8 6"
+          />
           <path d="m213 36 12 10-12 10m276 44-12 10 12 10" fill="none" />
           <rect
             fill={i === 0 || i === 6 ? '#ffa978' : '#faf8f1'}
@@ -636,6 +786,17 @@ function Movie() {
               JSON
             </text>
           </g>
+          <g fill="#15382b" stroke="none" fontFamily="monospace" fontSize="14">
+            <text x="34" y="93">
+              {i === 6 ? 'Results' : g}
+            </text>
+            <text x="308" y="95">
+              /films
+            </text>
+            <text x="578" y="82">
+              3 films
+            </text>
+          </g>
           <circle
             style={{
               transform:
@@ -645,7 +806,7 @@ function Movie() {
                 (i > 4 ? 110 : 46) +
                 'px)',
             }}
-            r="12"
+            r="8"
             fill="#ff8353"
           />
         </svg>
@@ -756,7 +917,8 @@ function Movie() {
 }
 function Score() {
   const [attempts, record] = useState<string[]>([]),
-    [reveal, show] = useState(false)
+    [reveal, show] = useState(false),
+    [same, compare] = useState(true)
   const ok = attempts.includes('POST')
   return (
     <>
@@ -781,28 +943,47 @@ function Score() {
             : ''}
       </p>
       <div id="comparison">
-        <h2>What the score leaves out.</h2>
         <p>
-          In the movie lab, a correct answer unlocked the next station. Only a
-          correct first try earned a point. Compare these fictional learners on
-          one question.
+          Two fictional learners, one form. Only the first attempt earns a
+          point. A correct retry still opens the next station.
         </p>
-        <div className="duo">
-          <div>
-            <h3>Learner A　1/1</h3>
-            <pre>POST ✓　 Complete</pre>1 attempt · No revision
-          </div>
-          <div>
-            <h3>Learner B　0/1</h3>
-            <pre>GET ×　{reveal ? '→ POST ✓　 Complete' : 'Hint received'}</pre>
-            {reveal
-              ? '2 attempts · Answer revised'
-              : '1 attempt · Awaiting revision'}
-          </div>
-        </div>
-        <button onClick={() => show(!reveal)}>
-          {reveal ? 'Replay comparison' : 'Show B’s revision'}
+        <button aria-pressed={same} onClick={() => compare(true)}>
+          Same score
         </button>
+        <button aria-pressed={!same} onClick={() => compare(false)}>
+          Different attempts
+        </button>
+        <div className="duo profiles">
+          {[0, 1].map((j) => (
+            <div key={j}>
+              <svg viewBox="-20 -15 175 175" aria-hidden="true">
+                <Student variant={j + 1} active={!!j && (same || reveal)} />
+              </svg>
+              <h3>
+                Learner {'AB'[j]}　{j && !same ? 0 : 1}/1
+              </h3>
+              <pre>
+                {!j || same
+                  ? 'POST ✓   Complete'
+                  : reveal
+                    ? 'GET × → POST ✓'
+                    : 'GET ×   Hint received'}
+              </pre>
+              {!j
+                ? 'Guessed POST on the first try.'
+                : same
+                  ? 'Read method="post" and explained why the browser uses POST.'
+                  : reveal
+                    ? 'Rechecked the attribute and corrected the answer.'
+                    : 'Assumed the default method, GET.'}
+            </div>
+          ))}
+        </div>
+        {!same && (
+          <button onClick={() => show(!reveal)}>
+            {reveal ? 'Replay comparison' : 'Show B’s revision'}
+          </button>
+        )}
         <p>
           Both can finish with the right answer. The history shows where a
           learner reconsidered a choice. Eventual correctness alone cannot
@@ -813,15 +994,5 @@ function Score() {
   )
 }
 export default function Studio({ name }: { name: string }): ReactNode {
-  return name === 'play' ? (
-    <Playground />
-  ) : name === 'python' ? (
-    <Python />
-  ) : name === 'keys' ? (
-    <Typing keyboard />
-  ) : name === 'movie' ? (
-    <Movie />
-  ) : (
-    <Score />
-  )
+  return name === 'movie' ? <Movie /> : <Score />
 }
