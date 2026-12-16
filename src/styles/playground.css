@@ -1,0 +1,635 @@
+.cp {
+  --red: #b53920;
+  --yellow: #ffcf53;
+  padding-bottom: var(--section);
+}
+.cp * {
+  min-width: 0;
+}
+.cp :is(section, [id]) {
+  scroll-margin-top: 96px;
+}
+.cp button:not(.button) {
+  background: none;
+  border: 0;
+  text-align: left;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.cp :is(a, button, select):focus-visible {
+  outline: 3px solid #6041be;
+  outline-offset: 4px;
+}
+.cp :is(img, iframe) {
+  display: block;
+  width: 100%;
+  object-fit: contain;
+  border: none;
+}
+.cp p {
+  line-height: 1.55;
+  color: #50534d;
+  margin: 14px 0;
+  max-width: 52ch;
+}
+.cp small {
+  font-size: 13px;
+  color: #58594e;
+}
+.cp h2 {
+  font-size: clamp(40px, 5.4vw, 80px);
+  letter-spacing: -0.066em;
+  margin: 14px 0 36px;
+}
+.cp h3 {
+  font-size: clamp(24px, 2.3vw, 34px);
+  letter-spacing: -0.04em;
+  margin-top: 22px;
+}
+.cp-row,
+.cp-row button,
+.cp-row a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cp .cp-row button:not(.text-link),
+.cp select {
+  border: 1px solid #bcbcaa;
+  background: var(--paper);
+  border-radius: 30px;
+  padding: 9px 16px;
+  min-height: 44px;
+  font: 600 14px var(--body);
+  text-transform: capitalize;
+}
+.cp select {
+  max-width: 100%;
+  color: inherit;
+}
+.cp .cp-row button:is([aria-pressed="true"], :hover),
+.cp .cp-hero a:first-child {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: white;
+}
+.cp .cp-row button svg {
+  width: 18px;
+  height: 18px;
+}
+.cp-block {
+  padding-top: var(--section);
+}
+.cp-hero {
+  display: grid;
+  grid-template-columns: 1.52fr 1fr;
+  align-items: center;
+  padding: clamp(46px, 5vw, 80px) 0;
+}
+.cp h1 {
+  font-size: clamp(58px, 8.7vw, 128px);
+  letter-spacing: -0.08em;
+  line-height: 0.94;
+  margin: 28px 0;
+}
+.cp h1 em {
+  font:
+    italic 1.12em/0.9 Georgia,
+    serif;
+  color: var(--red);
+  letter-spacing: -0.065em;
+}
+.cp-hero p {
+  font-size: clamp(17px, 1.5vw, 22px);
+  max-width: 39ch;
+}
+.cp-hero .cp-row {
+  gap: 24px;
+  margin-top: 25px;
+}
+.cp .cp-hero a:first-child,
+.cp .cp-hello button {
+  padding: 15px 20px;
+  border-radius: 34px;
+  font-weight: 650;
+  font-size: 15px;
+}
+.cp-hello {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.15;
+}
+.cp-hello:before {
+  content: "";
+  position: absolute;
+  inset: 5% 2%;
+  background: var(--yellow);
+  border-radius: 52% 48% 56% 44%;
+  transform: rotate(-13deg);
+  z-index: -1;
+}
+.cp-hello iframe {
+  height: 100%;
+  position: absolute;
+  pointer-events: none;
+}
+.cp .cp-hello button {
+  position: absolute;
+  bottom: 3%;
+  right: 4%;
+  background: #e2d5fd;
+  transform: rotate(-8deg);
+  border: 1px solid;
+}
+.cp .cp-hello button:hover {
+  transform: rotate(0);
+}
+.cp-feature,
+#collection-previews,
+.cp-pair,
+.cp-process,
+.cp-lab,
+.cp-walk,
+.cp-at,
+.cp-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(18px, 2.5vw, 42px);
+}
+.cp-feature {
+  grid-template-columns: repeat(12, 1fr);
+  row-gap: 44px;
+}
+.cp-feature a {
+  grid-column: span 5;
+}
+.cp-feature a:is(:first-child, :last-child) {
+  grid-column: span 7;
+}
+.cp-tile {
+  display: block;
+  align-self: start;
+}
+.cp-tile span {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.cp-tile img {
+  height: 100%;
+  transition: transform 0.45s;
+}
+.cp-tile:hover img {
+  transform: scale(1.045);
+}
+.cp-tile strong {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 14px 0 4px;
+  font: 780 clamp(18px, 1.65vw, 25px) / 1.16 var(--heading);
+  letter-spacing: -0.04em;
+}
+.cp-tile svg {
+  flex: none;
+}
+.cp-feature span {
+  height: clamp(245px, 30vw, 435px);
+}
+.cp-feature a:nth-child(-n + 2) img {
+  object-fit: cover;
+  object-position: 50% 46%;
+}
+.cp-feature a:nth-child(3) span {
+  background: #f1dfcd;
+}
+.cp-feature a:last-child span {
+  background: #e1d4f9;
+  padding: 8%;
+}
+.cp-feature img,
+.cp-art img {
+  min-height: 0;
+}
+.cp-lab {
+  grid-template-columns: 1fr 2fr;
+}
+.cp-picks {
+  display: grid;
+}
+.cp .cp-picks button,
+.cp .cp-process button[aria-pressed] {
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 600;
+  display: block;
+  width: 100%;
+}
+.cp .cp-picks button small {
+  margin-right: 16px;
+}
+.cp :is(.cp-picks, .cp-process) button:is(:hover, [aria-pressed="true"]) {
+  color: var(--red);
+}
+.cp .cp-picks button[aria-pressed="true"]:after,
+.cp .cp-process button[aria-pressed="true"]:after {
+  content: "→";
+  float: right;
+}
+.cp-lab label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 20px 0;
+}
+.cp-lab select {
+  display: block;
+  margin-top: 6px;
+  width: 100%;
+}
+.cp :is(.cp-lab, .cp-process, .cp-at) .text-link {
+  margin-top: 22px;
+}
+.cp dialog {
+  background: var(--paper);
+  color: inherit;
+  border: none;
+}
+.cp dialog::backdrop {
+  background: #171810ae;
+}
+body:has(.cp dialog:modal) {
+  overflow: hidden;
+}
+.cp-lab dialog {
+  padding: 0;
+  position: static;
+  margin: 0;
+  width: 100%;
+  max-width: none;
+}
+.cp-lab dialog:modal {
+  position: fixed;
+  margin: auto;
+  width: min(1050px, 97vw);
+  padding: 20px;
+  max-height: 96dvh;
+}
+.cp-lab h3,
+.cp-details .eyebrow {
+  margin: 0 auto 0 0;
+}
+.cp-frame {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fcf5e9;
+}
+.cp-frame iframe {
+  height: clamp(570px, 54vw, 790px);
+}
+.cp-frame p {
+  padding: 35px;
+}
+.cp-lab :modal iframe {
+  height: 74dvh;
+}
+.cp-process,
+.cp-walk {
+  grid-template-columns: 1.8fr 1fr;
+  align-items: center;
+  margin-top: 28px;
+}
+.cp-process > button {
+  height: clamp(340px, 35vw, 515px);
+  border-radius: 16px;
+}
+.cp-process img {
+  height: 100%;
+  padding: 6%;
+}
+.cp-walk {
+  margin-top: 60px;
+}
+.cp-walk video {
+  grid-column: auto;
+  height: auto;
+  border-radius: 16px;
+  object-fit: contain;
+  background: #292520;
+}
+.cp-pair .wedding-motion,
+.cp-robot,
+.cp-sculpt,
+.cp #small iframe,
+.cp .cp-start {
+  height: 410px;
+  overflow: hidden;
+  border-radius: 16px;
+}
+.cp-robot {
+  background: #f8d775;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px;
+}
+.cp-robot iframe {
+  flex: 1;
+  min-height: 0;
+  pointer-events: none;
+}
+.cp-robot .cp-row {
+  justify-content: center;
+}
+.cp-at {
+  background: #371c26;
+  color: #fff6df;
+  border-radius: 22px;
+  align-items: center;
+  padding: 4%;
+}
+.cp-at p {
+  color: #f6dacc;
+}
+.cp-at .text-link {
+  color: inherit;
+}
+.cp-at .cp-row button {
+  color: var(--ink);
+}
+.cp .cp-at .cp-row button:is(:hover, [aria-pressed="true"]) {
+  background: #ffce79;
+  color: #26121e;
+}
+.cp-at img {
+  height: clamp(430px, 43vw, 590px);
+}
+.cp-at figcaption {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.cp .cp-start {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  background: #ffde85;
+  font: italic clamp(24px, 3vw, 42px) Georgia;
+  letter-spacing: -0.05em;
+}
+.cp-sculpt img {
+  height: 100%;
+}
+.cp-sculpt {
+  background: #ebe9e5;
+}
+#collection-previews {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 16px;
+  row-gap: 38px;
+}
+#collection-previews span {
+  height: clamp(200px, 21vw, 300px);
+  padding: 7%;
+}
+#collection-previews img {
+  min-height: 0;
+}
+.cp-view {
+  width: min(1200px, 95vw);
+  max-height: 92dvh;
+  padding: 0;
+  border-radius: 16px;
+}
+.cp-details {
+  padding: 3%;
+  grid-template-columns: 1fr 1.7fr;
+}
+.cp-details h2 {
+  font-size: clamp(30px, 3vw, 44px);
+  margin-bottom: 20px;
+}
+.cp-art {
+  height: 58dvh;
+  overflow: auto;
+  margin-bottom: 14px;
+}
+.cp-art img {
+  height: 100%;
+  padding: 3%;
+}
+.cp-art.zoom img {
+  width: 200%;
+  height: auto;
+  max-width: none;
+}
+.cp-art + .cp-row button:first-child {
+  margin-right: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cp :is(.cp-process, .cp-at, .cp-sculpt) img,
+  #collection-previews,
+  .cp-art {
+    animation: cp-in 0.32s ease-out;
+  }
+  @keyframes cp-in {
+    from {
+      opacity: 0.2;
+      transform: translateY(5px);
+    }
+  }
+}
+@media (max-width: 950px) {
+  .cp-lab,
+  .cp-at,
+  .cp-details {
+    grid-template-columns: 1fr;
+  }
+  .cp-picks {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 18px;
+  }
+  .cp-lab select {
+    width: auto;
+  }
+  #collection-previews {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cp-process,
+  .cp-walk {
+    grid-template-columns: 1.2fr 1fr;
+  }
+  .cp .cp-row button:not(.text-link) {
+    padding: 9px 12px;
+  }
+  .cp-details > div:first-child {
+    display: contents;
+  }
+  .cp-details > div:last-child {
+    grid-row: 3;
+  }
+  .cp-details {
+    gap: 10px;
+    padding: 20px;
+  }
+  .cp-details h2,
+  .cp-details p {
+    margin: 4px 0;
+  }
+  .cp-art {
+    height: 40dvh;
+  }
+  .cp-pair .wedding-portrait {
+    width: min(92%, 340px);
+  }
+}
+@media (max-width: 700px) {
+  .cp-hero,
+  .cp-feature,
+  .cp-pair,
+  .cp-process,
+  .cp-walk,
+  #collection-previews {
+    grid-template-columns: 1fr;
+  }
+  .cp-feature a:nth-child(n) {
+    grid-column: auto;
+  }
+  .cp-hero {
+    padding: 32px 0;
+  }
+  .cp h1 {
+    font-size: 14vw;
+    margin: 20px 0;
+  }
+  .cp-hero .eyebrow {
+    font-size: 9px;
+  }
+  .cp-hero .cp-row {
+    gap: 15px;
+  }
+  .cp .cp-hero a:first-child {
+    padding: 13px;
+    font-size: 14px;
+  }
+  .cp-hello {
+    width: 78%;
+    margin: 24px auto 0;
+  }
+  .cp .cp-hello button {
+    right: -10%;
+    padding: 10px 14px;
+  }
+  .cp-feature span,
+  #collection-previews span {
+    height: 65vw;
+  }
+  .cp-feature {
+    row-gap: 26px;
+  }
+  .cp .cp-picks button {
+    font-size: 14px;
+  }
+  .cp .cp-picks button small {
+    display: none;
+  }
+  .cp-lab h3 {
+    font-size: 21px;
+  }
+  .cp-lab dialog:modal {
+    padding: 10px;
+  }
+  .cp .cp-lab .cp-row button {
+    padding: 9px;
+  }
+  .cp-pair {
+    gap: 42px;
+  }
+  .cp-pair .wedding-motion,
+  .cp-robot,
+  .cp-sculpt,
+  .cp #small iframe,
+  .cp .cp-start {
+    height: 345px;
+  }
+  .cp-pair .wedding-portrait {
+    max-width: 285px;
+  }
+  .cp-at {
+    padding: 20px;
+  }
+  .cp-details {
+    padding: 14px;
+  }
+  .cp-view {
+    max-width: 95vw;
+  }
+  .cp-process > button {
+    height: 265px;
+  }
+  .cp h2 {
+    margin-bottom: 23px;
+  }
+}
+/* The workbench is inline until expanded. Only modal dialogs lock the page. */
+body:has(.cp-lab dialog[open]):not(:has(dialog:modal)) {
+  overflow: visible;
+}
+.cp .wedding-eyes {
+  width: 35.5556%;
+}
+.cp button.cp-start:not(.button) {
+  display: grid;
+  place-items: end center;
+  text-align: center;
+  padding: 0 0 20px;
+  background: #f8f7f2 center/contain no-repeat;
+  font: 600 15px var(--body);
+  letter-spacing: 0;
+}
+.cp-frame {
+  display: grid;
+  align-items: center;
+}
+.cp-frame iframe {
+  height: 640px;
+}
+.cp-frame iframe[title="Cookie workshop"] {
+  height: 1100px;
+}
+.cp-frame iframe[title="Kitchen storage"] {
+  height: 900px;
+}
+.cp-frame
+  iframe:is(
+    [title="Dough transfer"],
+    [title="Gas stove"],
+    [title="Fruit cutting"],
+    [title="Window"]
+  ) {
+  height: 790px;
+}
+.cp-lab :modal .cp-frame iframe {
+  height: 74dvh;
+}
+@media (max-width: 550px) {
+  .cp-frame iframe {
+    height: 495px;
+  }
+  .cp-frame iframe[title="Cookie workshop"] {
+    height: 870px;
+  }
+  .cp-frame iframe[title="Kitchen storage"] {
+    height: 620px;
+  }
+  .cp-frame iframe[title="Fruit cutting"] {
+    height: 680px;
+  }
+  .cp-frame
+    iframe:is([title="Dough transfer"], [title="Gas stove"], [title="Window"]) {
+    height: 540px;
+  }
+}
