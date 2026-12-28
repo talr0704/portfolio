@@ -537,3 +537,9 @@ video.case-media { aspect-ratio: auto; max-height: 650px; background: #201d18; }
 }
 .cover-interactive-coding-exercises .cover-layer-1 { width: 67%; left: 5%; top: 8%; }
 .cover-interactive-coding-exercises .cover-layer-2 { width: 53%; right: 5%; bottom: 8%; }
+
+.case-hero-cookie-atelier .case-hero-images figure:first-child { width: 100%; }
+.case-hero-cookie-atelier .case-hero-images figcaption { color: #fff1d8; }
+.case-body-cookie-atelier .case-section-copy p + p { margin-top: 1em; }
+.case-body-cookie-atelier .media-placeholder { border: 1px dashed currentColor; padding: 1rem; }
+.case-body-cookie-atelier .user-flow span { overflow-wrap: anywhere; }

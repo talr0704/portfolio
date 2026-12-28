@@ -24,6 +24,8 @@ function CaseStudySection({ section, id }: { section: CaseSection; id?: string }
       {section.subtitle && <p className="case-subtitle">{section.subtitle}</p>}
       {section.quote && <p className="case-statement">{section.quote}</p>}
       <p>{section.text}</p>
+      {section.paragraphs?.map(text => <p key={text}>{text}</p>)}
+      {import.meta.env.DEV && section.placeholder && <p className="media-placeholder">{section.placeholder}</p>}
       {section.link && <div className="case-live"><LiveProjectLink url={section.link.url} label={section.link.label} /></div>}
       {section.items && <ul className="tag-list">{section.items.map(item => <li key={item}>{item}</li>)}</ul>}
     </div>
@@ -87,7 +89,7 @@ export default function ProjectPage() {
       {project.gallery?.length ? <section className="case-extra-gallery"><h2>More from the project</h2><ImageGallery images={project.gallery} layout="comparison" /></section> : null}
       {project.collection && <Collection collection={project.collection} />}
       <div className="case-end">
-        {project.liveUrl && <LiveProjectLink url={project.liveUrl} prominent />}
+        {project.liveUrl && <LiveProjectLink url={project.liveUrl} label={project.slug === "cookie-atelier" ? "View project" : undefined} prominent />}
         <NextProject current={project} />
       </div>
     </div>
