@@ -22,3 +22,16 @@ export const game = {
   pot: frame('pot', 'Purple cauldron surrounded by ingredient shelves and mixing slots', 'The cauldron opens a dedicated mixing station.'),
   mixing: frame('mixing', 'Ingredients arranged above the cauldron with supplies on both sides', 'Try a combination from the same bag you filled at the shop.'),
 }
+
+const screen = (name: string, alt: string, caption: string): ImageAsset => ({
+  src: `atelier/${name}.webp`, width: 1440, height: 900, alt, caption,
+})
+
+export const scenes = {
+  grandma: screen('grandma', 'Gingerbread cottage with golden roof tiles beside a parchment construction panel', 'The Grandmother Witch’s cottage before decoration'),
+  frost: screen('frost', 'Ice-blue palace with a split staircase and tall crystalline spires', 'The Frost Witch’s palace before decoration'),
+  orders: screen('orders', 'Illustrated grandmother portrait beside her Hebrew commission in the open order book', 'The first of 17 commissions'),
+  intro: screen('intro', 'Children and a witch in a gilded purple storybook', 'The illustrated prologue'),
+  market: screen('market', 'Merchant surrounded by glowing crystals and potion bottles on wooden shelves', 'The ingredient shop'),
+  alchemy: screen('alchemy', 'Star-studded purple cauldron between two ingredient shelves', 'The alchemy workbench'),
+}

@@ -78,7 +78,6 @@ export function ProjectHero({ project }: { project: Project }) {
     <p className="eyebrow">{project.type}</p>
     <h1>{project.title}</h1>
     <p className="case-subtitle">{project.subtitle ?? project.description}</p>
-    {project.slug === "cookie-atelier" && <p>{project.description}</p>}
     {project.liveUrl && <div className="case-live"><LiveProjectLink url={project.liveUrl} prominent />{project.liveNote && <p className="case-live-note">{project.liveNote}</p>}</div>}
     {project.slug === 'teen-software-development' ? <dl className="year-stats">{[
       ['70–80','Students (approx.)'],['10','Instructors'],['5','Software projects'],['1','Academic year'],['12–16','Student ages'],['End-to-end','My ownership'],

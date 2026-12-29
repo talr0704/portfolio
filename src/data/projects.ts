@@ -1,11 +1,9 @@
-import { game } from './witchCraft.ts'
+import { game, scenes } from './witchCraft.ts'
 import { projectImages } from './projectImages.ts'
 import { cookieSketches, popaRoomMotion } from './brandStudies.ts'
 
 export type ImageAsset = { src: string; alt: string; width: number; height: number; caption?: string }
 export type CaseSection = {
-  paragraphs?: string[]
-  placeholder?: string
   layout?: 'dark' | 'editorial' | 'full' | 'split' | 'feature' | 'character' | 'motion' | 'technical'
   chapter?: { id: string; label: string }
   animation?: 'wedding-blink'
@@ -230,11 +228,11 @@ export const projects: Project[] = [
     slug: 'cookie-atelier',
     order: 4,
     title: 'WitchCraft',
-    subtitle: 'A Magical Candy-House Atelier',
-    type: 'Personal project', metadata: { Format: 'Interactive browser game' },
-    description: 'Read a witch’s clues, mix ingredients and build a 3D candy house to suit her taste.',
+    subtitle: 'Cookie Atelier',
+    type: 'Personal project',
+    description: 'An interactive 3D fantasy game where baking meets architecture, storytelling and a little bit of witchcraft.',
     role: 'Concept, game and UX design, UI, front-end development, systems integration, mobile adaptation and visual QA',
-    technologies: ['HTML', 'CSS', 'JavaScript', 'Three.js'],
+    technologies: ['JavaScript', 'Three.js', 'WebGL', 'Blender', 'HTML', 'CSS', 'GLB'],
     accent: '#362139',
     ink: '#FFF1D8',
     categories: ['Game Design', 'UX/UI', 'Creative Development'],
@@ -244,112 +242,12 @@ export const projects: Project[] = [
     cover: game.finished,
     homepageCover: game.finished,
     coverLayers: [game.bakery, game.finished, game.order],
-    heroImages: [game.finished],
-    sections: [
-      {
-        title: 'The idea',
-        chapter: { id: 'idea', label: 'The idea' },
-        text: 'What kind of window would this witch love? I wanted that question to stay with the player from the moment she opens the order book until she sets the finished house on the bakery counter.',
-        paragraphs: ['Each of the 17 commissions introduces a customer through a short story. The player has to read between the lines. Two bakers can follow the same clues and imagine different houses, and both get to hear what their customer thinks.'],
-        images: [game.bakery, game.order], imageLayout: 'comparison',
-      },
-      {
-        title: 'From order to feedback',
-        chapter: { id: 'loop', label: 'Gameplay loop' },
-        text: 'The bakery is home base. The book starts a commission, the door leads to the shop and the cauldron turns purchases into experiments. Each trip changes what the player can make at the workbench.',
-        flow: ['Read the order', 'Buy ingredients', 'Mix at the cauldron', 'Build in 3D', 'Submit', 'Hear from the witch'],
-      },
-      {
-        title: 'Building one decision at a time',
-        chapter: { id: 'builder', label: 'House builder' },
-        text: 'A tower can contain dozens of objects. Placing every trim piece would make the player repeat the same gesture, but revealing the whole castle at once would take away the pleasure of building it. I grouped parts into roughly 25 actions per house, varying the count with the model.',
-        paragraphs: ['The player lays a base, raises walls and towers, then caps them with roofs. Windows and doors give the façade a rhythm. Chimneys, accessories and small finishing touches come last. Each action leaves a visible change.'],
-        images: [game.base, game.walls, game.roofs, game.finished], imageLayout: 'comparison',
-      },
-      {
-        title: 'Where should the next piece go?',
-        text: 'Against patterned icing and bright walls, a broad highlight could hide the very edge the player needed to see. I kept the glow local and added quiet, non-flashing sparkles around the active point.',
-        images: [game.target, game.windows], imageLayout: 'comparison',
-        annotations: [
-          { title: 'Keep the silhouette', text: 'The main walls and roofs preserve the identity of each house. Windows, doors and ornaments change its character through shape as well as colour.' },
-          { title: 'Keep decorations grounded', text: 'Outdoor decorations need their own attachment points so they sit on the ground and leave nearby structural pieces intact.' },
-        ],
-      },
-      {
-        title: 'A second look before delivery',
-        text: 'A fixed overhead camera made it hard to judge the front of the house. I moved the top view to a button so players can check the roof, then rotate back to the façade. Bounded zoom keeps small details within reach without losing the model.',
-        images: [game.top, game.note], imageLayout: 'comparison',
-      },
-      {
-        title: 'Leave room for a surprise',
-        text: 'The order note stays available throughout construction. A missing required step stops delivery. A questionable choice of window goes through. The distinction matters because the customer’s reply is where the player learns how well she read the clues.',
-        images: [game.feedback],
-      },
-      {
-        title: 'One bag across the whole game',
-        chapter: { id: 'world', label: 'Connected world' },
-        text: 'Through the bakery door, a separate 2D shop lets the player inspect ingredients and crystals. Showing the price beside the amount already owned helps her decide whether to spend more before trying a recipe.',
-        images: [game.shop, game.price], imageLayout: 'comparison',
-      },
-      {
-        title: 'From a purchase to a building part',
-        text: 'Back in the bakery, the cauldron opens a mixing game. Purchases are already in the bag. A successful combination unlocks a building part and records the discovery in the recipe book, so a lucky experiment becomes something the player can repeat for another witch.',
-        images: [game.pot, game.mixing], imageLayout: 'comparison',
-      },
-      {
-        title: 'Connecting the scenes',
-        chapter: { id: 'systems', label: 'Technical decisions' },
-        text: 'The illustrated shop needs readable cards. The Three.js workshop needs a camera and precise targets. I gave each activity its own space and kept the commission continuous across them.',
-        annotations: [
-          { title: 'Competing scenes', text: 'I load each activity when the player enters it through the bakery. The workshop does not have to keep rendering behind the shop.' },
-          { title: 'Progress between visits', text: 'Shared inventory, order progress and design choices survive scene changes. Returning from the cauldron adds possibilities to the current build without resetting it.' },
-          { title: 'Dense models', text: 'I grouped geometry by construction step and marked the next target locally. The player can see both where to act and what changed.' },
-          { title: 'A second appearance', text: 'A lighter version of the finished house can sit on the bakery counter without loading the full construction scene and its controls.' },
-        ],
-      },
-      {
-        title: 'Making room on a phone',
-        chapter: { id: 'mobile', label: 'Mobile' },
-        text: 'Landscape gave the shop more horizontal space, but screenshot reviews still showed crowded cards, clipped dialogue and low contrast. I reworked card spacing, adjusted text contrast and moved the dialogue and exit button so the player could read an item and still leave the shop.',
-        paragraphs: ['In the builder, open drawers and instruction cards competed with the house. I repositioned them and the action buttons, checking the layout again with the drawer open and the model zoomed in.'],
-        placeholder: 'Mobile screenshot pending · Landscape builder with the drawer open',
-      },
-      {
-        title: 'Character Exploration',
-        chapter: { id: 'illustration-and-world', label: 'Characters' },
-        subtitle: 'Contrasting silhouettes and expressive personalities.',
-        text: 'Early character sketches explore contrasting body proportions, expressive facial features and distinctive silhouettes. Rounded, compact forms contrast with elongated, angular shapes to give the witches distinct personalities within the same world.',
-        images: [cookieSketches.characters],
-        annotations: [
-          { title: 'Rounded & compact', text: 'On the left, round glasses, curled hair and a broad silhouette repeat the same circular shapes.' },
-          { title: 'Elongated & angular', text: 'On the right, a tall pointed hat, narrow figure and longer limbs create a sharper silhouette.' },
-        ],
-      },
-      {
-        title: 'Costume Development',
-        subtitle: 'Combining witchcraft with the identity of a craftswoman.',
-        text: 'The costume exploration combines traditional witch imagery with the practical clothing of an artisan. Distinctive headwear, layered garments, functional aprons and crafting tools reinforce the character’s role within the workshop.',
-        images: [cookieSketches.costume],
-        detailImages: cookieSketches.costumeDetails,
-      },
-      {
-        title: 'Architectural Exploration',
-        text: 'I explored rooflines and house shapes from a pencil sketch through a silhouette study. Distinct outlines and recognizable components give the player meaningful choices during design and assembly.',
-        images: [{ ...projectImages.witch_game[7], caption: 'Original Hand-drawn Sketch · Gingerbread house' }, projectImages.witch_game[3]],
-        imageLayout: 'comparison',
-      },
-      {
-        title: 'My contribution',
-        chapter: { id: 'reflection', label: 'Reflection' },
-        text: 'I developed the concept and game rules, drew the initial sketches and designed the interfaces. I worked with AI assistance on visual development, front-end implementation, asset integration and functional checks. I connected the activities and refined the mobile layouts through repeated visual reviews.',
-        paragraphs: ['The most useful distinction I made was between a construction rule and a matter of taste. A roof needs a support. A window can be a gamble. Turning that distinction into interface cues, validation logic and a customer reply brought the visual design and the code together.'],
-      },
-      {
-        title: 'Inside the atelier',
-        chapter: { id: 'gallery', label: 'Gallery' },
-        text: 'Follow the commission from the illustrated brief to the last biscuit on the roof and the customer’s reply.',
-        images: [game.order, game.windows, game.roofDetail, game.feedback], imageLayout: 'comparison',
-      },
+    heroImages: [scenes.grandma],
+    gallery: [
+      scenes.frost, scenes.grandma, scenes.intro, scenes.orders, scenes.market, scenes.alchemy,
+      game.bakery, game.order, game.walls, game.roofDetail, game.feedback,
+      game.target, game.windows, game.top, game.note, game.mixing,
+      cookieSketches.characters, cookieSketches.costume, projectImages.witch_game[7],
     ],
   },
   {
