@@ -56,12 +56,12 @@ function Gameplay() {
 
   return <section id="gameplay" tabIndex={-1} className="pw-row pw-play">
     <div>
-      <p className="eyebrow">Gameplay</p>
-      <h2>What can you do?</h2>
+      <p className="eyebrow">01　/　Gameplay</p>
+      <h2>A day with Popa</h2>
       <div className="pw-options">{activities.map(({title,text},i) =>
         <button key={title} aria-pressed={i === choice} onClick={() => {
           choose(i); select(0); play(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-        }}><strong>{title}</strong><span>{text}</span></button>
+        }}><img src={root + ['dress','strawberry','hairdryer'][i] + '.png'} alt="" /><strong>{title}</strong><span>{text}</span></button>
       )}</div>
     </div>
     <figure ref={stage}>
@@ -85,42 +85,42 @@ export default function PopaStudy({ project }: { project: Project }) {
     <Link to="/work" className="text-link">← All work</Link>
     <section className="pw-row pw-intro">
       <div>
-        <p className="eyebrow">Independent project · Browser game</p>
-        <h1>{project.title}</h1>
+        <p className="eyebrow">Independent browser game</p>
+        <h1>Popa’s <em>World</em></h1>
         <p className="pw-lead">Choose a character, make a home in a cozy town and spend the day picking strawberries, trying on outfits or styling hair.</p>
         <p><strong>My role</strong> · I illustrated the characters and spaces, designed the interactions and built the game and its animation tools.</p>
         <div className="pw-links"><LiveProjectLink url={game} label="Play the game" prominent />
           <a className="text-link" href="#gameplay">See gameplay ↓</a></div>
       </div>
       <figure><img src={root + 'map.webp'} alt="Illustrated town with a river, windmill and coastal houses" width="2048" height="1152" />
-        <figcaption>The town map is where you choose your first home.</figcaption></figure>
+        <img className="pw-mascot" src={root + "character.png"} alt="" /><figcaption>The town map is where you choose your first home.</figcaption></figure>
     </section>
     <Gameplay />
     <section className="pw-world">
-      <p className="eyebrow">Explore the world</p>
+      <p className="eyebrow">02　/　Explore the world</p>
       <h2>From home to town</h2>
       <p>Start as Popa, Lola or Momo. Pick a home on the map and choose a career. Then head out from your room to explore.</p>
-      <p className="pw-hint">Choose a place or swipe the scene to look around.</p>
-      <Demo name="tour" />
+
+      <Demo name="tour" /><p className="pw-hint">Select a place or swipe the illustration to explore.</p>
     </section>
     <section className="pw-process">
-      <p className="eyebrow">Behind the scenes</p>
+      <p className="eyebrow">03　/　Behind the scenes</p>
       <h2>Design &amp; development</h2>
       <article className="pw-row">
-        <div><h3>01 · Making objects readable</h3>
+        <div><h3>Objects as controls</h3>
           <p>In a room full of illustrations, which objects can you use? I placed the salon tools around the face, leaving the hair in view. Bubbles disappear where you rinse, so you can see which sections still need attention.</p>
         </div>
         <figure><img src={root + 'foam.webp'} loading="lazy" alt="Shampoo bubbles on the character’s hair with wash tools on the right" />
           <figcaption>Foam shows progress directly on the hair.</figcaption></figure>
       </article>
       <article className="pw-row" id="visual-style-guide">
-        <div><h3>02 · Keeping Popa expressive</h3>
+        <div><h3>An expressive character</h3>
           <p>Redrawing every outfit for every pose would make small changes expensive. I rigged Popa in layers so the clothes follow the body while the eyes and mouth change independently.</p>
           <p>Compare Wave with Curious. Watch the eyes as the head and paws move.</p></div>
         <figure><Demo name="popa" /><figcaption>Interactive character rig · Choose a motion to see the layers move together.</figcaption></figure>
       </article>
       <article className="pw-row">
-        <div><h3>03 · Timing a movement</h3>
+        <div><h3>Timing a movement</h3>
           <p>A pose that looks right on its own can miss the furniture in a room. I built tools to preview Popa in isolation, then adjust position and timing in the scene. Saving the sequence as JSON lets me revise the motion without editing the drawings.</p>
         </div>
         <figure><img src={root + 'screens/popa-studio.png'} loading="lazy" alt="Popa standing alone in the animation studio beside the editing controls" />
