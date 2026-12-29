@@ -1,4 +1,4 @@
-import { useRef, useState, type TouchEvent } from 'react'
+import { useEffect, useRef, useState, type TouchEvent } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -105,8 +105,111 @@ function Loop() {
   )
 }
 
+const houses = [
+  ['grandma', 'Gingerbread cottage'],
+  ['frost', 'Ice palace'],
+  ['botanical', 'Sugar greenhouse'],
+  ['carnival', 'Circus tent'],
+]
+
+function HouseViewer() {
+  const [house, select] = useState('')
+  const [status, setStatus] = useState('')
+  const canvas = useRef<HTMLCanvasElement>(null)
+  const action = useRef<((name: string) => void) | null>(null)
+  const host = useRef<HTMLDivElement>(null)
+  const name = houses.find(([id]) => id === house)?.[1]
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          select((current) => current || 'grandma')
+          observer.disconnect()
+        }
+      },
+      { rootMargin: '240px' },
+    )
+    observer.observe(host.current!)
+    return () => observer.disconnect()
+  }, [])
+  useEffect(() => {
+    if (!house) return
+    const controller = new AbortController()
+    const { signal } = controller
+    const target = canvas.current!
+    setStatus('Loading ' + name + '…')
+    import('./houseViewer.js')
+      .then(({ loadHouse }) =>
+        loadHouse(target, assetUrl('atelier/' + house + '.glb.bin'), signal),
+      )
+      .then((handler) => {
+        if (!signal.aborted) {
+          action.current = handler
+          setStatus('')
+        }
+      })
+      .catch(() => {
+        if (!signal.aborted)
+          setStatus(
+            '3D unavailable. Enable WebGL in a recent browser or explore the screenshots below.',
+          )
+      })
+    return () => {
+      controller.abort()
+      action.current = null
+    }
+  }, [house, name])
+  return (
+    <div className="wc-model" ref={host}>
+      <div className="wc-options" role="group" aria-label="Choose a 3D house">
+        {houses.map(([id, label]) => (
+          <button
+            key={id}
+            aria-pressed={id === house}
+            onClick={() => select(id)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <div className="wc-stage">
+        <canvas
+          key={house}
+          ref={canvas}
+          aria-label={'3D model of the ' + name}
+        />
+        <span role="status">{status}</span>
+      </div>
+      <div className="wc-options" role="group" aria-label="Camera controls">
+        {['Turn left', 'Turn right', 'Zoom in', 'Zoom out', 'Reset'].map(
+          (label) => (
+            <button
+              key={label}
+              disabled={!!status || !house}
+              onClick={() => action.current?.(label)}
+            >
+              {label}
+            </button>
+          ),
+        )}
+      </div>
+      <p>
+        Drag to rotate. Pinch or scroll to zoom. Use Reset to restore the
+        original view.
+      </p>
+    </div>
+  )
+}
+
 function Playground() {
   const [playing, set] = useState(false)
+  const frame = useRef<HTMLIFrameElement>(null)
+  const [loaded, ready] = useState(false)
+  function visit(index: 0 | 1) {
+    const demoWindow = frame.current?.contentWindow as
+      (Window & { swap: (scene: number) => void }) | null
+    demoWindow?.swap(index)
+  }
   const panel = useRef<HTMLDivElement>(null)
   const start = useRef<HTMLButtonElement>(null)
   const [wide, widen] = useState(false)
@@ -114,6 +217,7 @@ function Playground() {
     if (document.fullscreenElement === panel.current)
       void document.exitFullscreen()
     widen(false)
+    ready(false)
     set(false)
     requestAnimationFrame(() => start.current?.focus({ preventScroll: true }))
   }
@@ -151,6 +255,8 @@ function Playground() {
           <div className="wc-screen">
             {playing ? (
               <iframe
+                ref={frame}
+                onLoad={() => ready(true)}
                 src={demo}
                 title="Cookie Atelier — ingredient shop and alchemy demo in Hebrew"
                 allowFullScreen
@@ -174,6 +280,12 @@ function Playground() {
                 <button onClick={close}>
                   <X size={16} /> Close demo
                 </button>
+                {loaded && (
+                  <>
+                    <button onClick={() => visit(1)}>Shop</button>
+                    <button onClick={() => visit(0)}>Cauldron</button>
+                  </>
+                )}
                 <button onClick={expand}>
                   <Expand size={16} /> Full screen
                 </button>
@@ -405,6 +517,7 @@ export default function WitchCraft({ project }: { project: Project }) {
             view before piping the finishing touches.
           </p>
         </div>
+        <HouseViewer />
         <div className="wc-pair">
           {[scenes.grandma, scenes.frost].map((item) => (
             <figure key={item.src}>
