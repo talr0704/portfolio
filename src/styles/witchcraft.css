@@ -1389,3 +1389,129 @@
     transition: none;
   }
 }
+
+.wc .wc-book {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  margin: 2rem auto 0;
+  max-width: 1030px;
+  background: linear-gradient(
+    90deg,
+    #f4dfbe,
+    #fff3dc 38%,
+    #e1bd92 40%,
+    #f8e6c8 42%,
+    #fff3dc
+  );
+  color: var(--wine);
+  border: 4px double #b78757;
+  border-radius: 16px;
+  scroll-margin-top: 1rem;
+}
+.wc-book > div {
+  padding: clamp(1rem, 2.3vw, 2rem);
+  min-width: 0;
+}
+.wc-book h3,
+.wc-leaf,
+.wc-book button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.wc-book h3 {
+  font:
+    400 1.7rem 'Berkshire Swash',
+    Georgia,
+    serif;
+}
+.wc-book small {
+  display: block;
+  text-align: center;
+  margin-top: 0.65rem;
+}
+.wc-book select {
+  width: 100%;
+  min-width: 0;
+  font: 600 0.93rem var(--body);
+  color: inherit;
+  padding: 0.45rem;
+  background: #fffaf0;
+  border: 1px solid #a67752;
+  border-radius: 7px;
+  min-height: 44px;
+}
+.wc-book button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.wc-book .wc-reveal {
+  background: var(--wine);
+  color: #fff3dc;
+  border-radius: 30px;
+  font-size: 0.85rem;
+  padding: 0.6rem 1rem;
+  margin-top: 1rem;
+}
+.wc-book button:hover {
+  background: #734025;
+  color: white;
+  border-radius: 30px;
+}
+.wc .wc-book :is(button, select):focus-visible {
+  outline: 3px solid #823811;
+  outline-offset: 2px;
+}
+.wc-book ul {
+  padding: 0;
+  margin: 0.8rem 0;
+}
+.wc-book li {
+  display: flex;
+  gap: 0.3rem 1rem;
+  flex-wrap: wrap;
+  border-top: 1px solid #ad784c66;
+  font-size: 0.88rem;
+  padding: 0.45rem 0;
+}
+.wc-book li strong {
+  width: 100%;
+}
+.wc-book .wc-unavailable {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #7b381e;
+}
+@media (max-width: 850px) {
+  .wc .wc-book {
+    display: block;
+    background: #fff0d6;
+  }
+  .wc-book > div + div {
+    border-top: 1px dashed #b78757;
+  }
+  .wc-leaf {
+    gap: 0;
+  }
+  .wc-book select {
+    font-size: 1rem;
+  }
+}
+.wc-book > div:first-child {
+  position: relative;
+  container-type: inline-size;
+}
+@container (max-width: 335px) {
+  .wc-book h3 {
+    min-height: 44px;
+    font-size: 1.38rem;
+  }
+  .wc-book .wc-leaf button {
+    position: absolute;
+    top: clamp(1rem, 2.3vw, 2rem);
+  }
+  .wc-book .wc-leaf button:first-child { left: .25rem; }
+  .wc-book .wc-leaf button:last-child { right: .25rem; }
+}

@@ -1,3 +1,4 @@
+import RecipeHints from './RecipeHints'
 import { useEffect, useRef, useState, type TouchEvent } from 'react'
 import { Link } from 'react-router-dom'
 import {
@@ -573,6 +574,7 @@ function Playground() {
             </p>
           </div>
         </div>
+        <RecipeHints />
         <div
           ref={panel}
           className={'wc-player' + (wide ? ' wc-wide' : '')}
