@@ -1,9 +1,7 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { assetUrl, LiveProjectLink, NextProject } from './Projects'
 import type { Project } from '../data/projects'
-import CaseMedia from './CaseMedia'
-import { popaRoomMotion } from '../data/brandStudies'
 import './popa.css'
 
 const root = assetUrl('assets/projects/popas-world/')
@@ -19,64 +17,122 @@ function Demo({ name }: { name: 'popa' | 'tour' }) {
     return () => window.removeEventListener('message', resize)
   }, [])
   return <iframe ref={frame} title={name === 'tour' ? 'Interactive scene gallery' : 'Animate Popa'}
-    src={root + name + '.html'} loading="lazy" sandbox="allow-scripts" height={name === 'tour' ? 820 : 550} />
+    src={root + name + '.html'} loading="lazy" sandbox="allow-scripts" height={name === 'tour' ? 460 : 550} />
 }
 
-function screen(name: string, alt: string) {
-  return <img src={root + 'screens/' + name + '.png'} alt={alt} width="1440" height="900" loading={name === 'tailor' ? 'eager' : 'lazy'} />
-}
+const game = 'https://talr0704.github.io/pupa-s-world/game.html?newPlayer=1'
+const activities = [
+  { title: 'Change an outfit', text: 'Open the wardrobe and choose the cloud pajamas to dress Popa on the spot.',
+    frames: [['room', 'Find the wardrobe beneath the window.'], ['closet', 'Choose the purple cloud pajamas.'], ['changed', 'Popa wears the new outfit back in the room.']] },
+  { title: 'Pick a strawberry', text: 'Drag a ripe berry into the basket to add it to your harvest.',
+    frames: [['berry', 'A ripe berry hangs beside the leaves.'], ['drag', 'Drag the berry toward the purple basket.'], ['basket', 'The berry lands in the basket.']] },
+  { title: 'Wash and rinse', text: 'Work shampoo through the wet hair, then rinse each section to clear the bubbles.',
+    frames: [['wet', 'Wet the hair with the shower head.'], ['foam', 'Shampoo leaves bubbles across the hair.'], ['clean', 'Rinse the bubbles away to finish the wash.']] },
+]
 
-function Chapter({ title, copy, children, id }: { title: string; copy: ReactNode; children?: ReactNode; id?: string }) {
-  return <section className="case-section" id={id}>
-    <div className="case-section-heading"><h2>{title}</h2></div>
-    <div className="case-section-copy">{copy}</div>
-    {children}
+function Gameplay() {
+  const [choice, choose] = useState(0)
+  const [step, select] = useState(0)
+  const [playing, play] = useState(false)
+  const stage = useRef<HTMLElement>(null)
+  const { frames } = activities[choice]
+  useEffect(() => {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        observer.disconnect()
+        if (!reduced.matches) play(true)
+      }
+    }, { threshold: .55 })
+    observer.observe(stage.current!)
+    return () => observer.disconnect()
+  }, [])
+  useEffect(() => {
+    if (!playing) return
+    if (step === frames.length - 1) { play(false); return }
+    const timer = window.setTimeout(() => select(step + 1), 1900)
+    return () => clearTimeout(timer)
+  }, [playing, step, frames])
+
+  return <section id="gameplay" tabIndex={-1} className="pw-row pw-play">
+    <div>
+      <p className="eyebrow">Gameplay</p>
+      <h2>What can you do?</h2>
+      <div className="pw-options">{activities.map(({title,text},i) =>
+        <button key={title} aria-pressed={i === choice} onClick={() => {
+          choose(i); select(0); play(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+        }}><strong>{title}</strong><span>{text}</span></button>
+      )}</div>
+    </div>
+    <figure ref={stage}>
+      <p className="pw-summary">{activities[choice].text}</p>
+      <div className="pw-stage">{frames.map(([name,caption],i) =>
+        <img key={name} src={root + name + '.webp'} alt={caption} aria-hidden={i !== step} width="1280" height="800" />)}</div>
+      <figcaption aria-live="polite">{frames[step][1]}</figcaption>
+      <div className="pw-controls">
+        <button onClick={() => { if (step === frames.length - 1) select(0); play(!playing) }}>
+          {playing ? 'Pause' : step === frames.length - 1 ? 'Replay' : 'Play steps'}
+        </button>
+        {['Start','Action','Result'].map((name,i) => <button key={name} aria-pressed={step === i}
+          onClick={() => { play(false); select(i) }}>{name}</button>)}
+      </div>
+    </figure>
   </section>
 }
 
 export default function PopaStudy({ project }: { project: Project }) {
   return <div className="shell popa-study">
-    <section className="case-hero">
-      <Link to="/work" className="text-link back-link">← All work</Link>
-      <p className="eyebrow">{project.type}</p>
-      <h1>{project.title}</h1>
-      <p className="case-subtitle">An illustrated world brought to life through interaction, animation and creative development.</p>
-      <ul className="tag-list">{['Game Design','Interactive Design','Character Animation','UI/UX','Creative Development','Illustration'].map(tag => <li key={tag}>{tag}</li>)}</ul>
-      {screen('tailor','Popa among sewing patterns, fabrics and tools in the tailor shop')}
-    </section>
-    <Chapter title="The concept" copy={<>
-      <p className="case-statement">How do you turn an illustration into a place you can play in?</p>
-      <p>I wanted Popa’s World to feel like a place a player could settle into. In this browser game, each room invites a different kind of play. A wardrobe opens up a collection of outfits. A patch of soil is where the next strawberry plant begins.</p>
-    </>} />
-    <Chapter title="Meet the characters" id="visual-style-guide" copy={<>
-      <p>Popa, Lola and Momo share a storybook palette of soft pastels and warm brown outlines. Each has a distinct silhouette, expressions and way of moving.</p>
-      <p>Try Wave, Happy, Curious, Walk and Rest. Watch how Popa’s eyes and mouth change in time with the body.</p>
-    </>}>
-      <div className="popa-pair">{screen('characters','The character selection screen with Popa, Lola and Momo')}<Demo name="popa" /></div>
-    </Chapter>
-    <Chapter title="Player journey" copy={<p>After the opening film, you choose a companion. Lola guides you around the city map to pick a home. Once you’ve chosen a career, you can settle in and rearrange the furniture.</p>}>
-      <div className="popa-steps">{[
-        ['characters','Choose a character'],['city','Pick a home on the city map'],
-        ['careers','Choose a career'],['home','Step inside your home'],
-      ].map(([name,label],i) => <figure key={name}>{screen(name,label)}<figcaption><span>0{i+1}</span>{label}</figcaption></figure>)}</div>
-    </Chapter>
-    <Chapter title="Explore the world" copy={<>
-      <p>At home, you see the whole room so you can move furniture around Popa. In the bakery, the view shifts to the counter. At the salon, tools frame the face so you can see each change as you work.</p>
-      <p>Swipe the illustration or choose a scene to explore nine screens, including the animation studio.</p>
-    </>}><Demo name="tour" /></Chapter>
-    <Chapter title="Behind the scenes" copy={<>
-      <p>I built the character rig from separate layers. Keeping the eyes, mouth and outfits aligned lets me change an expression or swap clothes without redrawing the pose.</p>
-      <p>In the scene editor, I can hold a frame, adjust a pose against the furniture and preview the sequence. I export positions and timing as JSON, separate from the artwork.</p>
-    </>}>
-      {screen('popa-studio','Popa Studio with character preview and animation controls')}
-      <div className="popa-pair"><CaseMedia media={popaRoomMotion} />
-        <div><h3>Giving objects a role</h3><p>In the garden, you drag the watering can over the soil and collect ripe berries in a basket. In the tailoring shop, fabrics and patterns set the stage for sewing clothes.</p>
-        <ul className="tag-list">{['HTML5','CSS','JavaScript','Canvas','DOM','Web Animations','JSON','Local Storage'].map(tag => <li key={tag}>{tag}</li>)}</ul></div>
+    <Link to="/work" className="text-link">← All work</Link>
+    <section className="pw-row pw-intro">
+      <div>
+        <p className="eyebrow">Independent project · Browser game</p>
+        <h1>{project.title}</h1>
+        <p className="pw-lead">Choose a character, make a home in a cozy town and spend the day picking strawberries, trying on outfits or styling hair.</p>
+        <p><strong>My role</strong> · I illustrated the characters and spaces, designed the interactions and built the game and its animation tools.</p>
+        <div className="pw-links"><LiveProjectLink url={game} label="Play the game" prominent />
+          <a className="text-link" href="#gameplay">See gameplay ↓</a></div>
       </div>
-    </Chapter>
-    <section className="popa-start">
-      <p className="eyebrow">Play the game</p><h2>Who will you choose?</h2>
-      <LiveProjectLink prominent label="Enter Popa’s World" url="https://talr0704.github.io/pupa-s-world/game.html?newPlayer=1" />
+      <figure><img src={root + 'map.webp'} alt="Illustrated town with a river, windmill and coastal houses" width="2048" height="1152" />
+        <figcaption>The town map is where you choose your first home.</figcaption></figure>
+    </section>
+    <Gameplay />
+    <section className="pw-world">
+      <p className="eyebrow">Explore the world</p>
+      <h2>From home to town</h2>
+      <p>Start as Popa, Lola or Momo. Pick a home on the map and choose a career. Then head out from your room to explore.</p>
+      <p className="pw-hint">Choose a place or swipe the scene to look around.</p>
+      <Demo name="tour" />
+    </section>
+    <section className="pw-process">
+      <p className="eyebrow">Behind the scenes</p>
+      <h2>Design &amp; development</h2>
+      <article className="pw-row">
+        <div><h3>01 · Making objects readable</h3>
+          <p>In a room full of illustrations, which objects can you use? I placed the salon tools around the face, leaving the hair in view. Bubbles disappear where you rinse, so you can see which sections still need attention.</p>
+        </div>
+        <figure><img src={root + 'foam.webp'} loading="lazy" alt="Shampoo bubbles on the character’s hair with wash tools on the right" />
+          <figcaption>Foam shows progress directly on the hair.</figcaption></figure>
+      </article>
+      <article className="pw-row" id="visual-style-guide">
+        <div><h3>02 · Keeping Popa expressive</h3>
+          <p>Redrawing every outfit for every pose would make small changes expensive. I rigged Popa in layers so the clothes follow the body while the eyes and mouth change independently.</p>
+          <p>Compare Wave with Curious. Watch the eyes as the head and paws move.</p></div>
+        <figure><Demo name="popa" /><figcaption>Interactive character rig · Choose a motion to see the layers move together.</figcaption></figure>
+      </article>
+      <article className="pw-row">
+        <div><h3>03 · Timing a movement</h3>
+          <p>A pose that looks right on its own can miss the furniture in a room. I built tools to preview Popa in isolation, then adjust position and timing in the scene. Saving the sequence as JSON lets me revise the motion without editing the drawings.</p>
+        </div>
+        <figure><img src={root + 'screens/popa-studio.png'} loading="lazy" alt="Popa standing alone in the animation studio beside the editing controls" />
+          <figcaption>Popa Studio · A separate workspace for checking poses.</figcaption></figure>
+      </article>
+      <h3>Tools &amp; technologies</h3>
+      <p>HTML5, CSS and JavaScript power the interface. I used the DOM, Canvas and Web Animations for scenes and motion, JSON for animation data and local storage for saved progress.</p>
+    </section>
+    <section className="pw-end">
+      <img src={root + 'character.png'} alt="" width="96" />
+      <div><h2>Meet Popa in town</h2><p>Start a new game in your browser.</p></div>
+      <LiveProjectLink prominent label="Play the game" url={game} />
     </section>
     <div className="case-end"><NextProject current={project} /></div>
   </div>
