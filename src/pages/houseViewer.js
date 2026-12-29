@@ -26,6 +26,12 @@ export async function loadHouse(canvas, url, signal) {
   const camera = new PerspectiveCamera(32, 1, 0.01, 500)
   const controls = new OrbitControls(camera, canvas)
   controls.enablePan = false
+  // Let wheel gestures scroll the case study. Keep pinch and button zoom.
+  canvas.addEventListener(
+    'wheel',
+    (event) => event.stopImmediatePropagation(),
+    { capture: true, passive: true, signal },
+  )
   const bounds = new Box3().setFromObject(house, true)
   const size = bounds.getSize(new Vector3())
   house.position.sub(bounds.getCenter(new Vector3()))

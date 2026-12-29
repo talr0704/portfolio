@@ -246,7 +246,7 @@ export const projects: Project[] = [
     gallery: [
       scenes.frost, scenes.grandma, scenes.intro, scenes.orders, scenes.market, scenes.alchemy,
       game.bakery, game.order, game.walls, game.roofDetail, game.feedback,
-      game.target, game.windows, game.top, game.note, game.mixing,
+      game.target, game.windows, game.top, game.note, game.mixing, game.price,
       cookieSketches.characters, cookieSketches.costume, projectImages.witch_game[7],
     ],
   },
