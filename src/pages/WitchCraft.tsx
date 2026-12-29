@@ -80,7 +80,101 @@ const moments = [
   'Return to the bakery for feedback',
 ]
 
-function Hero({ project }: { project: Project }) {
+const witches = [
+  'Grandmother Witch',
+  'Frost Witch',
+  'Botanical Witch',
+  'Carnival Witch',
+]
+const portraitUrl = (id: string) =>
+  assetUrl('atelier/portraits/' + id + '.webp')
+
+function CookieBreak() {
+  const [playing, setPlaying] = useState(false)
+  const [take, replay] = useState(0)
+  const host = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) setPlaying(false)
+    })
+    observer.observe(host.current!)
+    return () => observer.disconnect()
+  }, [])
+  return (
+    <section className="wc-break wc-dark" id="gingerbread" ref={host}>
+      <div className="shell wc-block">
+        <div>
+          <p className="eyebrow">Interlude / The loading screen</p>
+          <h2>Catch the gingerbread man</h2>
+          <p>
+            While the bakery loads, a gingerbread man walks beneath its swinging
+            sign. Tap him and a bite disappears. Crumbs scatter, his smile turns
+            to surprise and his walk becomes a hop.
+          </p>
+          <p>
+            The scene gives players a small discovery before their first order.
+            Here it stays open so you can try it at your own pace.
+          </p>
+          <div className="wc-actions">
+            <button
+              className="button"
+              onClick={() => {
+                replay((n) => n + 1)
+                setPlaying(true)
+              }}
+            >
+              <Play size={16} />
+              {playing ? 'Replay' : 'Try the loading screen'}
+            </button>
+            {playing && (
+              <button className="wc-stop" onClick={() => setPlaying(false)}>
+                Stop
+              </button>
+            )}
+          </div>
+        </div>
+        <figure>
+          {playing ? (
+            <iframe
+              key={take}
+              title="Interactive gingerbread loading screen"
+              src={assetUrl('atelier/loading/index.html')}
+            />
+          ) : (
+            <button
+              className="wc-poster"
+              aria-label="Play the original loading animation"
+              onClick={() => setPlaying(true)}
+            >
+              <img
+                alt=""
+                loading="lazy"
+                src={assetUrl('atelier/loading/0.webp')}
+              />
+              <span className="wc-biscuit">
+                <img alt="" src={assetUrl('atelier/loading/1.webp')} />
+                <img alt="" src={assetUrl('atelier/loading/7.webp')} />
+              </span>
+              <Play fill="currentColor" size={48} />
+            </button>
+          )}
+          <figcaption>
+            Tap the cookie or focus the animation and press Space.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  )
+}
+function Hero({
+  project,
+  pick,
+  picture,
+}: {
+  project: Project
+  pick: (id: string) => void
+  picture: (item: ImageAsset) => React.ReactNode
+}) {
   const movie = useRef<HTMLVideoElement>(null)
   const [failed, fail] = useState(false)
   const [moment, mark] = useState(0)
@@ -91,9 +185,13 @@ function Hero({ project }: { project: Project }) {
     const media = matchMedia('(prefers-reduced-motion: reduce)')
     const stop = () => el.pause()
     media.addEventListener('change', stop)
-    if (!media.matches) void el.play().catch(() => {})
+    let started = false
     const obs = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) stop()
+      else if (!started && !media.matches) {
+        started = true
+        void el.play().catch(() => {})
+      }
     })
     obs.observe(el)
     return () => {
@@ -113,39 +211,98 @@ function Hero({ project }: { project: Project }) {
     el.scrollIntoView({ block: 'center' })
   }
   return (
-    <header className="wc-dark" id="gameplay">
-      <div className="shell">
-        <nav className="wc-nav" aria-label="WitchCraft">
-          <Link to="/work">
-            <ArrowLeft size={15} /> All work
-          </Link>
-          <a href="#atelier-demo">Try the shop &amp; cauldron ↓</a>
-        </nav>
-        <div className="wc-hero">
-          <div>
-            <p className="eyebrow">
-              <Sparkles size={16} aria-hidden />
-              Game design · Creative development
-            </p>
-            <h1>
-              WitchCraft <span>Cookie Atelier</span>
-            </h1>
-            <p>
-              Read a witch’s clues, build her candy house in 3D and decorate it
-              to suit her taste. Deliver it to find out which details she loved.
-            </p>
-            <div className="wc-actions">
-              <button className="button" onClick={watch}>
-                <Play size={16} fill="currentColor" />
-                {failed ? 'See the order in pictures' : 'Watch gameplay'}
-              </button>
-              <LiveProjectLink
-                url={project.liveUrl!}
-                label="Play the game"
-                prominent
-              />
+    <>
+      <header className="wc-dark" id="gameplay">
+        <div className="shell">
+          <nav className="wc-nav" aria-label="WitchCraft">
+            <Link to="/work">
+              <ArrowLeft size={15} /> All work
+            </Link>
+            <div>
+              <a href="#watch">Gameplay</a>
+              <a href="#gingerbread">Loading screen</a>
+              <a href="#process">Process</a>
+              <a href="#houses">3D houses</a>
+              <a href="#atelier-demo">Try the demo ↓</a>
+            </div>
+          </nav>
+          <div className="wc-hero">
+            <div>
+              <p className="eyebrow">
+                <Sparkles size={16} aria-hidden />
+                Game design · Creative development
+              </p>
+              <h1>
+                WitchCraft <span>Cookie Atelier</span>
+              </h1>
+              <p>
+                Read a witch’s clues, build her candy house in 3D and decorate
+                it to suit her taste. Deliver it to find out which details she
+                loved.
+              </p>
+              <div className="wc-actions">
+                <button className="button" onClick={watch}>
+                  <Play size={16} fill="currentColor" />
+                  {failed ? 'See the order in pictures' : 'Watch gameplay'}
+                </button>
+                <LiveProjectLink
+                  url={project.liveUrl!}
+                  label="Play the game"
+                  prominent
+                />
+              </div>
+            </div>
+            <div className="wc-deck">
+              <div className="wc-orbit" aria-hidden="true">
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+                <span>✧</span>
+              </div>
+              {[3, 1, 0].map((i) => (
+                <a
+                  href="#houses"
+                  key={i}
+                  onClick={() => pick(houses[i][0])}
+                  aria-label={'Explore the ' + witches[i] + '’s house in 3D'}
+                >
+                  <img
+                    width="427"
+                    height="640"
+                    src={portraitUrl(houses[i][0])}
+                    alt=""
+                  />
+                </a>
+              ))}
+              <span className="wc-deck-label">
+                Choose a witch to explore her house
+              </span>
             </div>
           </div>
+          <dl className="wc-facts">
+            {[
+              ['My role', 'Game & UX designer, front-end developer'],
+              [
+                'My contribution',
+                'Concept, interfaces, systems integration and mobile QA',
+              ],
+              ['Platform', 'Web browser'],
+              ['Tools', project.technologies?.join(' · ')],
+              ['Project type', 'Personal 3D game'],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </header>{' '}
+      <section className="shell wc-block wc-playback" id="watch">
+        <p className="eyebrow">01 / Gameplay</p>
+        <h2>One order, five steps</h2>
+        <div className="wc-screening">
+          {' '}
           <figure>
             <div className="wc-frame">
               {failed ? (
@@ -185,26 +342,20 @@ function Hero({ project }: { project: Project }) {
               )}
             </figcaption>
           </figure>
+          <ol className="wc-strip">
+            {steps.map(([title, text, item], i) => (
+              <li key={title}>
+                {picture(item)}
+                <h3>
+                  <small>0{i + 1}</small> {title}
+                </h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-        <dl className="wc-facts">
-          {[
-            ['My role', 'Game & UX designer, front-end developer'],
-            [
-              'My contribution',
-              'Concept, interfaces, systems integration and mobile QA',
-            ],
-            ['Platform', 'Web browser'],
-            ['Tools', project.technologies?.join(' · ')],
-            ['Project type', 'Personal 3D game'],
-          ].map(([label, value]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </header>
+      </section>
+    </>
   )
 }
 const demo = assetUrl('atelier/demo.html')
@@ -236,8 +387,13 @@ const houses = [
   ['carnival', 'Circus tent'],
 ]
 
-function HouseViewer() {
-  const [house, select] = useState('')
+function HouseViewer({
+  house,
+  select,
+}: {
+  house: string
+  select: React.Dispatch<React.SetStateAction<string>>
+}) {
   const [status, setStatus] = useState('')
   const canvas = useRef<HTMLCanvasElement>(null)
   const action = useRef<((name: string) => void) | null>(null)
@@ -285,13 +441,23 @@ function HouseViewer() {
   return (
     <div className="wc-model" ref={host}>
       <div className="wc-options" role="group" aria-label="Choose a 3D house">
-        {houses.map(([id, label]) => (
+        {houses.map(([id, label], i) => (
           <button
             key={id}
             aria-pressed={id === house}
             onClick={() => select(id)}
           >
-            {label}
+            <img
+              loading="lazy"
+              src={portraitUrl(id)}
+              alt=""
+              width="52"
+              height="52"
+            />
+            <span>
+              <small>{witches[i]}</small>
+              {label}
+            </span>
           </button>
         ))}
       </div>
@@ -403,7 +569,7 @@ function Playground() {
             <p>
               On a phone, turn sideways and open the demo in a new tab for more
               space. Prefer to watch?{' '}
-              <a href="#gameplay">See the building clip ↑</a>
+              <a href="#watch">See the building clip ↑</a>
             </p>
           </div>
         </div>
@@ -422,7 +588,7 @@ function Playground() {
                   Try a new tab ↗
                 </a>{' '}
                 or{' '}
-                <a href="#gameplay" onClick={close}>
+                <a href="#watch" onClick={close}>
                   watch gameplay
                 </a>
                 .
@@ -499,6 +665,8 @@ function Playground() {
 }
 
 export default function WitchCraft({ project }: { project: Project }) {
+  const [house, select] = useState('')
+  const [decision, setDecision] = useState(0)
   const [portrait, choose] = useState(0)
   const [slide, show] = useState(0)
   const [theme, setTheme] = useState(0)
@@ -594,27 +762,19 @@ export default function WitchCraft({ project }: { project: Project }) {
   }
   return (
     <article className="wc">
-      <Hero project={project} />
-      <section className="shell wc-block">
-        <p className="eyebrow">01 / Gameplay</p>
-        <h2>One order, five steps</h2>
-        <ol className="wc-strip">
-          {steps.map(([title, text, item], i) => (
-            <li key={title}>
-              {picture(item)}
-              <h3>
-                <small>0{i + 1}</small> {title}
-              </h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
+      <Hero project={project} pick={select} picture={picture} />
+      <CookieBreak />
       <section className="wc-letter" tabIndex={-1} id="frost-journey">
         <div className="shell wc-block">
           <p className="eyebrow">02 / A commission from the order book</p>
-          <h2>The Frost Witch’s sugar palace</h2>
+          <div className="wc-customer">
+            <img
+              src={portraitUrl('frost')}
+              alt="The Frost Witch with a crystal staff"
+              loading="lazy"
+            />
+            <h2>The Frost Witch’s sugar palace</h2>
+          </div>
           <div className="wc-journey">
             {journey.map(([item, title, copy], i) => (
               <figure key={title}>
@@ -626,18 +786,18 @@ export default function WitchCraft({ project }: { project: Project }) {
               </figure>
             ))}
           </div>
-          <aside>
-            <strong>Version note.</strong> The recording shows a 17-order build.
-            The published game’s catalogue lists 10. Its Frost order asks for a
-            checkerboard cookie and two lines of vanilla icing. The feedback
-            above comes from the recorded playthrough.
-          </aside>
+          <details>
+            <summary>About the recorded version</summary> The recording shows a
+            17-order build. The published game’s catalogue lists 10. Its Frost
+            order asks for a checkerboard cookie and two lines of vanilla icing.
+            The feedback above comes from the recorded playthrough.
+          </details>
         </div>
       </section>
-      <section className="shell wc-block wc-work">
+      <section className="shell wc-block wc-work" id="process">
         <p className="eyebrow">03 / My design and development work</p>
         <div className="wc-split">
-          <h2>What should the game decide?</h2>
+          <h2>When to guide the player</h2>
           <p>
             I designed the game concept, player rules and interfaces, drew the
             early sketches and worked on the front end, scene integration and
@@ -645,7 +805,20 @@ export default function WitchCraft({ project }: { project: Project }) {
             implementation and testing.
           </p>
         </div>
-        <div className="wc-decision">
+        <div className="wc-themes" role="group" aria-label="Design decisions">
+          {['Placement cues', 'Order clues', 'Camera controls'].map(
+            (name, i) => (
+              <button
+                key={name}
+                aria-pressed={i === decision}
+                onClick={() => setDecision(i)}
+              >
+                {name}
+              </button>
+            ),
+          )}
+        </div>
+        <div className="wc-decision" hidden={decision !== 0}>
           <div>{picture(game.target)}</div>
           <div>
             <h3>Make the next move visible</h3>
@@ -663,7 +836,7 @@ export default function WitchCraft({ project }: { project: Project }) {
             </p>
           </div>
         </div>
-        <div className="wc-decision">
+        <div className="wc-decision" hidden={decision !== 1}>
           <div>{picture(game.note)}</div>
           <div>
             <h3>Keep the order open to interpretation</h3>
@@ -682,7 +855,7 @@ export default function WitchCraft({ project }: { project: Project }) {
             </p>
           </div>
         </div>
-        <div className="wc-decision">
+        <div className="wc-decision" hidden={decision !== 2}>
           <div>{picture(game.top)}</div>
           <div>
             <h3>Give the camera back to the player</h3>
@@ -727,7 +900,7 @@ export default function WitchCraft({ project }: { project: Project }) {
           </div>
           <div>
             <p className="eyebrow">04 / World &amp; character design</p>
-            <h2>From silhouette to story</h2>
+            <h2>Drawing the witches</h2>
             <p>
               I started with round glasses, pointed hats and contrasting
               silhouettes. The illustrated prologue introduces the world. The
@@ -748,7 +921,7 @@ export default function WitchCraft({ project }: { project: Project }) {
       <section id="houses" className="shell wc-block">
         <p className="eyebrow">05 / Interactive 3D</p>
         <div className="wc-split">
-          <h2>Explore the silhouettes</h2>
+          <h2>Meet the houses</h2>
           <p>
             Rotate the assembled models to compare their roofs, walls and
             footprints. In the{' '}
@@ -759,7 +932,7 @@ export default function WitchCraft({ project }: { project: Project }) {
             here, <a href="#atelier-demo">try the demo ↓</a>.
           </p>
         </div>
-        <HouseViewer />
+        <HouseViewer house={house} select={select} />
       </section>
       <Playground />
       <section id="details" className="shell wc-block">
@@ -781,12 +954,13 @@ export default function WitchCraft({ project }: { project: Project }) {
         </div>
         {carousel(false)}
       </section>
-      <section className="wc-dark">
-        <div className="shell wc-block wc-split">
+      <section className="wc-dark wc-finale">
+        <img loading="lazy" alt="" src={portraitUrl('botanical')} />
+        <div className="shell wc-block">
           <h2>Whose house will you bake?</h2>
           <div>
             <LiveProjectLink url={play} label="Play the full game" prominent />{' '}
-            <a className="wc-back" href="#gameplay">
+            <a className="wc-back" href="#watch">
               Back to gameplay ↑
             </a>
           </div>
