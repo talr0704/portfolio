@@ -1,4 +1,6 @@
 <!doctype html><html lang="en" dir="ltr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Popa’s World</title><style>
+html{overflow:hidden}
+
 *{box-sizing:border-box}body{margin:0;background:#fff7e8;color:#492f29;text-align:center;font:17px/1.4 Arial,sans-serif}main{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0;padding:12px;gap:12px}h1,p{margin:0}h1{font-size:clamp(22px,4vw,32px)}nav{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}button{font:inherit;font-weight:bold;cursor:pointer;border:1px solid #815044;background:#fffdf7;color:inherit;padding:9px 15px;border-radius:24px}button:hover{background:#ffd6bd}button[aria-pressed=true]{background:#643830;color:white}img{width:min(100%,calc(100vw - 24px),1200px);border-radius:18px;aspect-ratio:1.6;touch-action:pan-y}nav{max-width:940px}button{font-size:15px;padding:8px 11px}p{max-width:620px}button{transition:background .2s}img{max-width:100%}
 body{background:transparent;text-align:left}
 main{display:grid;grid-template-columns:minmax(0,1fr) 215px;gap:18px 24px;padding:4px}
@@ -32,5 +34,5 @@ el('img').ontouchstart=e=>x=e.touches[0].clientX
 el('img').ontouchend=e=>{let d=e.changedTouches[0].clientX-x;if(Math.abs(d)>55)show(current-Math.sign(d))}
 show(0)
 
-new ResizeObserver(([entry]) => parent.postMessage({type:'popa-height',height:Math.ceil(entry.target.getBoundingClientRect().height)},'*')).observe(document.querySelector('main'))
+new ResizeObserver(([entry]) => parent.postMessage({type:'popa-height',height:Math.ceil(entry.target.getBoundingClientRect().height)+2},'*')).observe(document.querySelector('main'))
 </script></html>
